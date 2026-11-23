@@ -4,6 +4,7 @@
 
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { lerpFactor, FRAME_MS } from "@/lib/frame-time";
 import Image from "next/image";
 import { FiCamera, FiUsers, FiZap, FiShield, FiStar, FiArrowRight, FiMessageSquare, FiMapPin, FiClock, FiLock, FiGlobe, FiLink, FiChevronDown, FiSend, FiGift } from "react-icons/fi";
 import BackgroundScene from "@/components/BackgroundScene";
@@ -139,9 +140,11 @@ function useParallax<T extends HTMLElement>(strength = 16) {
       const DOE = w.DeviceOrientationEvent;
       if (DOE && typeof DOE.requestPermission === "function") DOE.requestPermission().catch(() => {});
     };
-    let raf = 0;
-    const tick = () => {
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    let raf = 0, last = 0;
+    const tick = (now: number) => {
+      // dt-scaled so the easing speed is identical on 60/120/144 Hz displays.
+      const k = lerpFactor(0.08, last ? now - last : FRAME_MS); last = now;
+      cx += (tx - cx) * k; cy += (ty - cy) * k;
       el.querySelectorAll<HTMLElement>("[data-depth]").forEach((n) => { const d = parseFloat(n.dataset.depth || "0"); n.style.transform = `translate(${cx * d * strength}px, ${cy * d * strength}px)`; });
       raf = requestAnimationFrame(tick);
     };
@@ -246,8 +249,10 @@ function Cursor() {
     };
     const onDown = () => ring.classList.add("clicking");
     const onUp = () => ring.classList.remove("clicking");
-    const tick = () => {
-      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    let last = 0;
+    const tick = (now: number) => {
+      const k = lerpFactor(0.16, last ? now - last : FRAME_MS); last = now;
+      rx += (mx - rx) * k; ry += (my - ry) * k;
       ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
       requestAnimationFrame(tick);
     };

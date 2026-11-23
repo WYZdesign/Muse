@@ -5,6 +5,7 @@
 import { useEffect, useRef, useMemo } from "react";
 import { ensureDeviceTiltActive, getDeviceTilt } from "../hooks/useDeviceTilt";
 import { hexToRgba } from "@/lib/color";
+import { startFixedStepLoop } from "@/lib/frame-time";
 
 const PC = ["#FFD700","#FF6B6B","#D4A5FF","#98FB98","#FFDAB9","#87CEEB","#FF8A80","#FFD1A4","#FFB5C2","#FFE4B5","#FF9A56","#E6E6FA"];
 
@@ -95,7 +96,7 @@ export default function BackgroundScene({ paused = false }: { flash: string | nu
     window.addEventListener("resize", resize);
     const COLORS = ["#FFD700","#FF8A80","#D4A5FF","#FFBF00","#FFDAB9","#87CEEB","#98FB98","#FF69B4","#FFB5C2","#E6E6FA"];
     const comets: Comet[] = [];
-    let animId = 0, spawnTimer = 0;
+    let spawnTimer = 0;
 
     function spawnComet() {
       if (comets.filter((c) => c.active).length >= 1) return;
@@ -173,14 +174,14 @@ export default function BackgroundScene({ paused = false }: { flash: string | nu
           ctx!.fill();
         }
       }
-      animId = requestAnimationFrame(animate);
     }
 
     for (let i = 0; i < 1; i++) spawnComet();
-    animId = requestAnimationFrame(animate);
-    const onVis = () => { if (document.hidden) { cancelAnimationFrame(animId); } else { animId = requestAnimationFrame(animate); } };
-    document.addEventListener("visibilitychange", onVis);
-    return () => { cancelAnimationFrame(animId); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("resize", resize); };
+    // Fixed 60 steps/s regardless of display refresh rate (90/120/144 Hz screens
+    // used to run every comet, spark and tail wobble 1.5-2.4x too fast), and no
+    // catch-up burst when the tab returns from the background.
+    const stopLoop = startFixedStepLoop(animate);
+    return () => { stopLoop(); window.removeEventListener("resize", resize); };
   }, [paused]);
 
   return (

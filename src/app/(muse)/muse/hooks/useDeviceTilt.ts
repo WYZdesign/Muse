@@ -1,5 +1,6 @@
 /** Shared device-tilt engine: one smoothed gyroscope listener polled by rAF loops for parallax effects, plus the iOS motion-permission request and the flat spatial-scene helper. */
 "use client";
+import { lerpFactor, FRAME_MS } from "@/lib/frame-time";
 
 /**
  * Shared device-tilt engine — one global `deviceorientation` listener + a
@@ -55,9 +56,11 @@ function onOrientation(e: DeviceOrientationEvent) {
   raw = { x: g, y: b };
 }
 
-function smoothTick() {
-  smoothed.x += (raw.x - smoothed.x) * 0.06;
-  smoothed.y += (raw.y - smoothed.y) * 0.06;
+let smoothLast = 0;
+function smoothTick(now: number = performance.now()) {
+  const k = lerpFactor(0.06, smoothLast ? now - smoothLast : FRAME_MS); smoothLast = now;
+  smoothed.x += (raw.x - smoothed.x) * k;
+  smoothed.y += (raw.y - smoothed.y) * k;
   smoothRaf = requestAnimationFrame(smoothTick);
 }
 

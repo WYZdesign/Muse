@@ -6,6 +6,7 @@
 // hydration mismatches.
 import { useEffect, useRef, useMemo } from "react";
 import { hexToRgba } from "@/lib/color";
+import { startFixedStepLoop } from "@/lib/frame-time";
 
 const PC = ["#FFD700","#FF6B6B","#D4A5FF","#98FB98","#FFDAB9","#87CEEB","#FF8A80","#FFD1A4","#FFB5C2","#FFE4B5","#FF9A56","#E6E6FA"];
 
@@ -39,22 +40,25 @@ export default function BackgroundScene({ flash, paused = false }: { flash: stri
   useEffect(() => {
     const orbs = document.querySelectorAll('.scene-orb');
     if (!orbs.length) return;
-    let frame: number;
-    let skip = 0;
-    const animate = () => {
-      // 20fps is plenty for these slow drifting orbs and cuts continuous
-      // style/layout recalculation (was every other frame).
-      skip = (skip + 1) % 3;
-      if (skip === 0) {
-      orbs.forEach((orb, i) => {
-        const f = (i + 1) * 10;
-        (orb as HTMLElement).style.transform = `translate(${(Math.sin(Date.now()/6000 + i) - 0.5) * f}px,${(Math.cos(Date.now()/7000 + i*2) - 0.5) * f}px)`;
-      });
+    // Time-based throttle (~20 fps): these orbs drift slowly, so there is no need
+    // to restyle them every frame. The old frame-counter version (every 3rd
+    // frame) ran at 40 fps on 120 Hz displays. The position itself is a pure
+    // function of Date.now(), so it is already refresh-rate independent.
+    let frame = 0;
+    let lastRun = 0;
+    const animate = (now: number = performance.now()) => {
+      if (now - lastRun >= 50) {
+        lastRun = now;
+        const ts = Date.now();
+        orbs.forEach((orb, i) => {
+          const f = (i + 1) * 10;
+          (orb as HTMLElement).style.transform = `translate(${(Math.sin(ts/6000 + i) - 0.5) * f}px,${(Math.cos(ts/7000 + i*2) - 0.5) * f}px)`;
+        });
       }
       frame = requestAnimationFrame(animate);
     };
-    animate();
-    const onVis = () => { if (document.hidden) cancelAnimationFrame(frame); else animate(); };
+    frame = requestAnimationFrame(animate);
+    const onVis = () => { cancelAnimationFrame(frame); if (!document.hidden) frame = requestAnimationFrame(animate); };
     document.addEventListener("visibilitychange", onVis);
     return () => { cancelAnimationFrame(frame); document.removeEventListener("visibilitychange", onVis); };
   }, []);
@@ -84,7 +88,7 @@ export default function BackgroundScene({ flash, paused = false }: { flash: stri
     window.addEventListener("resize", resize);
     const COLORS = ["#FFD700","#FF8A80","#D4A5FF","#FFBF00","#FFDAB9","#87CEEB","#98FB98","#FF69B4","#FFB5C2","#E6E6FA"];
     const comets: Comet[] = [];
-    let animId = 0, spawnTimer = 0, t = 0;
+    let spawnTimer = 0, t = 0;
 
     function spawnComet() {
       if (comets.filter((c) => c.active).length >= 6) return;
@@ -173,14 +177,14 @@ export default function BackgroundScene({ flash, paused = false }: { flash: stri
         }
       }
       t++;
-      animId = requestAnimationFrame(animate);
     }
 
     for (let i = 0; i < 3; i++) spawnComet();
-    animId = requestAnimationFrame(animate);
-    const onVis = () => { if (document.hidden) { cancelAnimationFrame(animId); } else { animId = requestAnimationFrame(animate); } };
-    document.addEventListener("visibilitychange", onVis);
-    return () => { cancelAnimationFrame(animId); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("resize", resize); };
+    // Fixed 60 steps/s regardless of display refresh rate (90/120/144 Hz screens
+    // used to run every comet, spark and tail wobble 1.5-2.4x too fast), and no
+    // catch-up burst when the tab returns from the background.
+    const stopLoop = startFixedStepLoop(animate);
+    return () => { stopLoop(); window.removeEventListener("resize", resize); };
   }, [paused]);
 
   return (
