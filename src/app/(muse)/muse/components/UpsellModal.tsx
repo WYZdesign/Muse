@@ -7,6 +7,7 @@ import { TIERS, TIERS_BY_SIDE } from "./types";
 import { viewerSideOf } from "@/lib/role";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import type { CurrentUser } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Reusable contextual upsell modal â€” shown at the moment a free-tier user
 // hits a Pro-gated limit (Rewind, Boost, daily/super likes, viewing "Likes
@@ -42,7 +43,7 @@ export default function UpsellModal({ open, onClose, feature, reason, icon = "âœ
         onClick={e => e.stopPropagation()}
         style={{ maxWidth: 400, width: "90%", maxHeight: "85vh", overflowY: "auto", borderRadius: 24, padding: "26px 22px", background: "var(--panel-bg-solid)", textAlign: "center", border: "1px solid var(--border-subtle)" }}
       >
-        <div style={{ fontSize: 40, marginBottom: 6 }}>{icon}</div>
+        <div style={{ fontSize: 40, marginBottom: 6 }}><Glyph v={icon} /></div>
         <div style={{ fontSize: 20, fontWeight: 800, fontFamily: "'Playfair Display',serif", fontStyle: "italic", color: "var(--gold)", marginBottom: 6 }}>{feature}</div>
         <div style={{ fontSize: 13, color: "var(--text2)", marginBottom: 20, lineHeight: 1.5 }}>{reason}</div>
 

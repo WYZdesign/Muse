@@ -26,6 +26,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 // original home of this pattern — into badgeInfo.tsx so Musa/Profile can
 // reuse the exact same maps and modal instead of drifting copies).
 import { ZODIAC_FULL, MBTI_FULL, CHINESE_FULL, LIFE_PATH_FULL, STYLE_FULL, CONN_FULL, BadgeInfoModal } from "../components/badgeInfo";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Discover deck cards: the shared DiscoveryProfile shape (demo + live-ranked
 // rows) plus the fields only the live "discover-ranked" response carries
@@ -431,7 +432,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                     style={{ display: "block", width: "100%", textAlign: "left", padding: "8px 6px", borderRadius: 10, border: "none", background: "transparent", color: "var(--text)", cursor: "pointer" }}>
                     <div style={{ fontSize: 12, fontWeight: 700 }}>{m.peer?.name || "Conversation"}</div>
                     <div style={{ fontSize: 11, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                      {m.kind === "voice" ? "🎤 " : ""}{String(m.text || m.transcript || "").slice(0, 70)}
+                      {m.kind === "voice" ? <><EmojiIcon e="🎤" /> </> : null}{String(m.text || m.transcript || "").slice(0, 70)}
                     </div>
                   </button>
                 ))}
@@ -554,7 +555,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                               {profile.online && profile.showOnline !== false && <span className="card-online-dot" />}
                             </div>
                             {!!profile.boosted && (
-                              <div className="card-hero-badge" style={{ background: "linear-gradient(135deg, rgba(255,215,0,0.28), rgba(233,30,99,0.28))", border: "1px solid rgba(255,215,0,0.55)", color: "#fff", fontWeight: 800, letterSpacing: 0.04 }}>⚡ BOOSTED</div>
+                              <div className="card-hero-badge" style={{ background: "linear-gradient(135deg, rgba(255,215,0,0.28), rgba(233,30,99,0.28))", border: "1px solid rgba(255,215,0,0.55)", color: "#fff", fontWeight: 800, letterSpacing: 0.04 }}><EmojiIcon e="⚡" /> BOOSTED</div>
                             )}
                             <div className="card-hero-type">{profile.type}</div>
                             <div className="card-hero-loc">
@@ -649,7 +650,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                           {showNoteTooltip && (
                             <div style={{ textAlign: "center", padding: "4px 16px 0", animation: "tooltipIn .4s ease" }}>
                               <div style={{ display: "inline-block", background: "rgba(255,215,0,0.12)", border: "1px solid rgba(255,215,0,0.25)", borderRadius: 10, padding: "8px 14px", fontSize: 12, color: "var(--text2)", maxWidth: 280 }}>
-                                💬 <b>Send a note</b> with your like to stand out. Introduce yourself or mention why you want to connect.
+                                <EmojiIcon e="💬" /> <b>Send a note</b> with your like to stand out. Introduce yourself or mention why you want to connect.
                                 <button aria-label="Dismiss note tip" onClick={() => { setShowNoteTooltip?.(false); safeSetItem?.("muse_note_seen", "1"); }} style={{ display: "block", width: "100%", minHeight: 44, marginTop: 6, background: "none", border: "none", color: "var(--gold)", fontSize: 11, cursor: "pointer", fontWeight: 600 }}>Got it</button>
                               </div>
                             </div>
@@ -689,7 +690,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                                   {profile.mbti && <span className="tag" style={{ background: "rgba(255,215,0,0.1)", border: "1px solid rgba(255,215,0,0.2)", color: "var(--gold)", display: "inline-flex", alignItems: "center", gap: 5 }}><MbtiIcon code={profile.mbti} size={12} />{({ INTJ: "Architect", INTP: "Logician", ENTJ: "Commander", ENTP: "Debater", INFJ: "Advocate", INFP: "Mediator", ENFJ: "Protagonist", ENFP: "Campaigner", ISTJ: "Logistician", ISFJ: "Defender", ESTJ: "Executive", ESFJ: "Consul", ISTP: "Virtuoso", ISFP: "Adventurer", ESTP: "Entrepreneur", ESFP: "Entertainer" } as Record<string, string>)[profile.mbti] || profile.mbti} · {profile.mbti}</span>}
                                   {profile.chinese && <span className="tag" style={{ background: "rgba(255,138,128,0.1)", border: "1px solid rgba(255,138,128,0.2)", color: "var(--coral)", display: "inline-flex", alignItems: "center", gap: 5 }}><ChineseZodiacIcon animal={profile.chinese} size={12} /> {profile.chinese}</span>}
                                   {!!profile.lifePath && <span className="tag" style={{ background: "rgba(152,251,152,0.1)", border: "1px solid rgba(152,251,152,0.2)", color: "var(--mint)", display: "inline-flex", alignItems: "center", gap: 5 }}><LifePathIcon n={Number(profile.lifePath)} size={12} /> Life Path {profile.lifePath}</span>}
-                                  {profile.connection && <span className="tag" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--text2)" }}>{({ collab: "🤝 Collab", partner: "💼 Partner", friend: "👋 Friend", mentor: "🎓 Mentor" } as Record<string, string>)[profile.connection] || profile.connection}</span>}
+                                  {profile.connection && <span className="tag" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--text2)" }}>{({ collab: "Collab", partner: "Partner", friend: "Friend", mentor: "Mentor" } as Record<string, string>)[profile.connection] || profile.connection}</span>}
                                 </div>
                               </div>
                               {profile.zodiac && (
@@ -753,8 +754,8 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                                 })()}
                               </div>
                               <div className="match-score" style={{ marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}><div className="score-bar" style={{ flex: 1 }}><div className="score-fill" style={{ width: profile.score + "%" }} /></div><span className="score-text">{profile.score}%</span>{(profile.matchReasons?.length ?? 0) > 0 && <button onClick={(e) => { e.stopPropagation(); setWhyInfo({ score: profile.score, reasons: profile.matchReasons as string[] }); }} aria-label="Why this match?" aria-haspopup="dialog" aria-expanded={!!whyInfo} aria-controls="why-match-dialog" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, flexShrink: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.05)", color: "var(--muted)", cursor: "pointer", padding: 0 }}><FiInfo size={14} /></button>}</div>
-                              {profile.badges?.length > 0 && <div className="card-section"><div className="card-section-title">Badges</div><div className="card-section-tags">{profile.badges.map((b, i) => <button key={i} className="tag" onClick={(e) => { e.stopPropagation(); setBadgeInfo(b); }} style={{ minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", background: `${b.color}20`, border: `1px solid ${b.color}40`, color: b.color, cursor: "pointer" }}>{b.icon} {b.name}</button>)}</div></div>}
-                              <div className="card-section" style={{ fontSize: 12, color: "var(--muted)" }}>📍 {profile.loc}</div>
+                              {profile.badges?.length > 0 && <div className="card-section"><div className="card-section-title">Badges</div><div className="card-section-tags">{profile.badges.map((b, i) => <button key={i} className="tag" onClick={(e) => { e.stopPropagation(); setBadgeInfo(b); }} style={{ minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", background: `${b.color}20`, border: `1px solid ${b.color}40`, color: b.color, cursor: "pointer" }}><Glyph v={b.icon} /> {b.name}</button>)}</div></div>}
+                              <div className="card-section" style={{ fontSize: 12, color: "var(--muted)" }}><EmojiIcon e="📍" /> {profile.loc}</div>
                             </div>
                           </div>
                           {isTop && <div className={"match-fab-blur" + (showMatchMenu ? " open" : "")} aria-hidden="true" />}

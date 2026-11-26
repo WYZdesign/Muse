@@ -4,6 +4,7 @@ import Image from "next/image";
 import { FiX } from "react-icons/fi";
 import type { Match } from "./types";
 import type { MatchVariant } from "../page-constants";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type MatchOverlayProps = {
   match: Match;
@@ -54,12 +55,12 @@ export function MatchOverlay({
               fontSize: `${10 + Math.random() * 18}px`,
             }}
           >
-            {variant.particles[index % variant.particles.length]}
+            <Glyph v={variant.particles[index % variant.particles.length]} />
           </span>
         ))}
       </div>
       <div className="match-title">
-        <span className="match-title-symbol">{variant.symbol}</span>
+        <span className="match-title-symbol"><Glyph v={variant.symbol} /></span>
         {variant.title}
       </div>
       <div className="match-subtitle">You and <strong style={{ color: "var(--gold)" }}>{match.name}</strong> are both ready to collaborate.</div>

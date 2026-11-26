@@ -10,6 +10,7 @@ import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon, ChineseZodiacIcon } from "../comp
 import { ZODIAC_FULL, MBTI_FULL, CHINESE_FULL, LIFE_PATH_FULL, STYLE_FULL, BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import Lightbox from "../components/Lightbox";
 import { getMuseRole, roleBadgeText, ctaText, type MuseRole } from "@/lib/role";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface PublicProfileUser {
   id: string;
@@ -476,7 +477,7 @@ export const PublicProfileScreen = memo(function PublicProfileScreen({
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: (trust.rating || trust.completedAsHost || trust.responseRate != null || trust.lastSeenDaysAgo != null) ? 14 : 0 }}>
               {trust.verified && <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 99, background: "rgba(34,197,94,0.12)", color: "#22c55e" }}><FiShield size={11} /> ID Verified</span>}
               {trust.ageVerified && <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 99, background: "rgba(59,130,246,0.12)", color: "#3b82f6" }}><FiCheck size={11} /> Age Verified</span>}
-              {trust.isBoosted && <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 99, background: "rgba(255,69,0,0.12)", color: "var(--coral)" }}>⚡ Boosted</span>}
+              {trust.isBoosted && <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 99, background: "rgba(255,69,0,0.12)", color: "var(--coral)" }}><EmojiIcon e="⚡" /> Boosted</span>}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10 }}>
               {trust.rating != null && (

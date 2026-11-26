@@ -4,6 +4,7 @@
 
 
 import { useState } from "react";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export type CheckinData = {
   id: string;
@@ -126,7 +127,7 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}>🛡️ Safety Center</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="🛡️" /> Safety Center</h2>
           <button onClick={onClose} aria-label="Close" title="Close" style={{ width: 44, height: 44, background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -8px 0 0" }}>✕</button>
         </div>
 
@@ -148,7 +149,7 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
 
             {pending.length === 0 && (
               <div style={{ textAlign: "center", padding: 30, color: "var(--muted)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>✅</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="✅" /></div>
                 <div style={{ fontSize: 13 }}>No pending check-ins</div>
               </div>
             )}
@@ -268,18 +269,18 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
 
             <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
               <button disabled={sharing !== null} onClick={() => handleShare("sms")} style={{ flex: 1, padding: "12px 0", borderRadius: 10, background: "rgba(78,205,196,0.15)", border: "1px solid rgba(78,205,196,0.3)", color: "#4ecdc4", fontSize: 12, fontWeight: 600, cursor: sharing !== null ? "default" : "pointer", opacity: sharing !== null && sharing !== "sms" ? 0.5 : 1 }}>
-                📱 {sharing === "sms" ? "Sharing…" : "Send via SMS"}
+                <EmojiIcon e="📱" /> {sharing === "sms" ? "Sharing…" : "Send via SMS"}
               </button>
               <button disabled={sharing !== null} onClick={() => handleShare("email")} style={{ flex: 1, padding: "12px 0", borderRadius: 10, background: "rgba(100,149,237,0.15)", border: "1px solid rgba(100,149,237,0.3)", color: "#6495ed", fontSize: 12, fontWeight: 600, cursor: sharing !== null ? "default" : "pointer", opacity: sharing !== null && sharing !== "email" ? 0.5 : 1 }}>
-                📧 {sharing === "email" ? "Sharing…" : "Send via Email"}
+                <EmojiIcon e="📧" /> {sharing === "email" ? "Sharing…" : "Send via Email"}
               </button>
               <button disabled={sharing !== null} onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/muse?safetyShare=${shareBookingId}`).catch(() => {}); handleShare("link"); }} style={{ flex: 1, padding: "12px 0", borderRadius: 10, background: "rgba(255,215,0,0.15)", border: "1px solid rgba(255,215,0,0.3)", color: "var(--gold)", fontSize: 12, fontWeight: 600, cursor: sharing !== null ? "default" : "pointer", opacity: sharing !== null && sharing !== "link" ? 0.5 : 1 }}>
-                🔗 {sharing === "link" ? "Copying…" : "Copy Link"}
+                <EmojiIcon e="🔗" /> {sharing === "link" ? "Copying…" : "Copy Link"}
               </button>
             </div>
 
             <div style={{ padding: 14, background: "rgba(78,205,196,0.06)", borderRadius: 10, border: "1px solid rgba(78,205,196,0.15)" }}>
-              <div style={{ fontSize: 12, color: "#4ecdc4", fontWeight: 700, marginBottom: 6 }}>💡 Safety Tip</div>
+              <div style={{ fontSize: 12, color: "#4ecdc4", fontWeight: 700, marginBottom: 6 }}><EmojiIcon e="💡" /> Safety Tip</div>
               <div style={{ fontSize: 11, color: "var(--text2)", lineHeight: 1.6 }}>
                 The easiest and most protective thing you can do is make it simple to back out. If something feels off, trust your instincts. You can cancel anytime without explanation. No shoot is worth compromising your comfort.
               </div>

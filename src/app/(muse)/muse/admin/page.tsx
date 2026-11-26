@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { authFetch } from "@/app/(muse)/muse/lib/api";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type AnalyticsData = {
   totals: { users: number; matches: number; albums: number };
@@ -162,9 +163,9 @@ export default function AdminDashboard() {
         </div>
 
         <div style={{ display: "flex", gap: 8, marginBottom: 28, justifyContent: "center", flexWrap: "nowrap", overflowX: "auto", WebkitOverflowScrolling: "touch", scrollbarWidth: "thin" }}>
-          <a href="/muse/admin/moderation" style={navBtn("rgba(255,215,0,0.15)", "rgba(255,215,0,0.3)", "#ffd700")}>🛡️ Moderation</a>
-            <a href="/muse/admin/support" style={navBtn("rgba(0,188,212,0.15)", "rgba(0,188,212,0.3)", "#00BCD4")}>🎟️ Support</a>
-          <a href="/muse" style={navBtn("rgba(255,255,255,0.06)", "rgba(255,255,255,0.1)", "rgba(255,255,255,0.7)")}>🏠 Back to Musa by WYZ</a>
+          <a href="/muse/admin/moderation" style={navBtn("rgba(255,215,0,0.15)", "rgba(255,215,0,0.3)", "#ffd700")}><EmojiIcon e="🛡️" /> Moderation</a>
+            <a href="/muse/admin/support" style={navBtn("rgba(0,188,212,0.15)", "rgba(0,188,212,0.3)", "#00BCD4")}><EmojiIcon e="🎟️" /> Support</a>
+          <a href="/muse" style={navBtn("rgba(255,255,255,0.06)", "rgba(255,255,255,0.1)", "rgba(255,255,255,0.7)")}><EmojiIcon e="🏠" /> Back to Musa by WYZ</a>
         </div>
 
         {status === "loading" && <p style={{ color: "rgba(255,255,255,0.6)", textAlign: "center" }}>Loading…</p>}

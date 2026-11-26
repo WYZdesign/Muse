@@ -109,8 +109,8 @@ export const adminBrain = async ({ sb, profile, rest, ip }: ActionContext) => {
       const { count: reportsAgainst } = await sb.from("muse_reports").select("*", { count: "exact", head: true }).eq("target_id", user.id);
       const activeStrikes = (strikesRes.data || []).filter((s: StrikeRow) => s.severity === "suspension" && (!s.suspension_ends_at || new Date(s.suspension_ends_at) > new Date()));
       const answer = [
-        `👤 ${user.name} (${user.email}) — ${user.type || "N/A"} · ${user.tier || "free"} tier`,
-        user.suspended ? "⚠️ SUSPENDED" : "Active",
+        `${user.name} (${user.email}) — ${user.type || "N/A"} · ${user.tier || "free"} tier`,
+        user.suspended ? "SUSPENDED" : "Active",
         `Joined: ${new Date(user.created_at).toLocaleDateString()} · Profile: ${user.profile_completion_pct || 0}%`,
         `Bio: ${(user.bio || "none").slice(0, 120)} · Location: ${user.loc || "unset"}`,
         `Looking: ${(user.looking || []).join(", ") || "unset"} · NSFW: ${user.nsfw ? "yes" : "no"}`,

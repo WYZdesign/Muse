@@ -139,7 +139,7 @@ export function useChatActions({
     setTypingTarget(Number(chatTarget.id));
     setTimeout(() => {
       setTypingTarget(null);
-      const replies = ["Love this shot! 🔥","This is gorgeous","Wow, where was this taken?","You've got a great eye","This is exactly my style","Incredible work","Okay, this is art","I need to know the story behind this"];
+      const replies = ["Love this shot!","This is gorgeous","Wow, where was this taken?","You've got a great eye","This is exactly my style","Incredible work","Okay, this is art","I need to know the story behind this"];
       const reply = { from: "them" as const, text: replies[~~(Math.random() * replies.length)], time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
       setChatTarget(prev => prev ? { ...prev, messages: [...prev.messages, reply] } : prev);
       setMatches(prev => prev.map(m => String(m.id) === targetId ? { ...m, messages: [...m.messages, reply] } : m));

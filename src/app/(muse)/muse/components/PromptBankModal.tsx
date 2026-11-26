@@ -4,6 +4,7 @@
 
 
 import { useState } from "react";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export type Prompt = {
   id: string;
@@ -69,7 +70,7 @@ export default function PromptBankModal({ prompts, responses, onSaveResponse, on
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}>✨ Profile Prompts</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="✨" /> Profile Prompts</h2>
           <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--muted)", fontSize: 20, cursor: "pointer" }}>✕</button>
         </div>
 
@@ -142,7 +143,7 @@ export default function PromptBankModal({ prompts, responses, onSaveResponse, on
           </div>
         ) : (
           <div style={{ textAlign: "center", padding: 40, color: "var(--muted)" }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>✨</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="✨" /></div>
             <div>No prompts available yet</div>
           </div>
         )}

@@ -146,10 +146,10 @@ export function useMuseActions({
       const data = await res.json();
       if (!data?.success || !Array.isArray(data.results)) return;
       const completed = data.results.find((r: { newlyCompleted?: boolean; leveledUp?: boolean; action_key?: string; quest?: { icon?: string; title?: string } }) => r.newlyCompleted);
-      if (completed) showToast(`${completed.quest?.icon || "⭐"} Quest complete: ${completed.quest?.title || completed.action_key}`);
+      if (completed) showToast(`${completed.quest?.icon || ""} Quest complete: ${completed.quest?.title || completed.action_key}`);
       else {
         const leveled = data.results.find((r: { leveledUp?: boolean }) => r.leveledUp);
-        if (leveled) showToast("🎉 Level up! Keep completing quests for rewards");
+        if (leveled) showToast("Level up! Keep completing quests for rewards");
       }
       if (completed) setClaimableQuests(n => n + 1);
     } catch { trackError("muse_safety_preference_refresh_failed"); }

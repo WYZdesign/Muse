@@ -6,6 +6,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiX, FiArrowRight, FiArrowLeft } from "react-icons/fi";
 import FocusTrap from "./FocusTrap";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface PageTourSlide {
   eyebrow: string;
@@ -51,7 +52,7 @@ function PageTourSprite({
       <div className="tour-sprite-ring" style={{ borderColor: from, borderStyle: ringStyle }} />
       <div className="tour-sprite-ring tour-sprite-ring-2" style={{ borderColor: to, borderStyle: ringStyle }} />
       <div className="tour-sprite-badge" style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}>
-        <span className="tour-sprite-icon">{icon}</span>
+        <span className="tour-sprite-icon"><Glyph v={icon} /></span>
       </div>
       {Array.from({ length: orbitCount }, (_, i) => (
         <div key={i} className={`tour-sprite-orbit tour-sprite-orbit-${i}`}>

@@ -6,6 +6,7 @@
 // a recovery UI instead, and best-effort reports the error server-side so it
 // isn't only visible in the one browser it happened in.
 import React from "react";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const SUPPORT = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "info@wyzdesign.com";
 
@@ -43,7 +44,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
           minHeight: "100dvh", padding: 32, background: "#0a0612", color: "#f5f0ff", textAlign: "center",
           fontFamily: "system-ui, sans-serif",
         }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>⚠</div>
+          <div style={{ fontSize: 48, marginBottom: 16 }}><EmojiIcon e="⚠" /></div>
           <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>Something went wrong</h1>
           <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", maxWidth: 400, marginBottom: 24 }}>
             Please refresh the page. If this keeps happening, contact {SUPPORT}.

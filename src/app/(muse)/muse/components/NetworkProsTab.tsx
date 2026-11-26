@@ -8,6 +8,7 @@ import Image from "next/image";
 import { FiMapPin, FiBriefcase, FiStar, FiUserPlus, FiSearch, FiBookmark } from "react-icons/fi";
 import type { Professional } from "./types";
 import { buildProfessionalBadges } from "./badgeColors";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export type ProExp = "all" | "rising" | "established" | "veteran";
 export type ProSort = "match" | "expDesc" | "expAsc" | "rateDesc" | "rateAsc" | "openings";
@@ -189,7 +190,7 @@ export function NetworkProsTab({
       )}
       {proList.length === 0 && (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 48, textAlign: "center", gap: 12 }}>
-          <div style={{ fontSize: 36 }}>👥</div>
+          <div style={{ fontSize: 36 }}><EmojiIcon e="👥" /></div>
           <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)" }}>No professionals match those filters</div>
           <div style={{ fontSize: 13, color: "var(--text2)", maxWidth: 280 }}>Try clearing filters or adjust your search — new pros join weekly.</div>
         </div>
@@ -283,7 +284,7 @@ export function NetworkProsTab({
                 const badges = buildProfessionalBadges(p);
                 return badges.slice(0, 5).map((b) => (
                   <span key={b.label} style={{ fontSize: 10, padding: "3px 9px", borderRadius: 99, background: b.bg, border: `1px solid ${b.bd}`, color: b.c, fontWeight: 700, display: "flex", alignItems: "center", gap: 3 }}>
-                    {b.icon} {b.label}
+                    <Glyph v={b.icon} /> {b.label}
                   </span>
                 ));
               })()}

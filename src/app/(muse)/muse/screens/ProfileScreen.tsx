@@ -14,6 +14,7 @@ import type { CurrentUser, AuthFetchFn, TestScreen } from "../page-models";
 import type { OnboardingData } from "../hooks/useAuthOnboardingState";
 import type { Prompt, Response as PromptResponse } from "../components/PromptBankModal";
 import type { ProfileBadge } from "../page-helpers";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
@@ -379,7 +380,7 @@ export const ProfileScreen = memo(function ProfileScreen({
           {currentUser.foundingTier && (
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
               <button type="button" onClick={() => setBadgeInfo({ name: currentUser.foundingTier === "founding" ? "Founding Member" : "Early Member", desc: currentUser.foundingTier === "founding" ? "You backed Musa from the very start, unlocking the earliest perks and recognition." : "You joined Musa during its early growth, with a special early-adopter badge.", icon: currentUser.foundingTier === "founding" ? "🏆" : "⭐", color: currentUser.foundingTier === "founding" ? "var(--gold)" : "var(--lavender)" })} style={{ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 44, fontSize: 12, fontWeight: 700, padding: "6px 12px", borderRadius: 99, background: currentUser.foundingTier === "founding" ? "rgba(255,215,0,0.12)" : "rgba(212,165,255,0.12)", border: `1px solid ${currentUser.foundingTier === "founding" ? "rgba(255,215,0,0.35)" : "rgba(212,165,255,0.35)"}`, color: currentUser.foundingTier === "founding" ? "var(--gold)" : "var(--lavender)", cursor: "pointer" }}>
-                {currentUser.foundingTier === "founding" ? "🏆 FOUNDING MEMBER" : "⭐ EARLY MEMBER"}
+                {currentUser.foundingTier === "founding" ? "FOUNDING MEMBER" : "EARLY MEMBER"}
               </button>
               {/* Audit fix (2026-09-08): this whole Subscription block used a
                   strict `tier === "muse_pro"` check, so a muse_studio
@@ -405,7 +406,7 @@ export const ProfileScreen = memo(function ProfileScreen({
           <div className="section-title">Badges</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {[...checkProfileBadges(currentUser.stats, currentUser.createdAt)].length === 0 && <span style={{ fontSize: 13, color: "var(--muted)" }}>Complete bookings and matches to earn badges</span>}
-            {checkProfileBadges(currentUser.stats, currentUser.createdAt).map(b => <button type="button" key={b.name} onClick={() => setBadgeInfo({ name: b.name, desc: b.desc || "A badge earned for activity on Musa.", icon: b.icon, color: b.color })} style={{ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 44, fontSize: 12, fontWeight: 600, padding: "6px 12px", borderRadius: 99, background: `${b.color}20`, border: `1px solid ${b.color}40`, color: b.color, cursor: "pointer" }}>{b.icon} {b.name}</button>)}
+            {checkProfileBadges(currentUser.stats, currentUser.createdAt).map(b => <button type="button" key={b.name} onClick={() => setBadgeInfo({ name: b.name, desc: b.desc || "A badge earned for activity on Musa.", icon: b.icon, color: b.color })} style={{ display: "inline-flex", alignItems: "center", gap: 4, minHeight: 44, fontSize: 12, fontWeight: 600, padding: "6px 12px", borderRadius: 99, background: `${b.color}20`, border: `1px solid ${b.color}40`, color: b.color, cursor: "pointer" }}><Glyph v={b.icon} /> {b.name}</button>)}
           </div>
         </div>
         <div className="section">
@@ -617,7 +618,7 @@ export const ProfileScreen = memo(function ProfileScreen({
                     ) : (
                       <div style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg,var(--gold),var(--pink),var(--lavender))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 800, color: "#fff", flexShrink: 0 }}>{from.charAt(0).toUpperCase()}</div>
                     )}
-                    <span style={{ position: "absolute", bottom: -2, right: -2, width: 16, height: 16, borderRadius: "50%", background: "var(--panel-bg-solid)", border: "1px solid var(--border-med)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, lineHeight: 1 }}>{icon}</span>
+                    <span style={{ position: "absolute", bottom: -2, right: -2, width: 16, height: 16, borderRadius: "50%", background: "var(--panel-bg-solid)", border: "1px solid var(--border-med)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, lineHeight: 1 }}><Glyph v={icon} /></span>
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><strong>{from}</strong> {text}</div>

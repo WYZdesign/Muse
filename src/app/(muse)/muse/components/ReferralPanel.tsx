@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FiX } from "react-icons/fi";
 import { authFetch } from "../lib/auth-client";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // A muse_referrals row as the status handler returns it (referee embedded).
 type ReferralRow = {
@@ -79,7 +80,7 @@ export default function ReferralPanel({ onClose }: Props) {
   if (DEMO_MODE) return (
     <div ref={trap} role="dialog" aria-modal="true" aria-label="Referrals" style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)", padding: 20 }} onClick={onClose}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 420, width: "100%" }} onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}><h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}>🎁 Referrals</h2><button type="button" onClick={onClose} aria-label="Close referrals" title="Close" style={{ width: 44, height: 44, border: "none", borderRadius: 10, background: "transparent", color: "rgba(255,255,255,0.72)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><FiX size={19} /></button></div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}><h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}><EmojiIcon e="🎁" /> Referrals</h2><button type="button" onClick={onClose} aria-label="Close referrals" title="Close" style={{ width: 44, height: 44, border: "none", borderRadius: 10, background: "transparent", color: "rgba(255,255,255,0.72)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><FiX size={19} /></button></div>
         <div style={{ fontSize: 13, color: "rgba(255,255,255,0.72)", lineHeight: 1.6 }}>Referral links, reward balances, and referral history are unavailable in this demo. No referral data is loaded or shared.</div>
       </div>
     </div>
@@ -89,7 +90,7 @@ export default function ReferralPanel({ onClose }: Props) {
     <div ref={trap} role="dialog" aria-modal="true" aria-label="Refer friends" style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }} onClick={onClose}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 480, width: "90%", maxHeight: "85vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}>🎁 Refer Friends</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}><EmojiIcon e="🎁" /> Refer Friends</h2>
           <button type="button" onClick={onClose} aria-label="Close referrals" title="Close" style={{ width: 44, height: 44, border: "none", borderRadius: 10, background: "transparent", color: "rgba(255,255,255,0.72)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><FiX size={19} /></button>
         </div>
 
@@ -145,7 +146,7 @@ export default function ReferralPanel({ onClose }: Props) {
             {data.referrals.slice(0, 5).map((r) => (
               <div key={r.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                 <div style={{ width: 32, height: 32, borderRadius: 16, background: "rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14 }}>
-                  {r.referee_id?.avatar ? <Image src={r.referee_id.avatar} alt="Avatar" width={32} height={32} style={{ width: 32, height: 32, borderRadius: 16, objectFit: "cover" }} /> : "👤"}
+                  {r.referee_id?.avatar ? <Image src={r.referee_id.avatar} alt="Avatar" width={32} height={32} style={{ width: 32, height: 32, borderRadius: 16, objectFit: "cover" }} /> : <EmojiIcon e="👤" />}
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 12, color: "#f5f0ff" }}>{r.referee_id?.name || "Friend"}</div>

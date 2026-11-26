@@ -14,6 +14,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 import { EmptyState } from "../components/EmptyState";
 import { MUSE_CLOSED_BETA_HIDE_SOCIAL } from "@/lib/config";
 import { STRINGS } from "@/lib/strings";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Fully-populated demo activity feed. Owner requirement: demo mode must look
 // published, so the bell never shows "No notifications yet". Shapes mirror
@@ -25,7 +26,7 @@ const DEMO_NOTIFICATIONS = [
   { id: "n4", from: "Jordan Blake", text: "booked your Golden Hour Portrait session", type: "booking", read: true, created_at: new Date(Date.now() - 9 * 3600000).toISOString() },
   { id: "n5", from: "Musa by WYZ", text: "your profile is now verified ✓", type: "system", read: true, created_at: new Date(Date.now() - 26 * 3600000).toISOString() },
   { id: "n6", from: "Lena Ortiz", text: "started following you", type: "follow", read: true, created_at: new Date(Date.now() - 2 * 86400000).toISOString() },
-  { id: "n7", from: "Dev Patel", text: "commented: “This lighting is unreal 🔥”", type: "comment", read: true, created_at: new Date(Date.now() - 3 * 86400000).toISOString() },
+  { id: "n7", from: "Dev Patel", text: "commented: “This lighting is unreal ”", type: "comment", read: true, created_at: new Date(Date.now() - 3 * 86400000).toISOString() },
 ];
 
 // Local shapes for the activity panel. Notification rows come back from the
@@ -100,7 +101,7 @@ function NotificationAvatar({ name, src, letter }: { name?: string; src?: string
   const [failed, setFailed] = useState(false);
   const initial = letter || (name || "A").charAt(0).toUpperCase();
   if (!src || failed) {
-    return <div style={{ width: 40, height: 40, borderRadius: "50%", background: "linear-gradient(135deg,var(--gold),var(--pink),var(--lavender))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 800, color: "#fff", flexShrink: 0 }}>{initial}</div>;
+    return <div style={{ width: 40, height: 40, borderRadius: "50%", background: "linear-gradient(135deg,var(--gold),var(--pink),var(--lavender))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 800, color: "#fff", flexShrink: 0 }}><Glyph v={initial} /></div>;
   }
   return <Image loading="lazy" src={src} alt={`${name || "Notification sender"}'s avatar`} width={40} height={40} onError={() => setFailed(true)} style={{ borderRadius: "50%", objectFit: "cover", backgroundColor: "var(--card-bg)", flexShrink: 0 }} />;
 }
@@ -785,14 +786,14 @@ export const MenuModal = memo(function MenuModal({
                   onClick={activate}
                   style={{ textAlign: "left", width: "100%" }}
                 >
-                  <div className="hamburger-item-icon" style={{ background: item.grad }}>{item.icon}</div>
+                  <div className="hamburger-item-icon" style={{ background: item.grad }}><Glyph v={item.icon} /></div>
                   <div><div className="hamburger-item-label">{item.label}</div><div className="hamburger-item-desc">{item.desc}</div></div>
                 </button>
               );
             })}
             <div style={{ marginTop: 16, padding: 16, borderRadius: 16, background: "linear-gradient(135deg, rgba(212,165,255,0.10) 0%, rgba(255,105,180,0.10) 100%)", border: "1px solid rgba(212,165,255,0.18)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-                {loginStreak > 0 && <div style={{ fontSize: 12, color: "var(--gold)", fontWeight: 700 }}>🔥 {loginStreak} day streak</div>}
+                {loginStreak > 0 && <div style={{ fontSize: 12, color: "var(--gold)", fontWeight: 700 }}><EmojiIcon e="🔥" /> {loginStreak} day streak</div>}
                 {questClaimables > 0 && <div style={{ fontSize: 11, color: "#FF69B4", fontWeight: 600, padding: "3px 10px", borderRadius: 99, background: "rgba(255,105,180,0.1)", border: "1px solid rgba(255,105,180,0.2)" }}>{questClaimables} reward{questClaimables > 1 ? "s" : ""} ready</div>}
               </div>
               <div style={{ fontSize: 11, color: "var(--text2)", fontWeight: 600, textTransform: "uppercase", letterSpacing: ".5px", marginBottom: 10 }}>Your Quests</div>
@@ -802,7 +803,7 @@ export const MenuModal = memo(function MenuModal({
                 const pct = Math.round((q.progress / q.target) * 100);
                 return (
                   <div key={q.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", borderBottom: "1px solid var(--border-subtle)" }}>
-                    <span style={{ fontSize: 16, flexShrink: 0 }}>{q.icon}</span>
+                    <span style={{ fontSize: 16, flexShrink: 0 }}><Glyph v={q.icon} /></span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{q.title}</div>
                       <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4 }}>

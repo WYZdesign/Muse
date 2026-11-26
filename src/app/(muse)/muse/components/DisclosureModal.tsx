@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { STRINGS } from "@/lib/strings";
 import type { ShootDisclosure } from "./types";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type DisclosureForm = {
   compensationAmount: string;
@@ -108,7 +109,7 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
   const section = (title: string, icon: string) => (
     <div style={{ marginBottom: 20 }}>
       <div style={{ fontSize: 15, fontWeight: 700, color: "#ffd700", marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ fontSize: 18 }}>{icon}</span> {title}
+        <span style={{ fontSize: 18 }}><Glyph v={icon} /></span> {title}
       </div>
     </div>
   );
@@ -145,7 +146,7 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
     return (
       <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
         <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 32, maxWidth: 420, width: "90%", textAlign: "center" }}>
-          <div style={{ fontSize: 48, marginBottom: 16 }}>🚫</div>
+          <div style={{ fontSize: 48, marginBottom: 16 }}><EmojiIcon e="🚫" /></div>
           <h2 style={{ fontSize: 20, fontWeight: 800, color: "#ff4444", marginBottom: 12 }}>Request Blocked</h2>
           <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", marginBottom: 8, lineHeight: 1.6 }}>{blockedReason}</p>
           <p style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>This incident has been logged. Repeated violations may result in account suspension.</p>
@@ -161,7 +162,7 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
     return (
       <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
         <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700", marginBottom: 16 }}>📋 Shoot Disclosure</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700", marginBottom: 16 }}><EmojiIcon e="📋" /> Shoot Disclosure</h2>
           <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 16 }}>Both parties must confirm the same terms. Please review carefully.</p>
 
           <div style={{ fontSize: 13, color: "#f5f0ff", lineHeight: 1.8 }}>
@@ -183,8 +184,8 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
               <div style={{ marginTop: 4 }}>
                 {(disc).boundary_no_penetration && <span style={{ color: "#4ecdc4" }}>✓ No penetration</span>}
                 {(disc).boundary_no_touching && <span style={{ color: "#4ecdc4", marginLeft: 12 }}>✓ No touching between parties</span>}
-                {(disc).boundary_explicit_acts && <span style={{ color: "#ff6b6b", marginLeft: 12 }}>⚠ Explicit acts included</span>}
-                {(disc).boundary_penetration && <span style={{ color: "#ff6b6b", marginLeft: 12 }}>⚠ Penetration included</span>}
+                {(disc).boundary_explicit_acts && <span style={{ color: "#ff6b6b", marginLeft: 12 }}><EmojiIcon e="⚠" /> Explicit acts included</span>}
+                {(disc).boundary_penetration && <span style={{ color: "#ff6b6b", marginLeft: 12 }}><EmojiIcon e="⚠" /> Penetration included</span>}
               </div>
             </div>
             <div style={{ marginTop: 8 }}><strong>Others present:</strong> {(disc).others_present ? `${(disc).others_count}. ${(disc).others_desc || "See details"}` : "No. Solo shoot"}</div>
@@ -208,7 +209,7 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 560, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}>📋 Shoot Disclosure</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}><EmojiIcon e="📋" /> Shoot Disclosure</h2>
           <button onClick={onCancel} aria-label="Close" style={{ background: "none", border: "none", color: "rgba(255,255,255,0.5)", fontSize: 20, cursor: "pointer" }}>✕</button>
         </div>
         <p style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginBottom: 20, lineHeight: 1.5 }}>
@@ -270,8 +271,8 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
             {checkbox("No touching between parties", form.boundaryNoTouching, v => set("boundaryNoTouching", v), "Checked = boundaries are clear")}
 
             <div style={{ fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,0.7)", marginBottom: 8, marginTop: 16 }}>Content Boundaries</div>
-            {checkbox("Explicit sexual acts", form.boundaryExplicitActs, v => set("boundaryExplicitActs", v), "⚠ If checked with payment → auto-blocked")}
-            {checkbox("Penetration", form.boundaryPenetration, v => set("boundaryPenetration", v), "⚠ If checked with payment → auto-blocked")}
+            {checkbox("Explicit sexual acts", form.boundaryExplicitActs, v => set("boundaryExplicitActs", v), "If checked with payment → auto-blocked")}
+            {checkbox("Penetration", form.boundaryPenetration, v => set("boundaryPenetration", v), "If checked with payment → auto-blocked")}
             {checkbox("No penetration", form.boundaryNoPenetration, v => set("boundaryNoPenetration", v), "Checked = boundaries are clear")}
           </div>
         )}
@@ -334,14 +335,14 @@ export default function DisclosureModal({ responderName, responderId, bookingId,
             </button>
           ) : (
             <button onClick={handleSubmit} disabled={loading || !form.agreeTerms} style={{ padding: "10px 24px", borderRadius: 12, background: wouldBlock ? "rgba(255,50,50,0.8)" : "linear-gradient(135deg, #ffd700, #ff8c00)", border: "none", color: "#0a0612", fontSize: 13, fontWeight: 700, cursor: loading || !form.agreeTerms ? "not-allowed" : "pointer", opacity: !form.agreeTerms ? 0.5 : 1 }}>
-              {loading ? "Sending..." : wouldBlock ? "⚠ Review & Submit" : "Send Disclosure"}
+              {loading ? "Sending..." : wouldBlock ? "Review & Submit" : "Send Disclosure"}
             </button>
           )}
         </div>
 
         {wouldBlock && (
           <p style={{ fontSize: 11, color: "#ff6b6b", marginTop: 10, textAlign: "center" }}>
-            ⚠ This combination (NSFW content + payment) will be blocked per Musa terms.
+            <EmojiIcon e="⚠" /> This combination (NSFW content + payment) will be blocked per Musa terms.
           </p>
         )}
       </div>

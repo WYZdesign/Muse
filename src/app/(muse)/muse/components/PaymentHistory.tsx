@@ -4,6 +4,7 @@
 import { useState, useEffect, useId } from "react";
 import { authFetch } from "../lib/auth-client";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // A payment party is either a populated profile object (id/name/avatar) or a
 // raw user-id string, depending on how the row joined.
@@ -103,7 +104,7 @@ export default function PaymentHistory({ userId, onClose }: Props) {
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 id={titleId} style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}>💰 Payment History</h2>
+          <h2 id={titleId} style={{ fontSize: 18, fontWeight: 800, color: "#ffd700" }}><EmojiIcon e="💰" /> Payment History</h2>
           <button onClick={onClose} aria-label="Close payment history" style={{ width: 44, height: 44, background: "none", border: "none", color: "rgba(255,255,255,0.5)", fontSize: 20, cursor: "pointer" }}>✕</button>
         </div>
 
@@ -139,7 +140,7 @@ export default function PaymentHistory({ userId, onClose }: Props) {
           <div style={{ textAlign: "center", padding: 30, color: "rgba(255,255,255,0.4)" }}>Loading...</div>
         ) : activeList.length === 0 ? (
           <div style={{ textAlign: "center", padding: 30, color: "rgba(255,255,255,0.4)" }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>💸</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="💸" /></div>
             <div>No {tab} payments yet</div>
             <div style={{ fontSize: 11, marginTop: 4 }}>Payments from bookings will appear here</div>
           </div>

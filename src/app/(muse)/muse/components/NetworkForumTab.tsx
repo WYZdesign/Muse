@@ -6,6 +6,7 @@
 
 import { FiArrowLeft, FiShare2, FiFlag, FiMessageCircle, FiChevronDown, FiChevronUp, FiSearch } from "react-icons/fi";
 import type { NetworkForumPost, CurrentUser } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface NetworkForumTabProps {
   showNewPost: boolean;
@@ -146,7 +147,7 @@ export function NetworkForumTab({
           <div key={post.id} className="conn-card" style={{ flexDirection: "column", marginBottom: 8, padding: 14 }}>
             {post.pinned && (
               <div style={{ fontSize: 10, color: "var(--gold)", fontWeight: 700, marginBottom: 4 }}>
-                {"📌"} Pinned
+                <EmojiIcon e="📌" /> Pinned
               </div>
             )}
             <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
@@ -207,7 +208,7 @@ export function NetworkForumTab({
                   </button>
                   {/* Torreé audit (2026-09-16): forum-post-pin was already built and
                       registered server-side (author-or-admin, toggles) but had no
-                      caller anywhere — the "📌 Pinned" badge above could never
+                      caller anywhere — the "Pinned" badge above could never
                       actually appear. Author-gated here client-side to match the
                       server's own check (isAuthor || isAdmin) — an admin pinning
                       someone else's post is a moderation action that belongs in the
@@ -219,7 +220,7 @@ export function NetworkForumTab({
                       style={{ background: "none", border: "none", color: post.pinned ? "var(--gold)" : "var(--text2)", fontSize: 11, display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}
                       onClick={() => onTogglePin(post)}
                     >
-                      📌 {post.pinned ? "Unpin" : "Pin"}
+                      <EmojiIcon e="📌" /> {post.pinned ? "Unpin" : "Pin"}
                     </button>
                   )}
                 </div>

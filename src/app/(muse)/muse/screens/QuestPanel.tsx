@@ -6,6 +6,7 @@ import StreakWidget from "../components/StreakWidget";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { rotateQuests } from "@/lib/questEngine";
 import type { Quest } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // A quest board row. Mirrors the get-quests payload (page-models Quest) plus the
 // reward/description fields the card renders. `reward_amount` is part of the
@@ -130,7 +131,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
       const data = await res.json();
       if (data.success && data.reward) {
         if (data.grantedUntil) {
-          showToast(`👑 ${data.reward.reward_label} — Pro until ${new Date(data.grantedUntil).toLocaleDateString()}`);
+          showToast(`${data.reward.reward_label} — Pro until ${new Date(data.grantedUntil).toLocaleDateString()}`);
         } else {
           onRewardGranted?.(data.reward.reward_type || "like", data.reward.reward_amount || 1);
           showToast(`✓ Claimed: ${data.reward.reward_label || "Reward"}`);
@@ -205,7 +206,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
               onClick={() => setStreakOpen(true)}
               style={{ flexShrink: 0, display: "flex", alignItems: "center", gap: 10, padding: "10px 14px", borderRadius: 12, background: "var(--card-bg)", border: "1px solid var(--border-subtle)" }}
             >
-              <span style={{ fontSize: 22 }}>🔥</span>
+              <span style={{ fontSize: 22 }}><EmojiIcon e="🔥" /></span>
               <span style={{ fontSize: 16, fontWeight: 700, color: "var(--gold)" }}>{loginStreak}</span>
               <span style={{ fontSize: 12, color: "var(--text2)" }}>day streak</span>
               <span style={{ marginLeft: "auto", color: "var(--muted)", fontSize: 13 }}>▼</span>
@@ -268,7 +269,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
             color: "#FFD700",
             flexShrink: 0,
           }}>
-            <span style={{ fontSize: 16, display: "none" }}>🎁</span>
+            <span style={{ fontSize: 16, display: "none" }}><EmojiIcon e="🎁" /></span>
             {claimableCount} quest{claimableCount !== 1 ? "s" : ""} ready to claim!
           </div>
         )}
@@ -296,7 +297,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
         <div style={{ flex: 1, overflowY: "auto", overflowX: "hidden", padding: "14px 16px 52px", display: "block", WebkitOverflowScrolling: "touch" }}>
           {visible.length === 0 && (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 48, textAlign: "center", gap: 12 }}>
-              <div style={{ fontSize: 36 }}>📋</div>
+              <div style={{ fontSize: 36 }}><EmojiIcon e="📋" /></div>
               <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)" }}>No quests in this category</div>
               <div style={{ fontSize: 13, color: "var(--text2)", maxWidth: 280 }}>Switch to a different filter or check back later.</div>
             </div>
@@ -352,7 +353,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
                   flexWrap: "wrap",
                 }}>
                   {/* Emoji — no bubble, just raw character */}
-                  <span style={{ fontSize: 20, lineHeight: 1, flexShrink: 0 }}>{q.icon}</span>
+                  <span style={{ fontSize: 20, lineHeight: 1, flexShrink: 0 }}><Glyph v={q.icon} /></span>
 
                   {/* Name + reward */}
                   <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

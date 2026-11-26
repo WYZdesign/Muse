@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { authFetch, getAccessToken } from "@/app/(muse)/muse/lib/auth-client";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export default function VerifyReturnPage() {
   const [status, setStatus] = useState<"checking" | "verified" | "pending" | "error">("checking");
@@ -55,7 +56,7 @@ export default function VerifyReturnPage() {
     <div style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", background: "#0a0612", color: "#f5f0ff", fontFamily: "'Inter', system-ui, sans-serif" }}>
       <div style={{ textAlign: "center", maxWidth: 380, padding: 24 }}>
         <div style={{ fontSize: 52, marginBottom: 16 }}>
-          {status === "verified" ? "✅" : status === "pending" ? "⏳" : status === "error" ? "⚠️" : "🪪"}
+          <EmojiIcon e={status === "verified" ? "✅" : status === "pending" ? "⏳" : status === "error" ? "⚠️" : "🪪"} />
         </div>
         <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 10 }}>
           {status === "verified" ? "Verification Complete" : "Musa by WYZ Verification"}

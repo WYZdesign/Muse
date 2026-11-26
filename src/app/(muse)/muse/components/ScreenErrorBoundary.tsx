@@ -3,6 +3,7 @@
 // Per-screen error boundary with a retry state.
 
 import React from "react";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 interface State { hasError: boolean; error: Error | null }
 
@@ -35,7 +36,7 @@ export class ScreenErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 40, gap: 14 }}>
-          <div style={{ fontSize: 36 }}>😵</div>
+          <div style={{ fontSize: 36 }}><EmojiIcon e="😵" /></div>
           <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>Something went wrong</div>
           <div style={{ fontSize: 12, color: "var(--muted)", textAlign: "center", maxWidth: 280 }}>
             This screen hit an unexpected error. Your data is safe.

@@ -10,6 +10,7 @@ import { ZODIAC_FULL, MBTI_FULL, LIFE_PATH_FULL, BadgeInfoModal, type BadgeInfo 
 import { viewerSide, viewerSideOf, getMuseRole, type MuseRole } from "@/lib/role";
 import type { Match, Screen } from "./types";
 import type { ViewProfile } from "../page-models";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const roleBadgeText = (role: string) => role === "muse" ? "Musa" : role === "industry" ? "Industry" : "Creative";
 
@@ -121,7 +122,7 @@ const MatchCard = memo(function MatchCard({ m, view, isNew, actions }: MatchCard
               : { position: "absolute", inset: 0, background: "#1a0a2e", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 800, color: "#ff8a80", flexDirection: "column", gap: 3 }}
             title="Verify your identity to see this photo"
           >
-            <span>🔒</span><span style={{ fontSize: 9 }}>18+</span>
+            <span><EmojiIcon e="🔒" /></span><span style={{ fontSize: 9 }}>18+</span>
           </div>
         ) : isList ? (
           <div
@@ -254,7 +255,7 @@ const MatchCard = memo(function MatchCard({ m, view, isNew, actions }: MatchCard
           const last = m.messages?.[m.messages.length - 1];
           if (!last?.text) return null;
           return (
-            <div style={{ marginTop: 6, fontSize: 12, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}>💬 {last.text}</div>
+            <div style={{ marginTop: 6, fontSize: 12, color: "var(--muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 220 }}><EmojiIcon e="💬" /> {last.text}</div>
           );
         })()}
       </div>

@@ -17,6 +17,7 @@ import type { Screen } from "../components/types";
 import type { CurrentUser, ViewProfile, AuthFetchFn, FeedPostRow, FeedReply, FeedStory } from "../page-models";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface FeedScreenProps {
   screen: Screen;
@@ -262,7 +263,7 @@ export const FeedScreen = memo(function FeedScreen({
       try {
         const r = await apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "create-moment", text: "", img: url }) });
         if (!r.ok) throw new Error("failed");
-        showToast("Shared to Feed & BTS ✨");
+        showToast("Shared to Feed & BTS");
         apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "track-quest", action_keys: ["create_moment", "post_bts"] }) }).catch(() => {});
       } catch {
         setStories(prev => prev.filter(s => s.id !== momentId));
@@ -391,7 +392,7 @@ export const FeedScreen = memo(function FeedScreen({
               <div style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 12px", marginBottom: 8, borderRadius: 12, background: "rgba(255,107,107,0.12)", border: "1px solid rgba(255,107,107,0.35)" }}>
                 <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ff6b6b", flexShrink: 0 }} />
                 <span style={{ flex: 1, fontSize: 13, fontWeight: 700, color: "var(--text)" }}>
-                  {rec.recording === "voice" ? "🎤 Recording voice" : "🎥 Recording video"} · {rec.fmt(rec.recordSecs * 1000)}
+                  {rec.recording === "voice" ? "Recording voice" : "Recording video"} · {rec.fmt(rec.recordSecs * 1000)}
                 </span>
                 <button type="button" onClick={rec.cancel} style={{ background: "none", border: "none", color: "var(--muted)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>Cancel</button>
                 <button type="button" onClick={rec.stop} className="btn btn-gold" style={{ padding: "6px 14px", fontSize: 12, display: "flex", alignItems: "center", gap: 6 }}><FiSquare size={12} /> Stop</button>
@@ -433,11 +434,11 @@ export const FeedScreen = memo(function FeedScreen({
                 style={{ width: 44, height: 44, borderRadius: 10, background: "var(--glass)", border: "1px solid var(--border-subtle)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--text2)", flexShrink: 0 }}>
                 <FiVideo size={16} />
               </button>
-              <button aria-label="Add emoji" style={{ width: 44, height: 44, borderRadius: 10, background: "var(--glass)", border: "1px solid var(--border-subtle)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 16, color: "var(--text2)", flexShrink: 0 }} onClick={() => setShowEmojiPicker(!showEmojiPicker)}>😊</button>
+              <button aria-label="Add emoji" style={{ width: 44, height: 44, borderRadius: 10, background: "var(--glass)", border: "1px solid var(--border-subtle)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", fontSize: 16, color: "var(--text2)", flexShrink: 0 }} onClick={() => setShowEmojiPicker(!showEmojiPicker)}><EmojiIcon e="😊" /></button>
               {feedClip && (
                 <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 6, padding: "6px 10px", borderRadius: 10, background: "rgba(255,215,0,0.12)", border: "1px solid rgba(255,215,0,0.3)", flexShrink: 0 }}>
                   <span style={{ fontSize: 12, color: "var(--gold)", fontWeight: 700 }}>
-                    {feedClip.kind === "voice" ? "🎤 Voice" : "🎥 Video"} {rec.fmt(feedClip.durationMs)}
+                    {feedClip.kind === "voice" ? "Voice" : "Video"} {rec.fmt(feedClip.durationMs)}
                   </span>
                   <button onClick={() => setFeedClip(null)} aria-label="Remove clip" style={{ background: "none", border: "none", color: "var(--gold)", cursor: "pointer", display: "flex", alignItems: "center" }}><FiX size={12} /></button>
                 </div>
@@ -487,13 +488,13 @@ export const FeedScreen = memo(function FeedScreen({
                 style={{ flexGrow: 1, flexShrink: 0, flexBasis: "auto", padding: "12px 0", fontSize: 13, fontWeight: 600, borderRadius: 12, whiteSpace: "nowrap", minHeight: 44 }}
                 onClick={() => openCamera("photo")}
               >
-                📷 BTS
+                <EmojiIcon e="📷" /> BTS
               </button>
             </div>
             {showEmojiPicker && (
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "8px 0" }}>
                 {["😍", "🔥", "⭐", "😂", "😢", "😡", "👍", "🎉", "✨", "💯", "👏", "🙌"].map(emoji => (
-                  <button key={emoji} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); } }} style={{ fontSize: 22, cursor: "pointer", transition: "transform .15s", background: "none", border: "none", padding: 0 }} onClick={() => { setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); }} onMouseEnter={ev => ev.currentTarget.style.transform = "scale(1.3)"} onMouseLeave={ev => ev.currentTarget.style.transform = "scale(1)"}>{emoji}</button>
+                  <button key={emoji} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); } }} style={{ fontSize: 22, cursor: "pointer", transition: "transform .15s", background: "none", border: "none", padding: 0 }} onClick={() => { setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); }} onMouseEnter={ev => ev.currentTarget.style.transform = "scale(1.3)"} onMouseLeave={ev => ev.currentTarget.style.transform = "scale(1)"}><Glyph v={emoji} /></button>
                 ))}
               </div>
             )}
@@ -565,7 +566,7 @@ export const FeedScreen = memo(function FeedScreen({
                     {post.kind === "voice" ? (
                       <>
                         <audio controls preload="metadata" src={post.mediaUrl || post.media_url} style={{ width: "100%" }} />
-                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>🎤 Voice post</div>
+                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}><EmojiIcon e="🎤" /> Voice post</div>
                         {post.transcript && (
                           <details style={{ fontSize: 12, color: "var(--text2)", marginTop: 4 }}>
                             <summary style={{ cursor: "pointer" }}>Transcript</summary>
@@ -576,7 +577,7 @@ export const FeedScreen = memo(function FeedScreen({
                     ) : (
                       <>
                         <video controls preload="metadata" src={post.mediaUrl || post.media_url} style={{ width: "100%", borderRadius: 12, display: "block", background: "#0f0a1a" }} />
-                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}>🎥 Video post</div>
+                        <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 4 }}><EmojiIcon e="🎥" /> Video post</div>
                       </>
                     )}
                   </div>
@@ -604,7 +605,7 @@ export const FeedScreen = memo(function FeedScreen({
                         disagreeing with itself. Switched engagement to a distinct ⚡ icon
                         so the two stats are visually distinguishable at a glance. */}
                     <span style={{ fontSize: 12, color: engagement > 0 ? "var(--gold)" : "var(--muted)", fontWeight: engagement > 0 ? 700 : 400 }} title={`Engagement: likes(${post.likes || 0}) · comments×2(${post.comments || 0}) · shares×3(${post.shares || 0})`}>
-                      ⚡ {fmt(engagement)}
+                      <EmojiIcon e="⚡" /> {fmt(engagement)}
                     </span>
                   </div>
                 </div>
@@ -625,7 +626,7 @@ export const FeedScreen = memo(function FeedScreen({
                           if (data?.replies?.length) setPostReplies(prev => ({ ...prev, [post.id]: data.replies ?? [] }));
                         }).catch(() => {});
                     }
-                  }}>💬 {post.comments}</button>
+                  }}><EmojiIcon e="💬" /> {post.comments}</button>
                   <button className="feed-action-btn" style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: "var(--text2)", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={() => setShareTarget(post as { id: number | string; text: string; img: string; author: string })}>Share</button>
                   <button className="feed-action-btn" title="Save for later" style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: post.saved ? "#FFD700" : "var(--text2)", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={() => { const newSaved = !post.saved; if (feedPostsStatic.some(p => p.id === post.id)) { setFeedPostsStatic(prev => prev.map(p => p.id === post.id ? ({ ...p, saved: newSaved }) : p)); } else { updateFeedPostState(post.id, p => ({ ...p, saved: newSaved })); } showToast(newSaved ? "Saved ✓" : "Removed from saves"); }}>{post.saved ? "Saved" : "Save"}</button>
                   <button type="button" className="feed-action-btn" aria-label={`Report ${post.author}'s post`} title="Report post" style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: "#ff6b6b", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={(e) => { e.stopPropagation(); setShowReport(true); setReportTarget({ id: post.id, type: "feed_post", name: post.author }); }}><FiFlag size={13} /> Report</button>
@@ -718,10 +719,10 @@ export const FeedScreen = memo(function FeedScreen({
                 const dFmt = (n: number) => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
                 return (
                   <div style={{ display: "flex", gap: 18, padding: "10px 0", borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)", marginBottom: 14, fontSize: 13, color: "var(--muted)", flexWrap: "wrap" }}>
-                    <span title="Views" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>👁 {dFmt(dViews)} views</span>
+                    <span title="Views" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><EmojiIcon e="👁" /> {dFmt(dViews)} views</span>
                     <span>✦ {dp.likes + (dp.liked ? 1 : 0)} likes</span>
-                    <span>💬 {dp.comments} replies</span>
-                    <span style={{ color: dEng > 0 ? "var(--gold)" : "var(--muted)", fontWeight: dEng > 0 ? 700 : 400 }} title="Engagement: likes + comments×2 + shares×3">⚡ {dFmt(dEng)} engagement</span>
+                    <span><EmojiIcon e="💬" /> {dp.comments} replies</span>
+                    <span style={{ color: dEng > 0 ? "var(--gold)" : "var(--muted)", fontWeight: dEng > 0 ? 700 : 400 }} title="Engagement: likes + comments×2 + shares×3"><EmojiIcon e="⚡" /> {dFmt(dEng)} engagement</span>
                   </div>
                 );
               })()}
@@ -776,7 +777,7 @@ export const FeedScreen = memo(function FeedScreen({
           <video ref={videoRef} autoPlay playsInline muted style={{ flex: 1, width: "100%", objectFit: "cover" }} />
           {camError && (
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, padding: 30, background: "#000" }}>
-              <div style={{ fontSize: 40 }}>📷</div>
+              <div style={{ fontSize: 40 }}><EmojiIcon e="📷" /></div>
               <div style={{ fontSize: 14, color: "var(--text2)", textAlign: "center", lineHeight: 1.6 }}>{camError}</div>
               <button className="btn btn-gold" style={{ padding: "10px 28px", borderRadius: 99 }} onClick={closeCamera}>{STRINGS.close}</button>
             </div>

@@ -8,6 +8,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { STRINGS } from "@/lib/strings";
 import { BEHIND_CAMERA, IN_FRONT_CAMERA, lookingForOptions } from "../components/types";
 import type { MuseModalsProps } from "./types";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = Pick<
   MuseModalsProps,
@@ -93,11 +94,11 @@ export function EditProfileModal({
         <input className="inp" aria-label="Media kit link" placeholder="Media Kit link (PDF or portfolio one-pager)" value={editMediaKit} onChange={e=>setEditMediaKit(e.target.value)} />
         <div style={{ marginBottom: 12 }}>
           <div className="side-label">Creative Type</div>
-          <div className="side-sub" style={{ marginBottom: 6 }}>🎬 Behind the Camera</div>
+          <div className="side-sub" style={{ marginBottom: 6 }}><EmojiIcon e="🎬" /> Behind the Camera</div>
           <div className="chips" style={{ marginBottom: 8 }}>
             {BEHIND_CAMERA.map(t => <button type="button" key={t} aria-pressed={editType===t} className={"chip"+(editType===t?" sel":"")} onClick={()=>{setEditType(t);setEditCustomTypePending(false);}}><span>{t}</span></button>)}
           </div>
-          <div className="side-sub" style={{ marginBottom: 6 }}>📸 In Front of the Camera</div>
+          <div className="side-sub" style={{ marginBottom: 6 }}><EmojiIcon e="📸" /> In Front of the Camera</div>
           <div className="chips">
             {IN_FRONT_CAMERA.map(t => <button type="button" key={t} aria-pressed={editType===t} className={"chip"+(editType===t?" sel":"")} onClick={()=>{setEditType(t);setEditCustomTypePending(false);}}><span>{t}</span></button>)}
             {/* Torreé audit item 6 */}

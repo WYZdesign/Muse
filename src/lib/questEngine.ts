@@ -40,7 +40,7 @@ export async function notifyQuestComplete(sb: SupabaseClient, userId: string, ti
   try {
     await sb.from("muse_notifications").insert({
       user_id: userId, type: "quest",
-      body: `⭐ Quest complete: ${title} — claim your reward in Profile → Quests`,
+      body: `Quest complete: ${title} — claim your reward in Profile → Quests`,
       read: false,
     });
   } catch { /* best-effort */ }

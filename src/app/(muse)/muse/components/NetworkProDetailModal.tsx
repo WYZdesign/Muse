@@ -9,6 +9,7 @@ import type { Professional } from "./types";
 import { buildProfessionalBadges } from "./badgeColors";
 import { STYLE_FULL, type BadgeInfo } from "./badgeInfo";
 import type { ChatLaunchTarget } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const SKILL_COLORS = [
   { bg: "rgba(212,165,255,0.18)", border: "rgba(212,165,255,0.35)", color: "#e6d3ff" },
@@ -135,7 +136,7 @@ export function NetworkProDetailModal({
                 const badges = buildProfessionalBadges(proDetail, { connected: connectedIds.has(proDetail.id) });
                 return badges.map((b) => (
                   <button type="button" key={b.label} onClick={() => onBadgeInfo({ name: b.label, desc: STYLE_FULL[b.label] || `A signal about this pro: ${b.label}.`, icon: b.icon, color: b.c })} style={{ minHeight: 44, fontSize: 11, padding: "4px 11px", borderRadius: 99, background: b.bg, border: `1px solid ${b.bd}`, color: b.c, fontWeight: 700, display: "flex", alignItems: "center", gap: 4, cursor: "pointer" }}>
-                    {b.icon} {b.label}
+                    <Glyph v={b.icon} /> {b.label}
                   </button>
                 ));
               })()}

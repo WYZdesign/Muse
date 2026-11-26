@@ -8,6 +8,7 @@ import { trackError } from "@/lib/errorTracker";
 import { OnboardingBirthdateField } from "./OnboardingBirthdateField";
 import type { OnboardingData } from "../hooks/useAuthOnboardingState";
 import type { CurrentUser, AuthUser, TestScreen, AuthFetchFn, ShowToastFn } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 /**
  * P2 extraction: the multi-step onboarding flow, moved verbatim out of page.tsx.
@@ -86,7 +87,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                       ))}
                     </div>
                     <div className="side-group">
-                      <div className="side-label">🎬 Behind the Camera</div>
+                      <div className="side-label"><EmojiIcon e="🎬" /> Behind the Camera</div>
                       <div className="side-sub">You make the work — crew, direction, craft.</div>
                       <div className="chips">
                         {BEHIND_CAMERA.map((t) => (
@@ -95,7 +96,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                       </div>
                     </div>
                     <div className="side-group" style={{ marginTop: 16 }}>
-                      <div className="side-label">📸 In Front of the Camera</div>
+                      <div className="side-label"><EmojiIcon e="📸" /> In Front of the Camera</div>
                       <div className="side-sub">You're the talent — on-camera, performing, audience-facing.</div>
                       <div className="chips">
                         {IN_FRONT_CAMERA.map((t) => (
@@ -342,7 +343,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                     <button type="button" className="ob-upload-zone" aria-label="Add profile photo" onClick={() => photoInputRef.current?.click()}>
                       {obProfilePic ? <Image loading="lazy" src={obProfilePic} alt="Profile" fill sizes="130px" style={{ objectFit: "cover", borderRadius: "50%" }} /> : (
                         <>
-                          <div className="ob-upload-icon">📸</div>
+                          <div className="ob-upload-icon"><EmojiIcon e="📸" /></div>
                           <div className="ob-upload-text">Tap to add photo</div>
                         </>
                       )}
@@ -402,7 +403,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                         {key:"soundcloud",icon:"🔊",label:"SoundCloud"},
                       ].map((s) => (
                         <button key={s.key} className={"ob-social-btn"+(obConnectedSocials[s.key]?" connected":"")} onClick={() => toggleSocial(s.key)}>
-                          <span className="ob-social-icon">{s.icon}</span>
+                          <span className="ob-social-icon"><Glyph v={s.icon} /></span>
                           <span>{s.label}</span>
                           <span className="ob-social-check">{obConnectedSocials[s.key] ? "✓" : "→"}</span>
                         </button>
@@ -428,7 +429,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                         <input className="inp" aria-label="Referral code" placeholder="MUSE-XXXXXX" value={obData.referralCode || ""} onChange={(e) =>setObData((prev) =>({...prev,referralCode:e.target.value}))} style={{margin:0,flex:1,textTransform:"uppercase",letterSpacing:1,fontFamily:"monospace"}} />
                       </div>
                       {obData.referralCode && obData.referralCode.length >= 6 && (
-                        <div style={{fontSize:11,color:"#4ecdc4",marginTop:8}}>🎉 You and your friend will both get a free month when you subscribe!</div>
+                        <div style={{fontSize:11,color:"#4ecdc4",marginTop:8}}><EmojiIcon e="🎉" /> You and your friend will both get a free month when you subscribe!</div>
                       )}
                     </div>
                     <button className="btn btn-gold" style={{padding:"18px 24px",fontSize:17,fontWeight:800,letterSpacing:0.3,marginTop:4}} onClick={async ()=>{

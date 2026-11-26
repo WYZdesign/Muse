@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getServiceClient } from "@/lib/supabase";
 import type { Metadata } from "next";
 import { getProfileShareUrl } from "@/lib/urls";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export const dynamic = "force-dynamic";
 
@@ -62,7 +63,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
             {p.name} {p.verified ? "✔" : ""}
           </h1>
           <div style={{color:"#FFB5C2",fontWeight:600}}>{p.type}</div>
-          {p.loc ? <div style={{color:"#aaa",fontSize:13}}>📍 {p.loc}</div> : null}
+          {p.loc ? <div style={{color:"#aaa",fontSize:13}}><EmojiIcon e="📍" /> {p.loc}</div> : null}
         </div>
       </div>
       {p.bio ? <p style={{marginTop:18,lineHeight:1.6,color:"#ddd"}}>{p.bio}</p> : null}
@@ -74,7 +75,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
       {(p.zodiac || p.mbti) ? (
         <div style={{marginTop:20,display:"flex",gap:20,color:"#ccc",fontSize:14}}>
           {p.zodiac ? <div>♈ {p.zodiac}</div> : null}
-          {p.mbti ? <div>🧠 {p.mbti}</div> : null}
+          {p.mbti ? <div><EmojiIcon e="🧠" /> {p.mbti}</div> : null}
         </div>
       ) : null}
       <a href="/muse" style={{display:"inline-block",marginTop:28,padding:"14px 28px",borderRadius:16,background:"linear-gradient(120deg,#FFD700,#FFBF00,#FFD700)",backgroundSize:"300% 300%",color:"#0a0612",fontWeight:800,textDecoration:"none"}}>Open Musa App</a>

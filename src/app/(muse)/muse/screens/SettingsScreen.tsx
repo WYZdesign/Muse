@@ -18,6 +18,7 @@ import { SettingsBriefTemplatesPanel, SettingsTeamPanel, SettingsHiringPanel } f
 import { SettingsRateSettingsPanel, SettingsPortfolioPanel, SettingsAvailabilityPanel } from "../components/SettingsPricingPanels";
 import { SettingsPrivacyToggles } from "../components/SettingsPrivacyToggles";
 import { SettingsHelpSupportSection } from "../components/SettingsHelpSupportSection";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const THEME_ABBR: Record<string, string> = { lasunset: "SUNSET", deepspace: "SPACE", nebula: "NEBULA", deepsea: "DEEPSEA", cinder: "CINDER", boreal: "BOREAL", sunrise: "SUNRISE", daylight: "DAY", sky: "SKY", rose: "ROSE", meadow: "MEADOW", frost: "FROST" };
 const DARK_THEMES = ["lasunset", "deepspace", "nebula", "deepsea", "cinder", "boreal"] as const;
@@ -432,7 +433,7 @@ export const SettingsScreen = memo(function SettingsScreen({
     <button type="button" key={item.label} className="settings-item" onClick={item.action} style={{ textAlign: "left", width: "100%" }}>
       <div className="settings-item-left">
         <div className="settings-icon" style={{ position: "relative" }}>
-          {item.icon}
+          <Glyph v={item.icon} />
           {item.dot && <span style={{ position: "absolute", top: -2, right: -2, width: 10, height: 10, borderRadius: "50%", background: "var(--pink)", border: "1.5px solid var(--bg)" }} />}
         </div>
         <div><div className="settings-label">{item.label}</div><div className="settings-sublabel">{item.desc}</div></div>
@@ -680,7 +681,7 @@ export const SettingsScreen = memo(function SettingsScreen({
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             {[{ k: "instagram", l: "Instagram", icon: <FiInstagram size={18} /> }, { k: "facebook", l: "Facebook", icon: <FiFacebook size={18} /> }, { k: "spotify", l: "Spotify", icon: <FiMusic size={18} /> }, { k: "soundcloud", l: "SoundCloud", icon: <FiHeadphones size={18} /> }].map(s => (
               <div key={s.k} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}><span style={{ color: "var(--text2)" }}>{s.icon}</span><span style={{ fontSize: 14, color: "var(--text)" }}>{s.l}</span></div>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}><span style={{ color: "var(--text2)" }}><Glyph v={s.icon} /></span><span style={{ fontSize: 14, color: "var(--text)" }}>{s.l}</span></div>
                 <div role="switch" aria-checked={!!obConnectedSocials[s.k]} aria-label={s.l} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSocial(s.k); } }} onClick={() => toggleSocial(s.k)} className={"toggle-track" + (obConnectedSocials[s.k] ? " active" : "")} style={{ width: 44, height: 24, borderRadius: 12, cursor: "pointer", position: "relative", transition: "all .3s", background: obConnectedSocials[s.k] ? "linear-gradient(135deg,var(--coral),var(--pink))" : "rgba(255,255,255,0.1)" }}>
                   <div style={{ width: 20, height: 20, borderRadius: 10, background: "#fff", position: "absolute", top: 2, left: obConnectedSocials[s.k] ? 22 : 2, transition: "all .3s" }} />
                 </div>

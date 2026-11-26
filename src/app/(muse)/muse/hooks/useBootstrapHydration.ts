@@ -140,15 +140,15 @@ export function useBootstrapHydration({
     // Handle post-checkout return: refresh tier from server
     const params = new URLSearchParams(window.location.search);
     const upgraded = params.get("upgraded");
-    if (upgraded) showToast("Welcome to Musa " + (upgraded.charAt(0).toUpperCase() + upgraded.slice(1)) + "! ✨");
+    if (upgraded) showToast("Welcome to Musa " + (upgraded.charAt(0).toUpperCase() + upgraded.slice(1)) + "!");
 
     // Handle Stripe Connect onboarding return
     const connected = params.get("connected");
-    if (connected === "true") showToast("Stripe account connected! You can now receive payments. 💰");
+    if (connected === "true") showToast("Stripe account connected! You can now receive payments.");
 
     // Handle booking-checkout return (create-booking-checkout success_url/cancel_url)
     const paymentResult = params.get("payment");
-    if (paymentResult === "success") showToast("Payment successful! Your session is booked. 🎉");
+    if (paymentResult === "success") showToast("Payment successful! Your session is booked.");
     else if (paymentResult === "cancelled") showToast("Payment cancelled");
 
     // Handle boost-checkout return (create-boost-checkout success_url/cancel_url).
@@ -162,14 +162,14 @@ export function useBootstrapHydration({
         apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "boost-purchase-complete", purchaseId: pendingBoostId }) })
           .then(r => r.json())
           .then(d => {
-            if (d?.success) showToast("Boost credit added! ⚡");
+            if (d?.success) showToast("Boost credit added!");
             else if (d?.code === "NOT_PAID") showToast("Payment still processing — your boost will appear shortly");
             else showToast(d?.error || "Couldn't confirm boost purchase — contact support if you were charged");
           })
           .catch(() => showToast("Couldn't confirm boost purchase — contact support if you were charged"))
           .finally(() => { try { safeRemoveItem("muse_pending_boost_purchase"); } catch { console.debug("[muse] pending boost marker could not be cleared"); } });
       } else {
-        showToast("Boost purchase successful! ⚡");
+        showToast("Boost purchase successful!");
       }
     } else if (boostResult === "cancelled") {
     try { safeRemoveItem("muse_pending_boost_purchase"); } catch { console.debug("[muse] pending boost marker could not be cleared"); }

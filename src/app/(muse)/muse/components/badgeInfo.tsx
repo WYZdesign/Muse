@@ -12,6 +12,7 @@
 import React from "react";
 import { FiX } from "react-icons/fi";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export const ZODIAC_FULL: Record<string, { icon: string; tag: string; desc: string }> = {
   Aries: { icon: "♈", tag: "The Pioneer", desc: "Bold, ambitious, and first to try something new. Great at kicking off projects and rallying collaborators." },
@@ -120,7 +121,7 @@ export function BadgeInfoModal({ info, onClose }: { info: BadgeInfo | null; onCl
     <div ref={trap} role="dialog" aria-modal="true" aria-label="Badge info" style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }} onClick={onClose}>
       <div style={{ background: "#1a0a2e", border: `1px solid ${info.color}40`, borderRadius: 20, padding: 24, maxWidth: 340, width: "100%", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-          <div style={{ width: 52, height: 52, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, background: `${info.color}20`, border: `1px solid ${info.color}40`, color: info.color, flexShrink: 0 }}>{info.icon}</div>
+          <div style={{ width: 52, height: 52, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, background: `${info.color}20`, border: `1px solid ${info.color}40`, color: info.color, flexShrink: 0 }}><Glyph v={info.icon} /></div>
           <div style={{ fontSize: 18, fontWeight: 800, color: "#fff", flex: 1 }}>{info.name}</div>
           <button type="button" aria-label="Close badge info" title="Close" onClick={onClose} style={{ width: 44, height: 44, margin: "-8px -8px 0 0", border: "none", borderRadius: 10, background: "transparent", color: "var(--text2)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}><FiX size={19} /></button>
         </div>

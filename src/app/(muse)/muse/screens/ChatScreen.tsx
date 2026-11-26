@@ -13,6 +13,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 import { isPaidTier } from "../components/subscriptionTiers";
 import type { Screen, Match } from "../components/types";
 import type { AuthUser, ViewProfile } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // One message in the active conversation. Match["messages"] only declares
 // from/text/time/img, but the live rows this screen renders also carry the
@@ -269,7 +270,7 @@ export const ChatScreen = memo(function ChatScreen({
                             <audio controls preload="metadata" src={m.mediaUrl} style={{ width: "100%" }} />
                           )}
                           <div style={{ fontSize: 10, color: "var(--muted)", marginTop: 3 }}>
-                            {m.from === "me" ? "You" : chatTarget?.name} · {m.kind === "voice" ? "🎤 voice" : "🎥 video"}{m.durationMs ? ` · ${fmtDur(m.durationMs)}` : ""}
+                            {m.from === "me" ? "You" : chatTarget?.name} · {m.kind === "voice" ? "voice" : "video"}{m.durationMs ? ` · ${fmtDur(m.durationMs)}` : ""}
                           </div>
                         </div>
                       ))}
@@ -388,7 +389,7 @@ export const ChatScreen = memo(function ChatScreen({
           <div className="messages" ref={messagesEndRef}>
             {(chatTarget.messages || []).length === 0 && !(typingTarget === chatTarget.id) && (
               <div style={{ textAlign: "center", padding: "48px 24px 24px", color: "var(--muted)" }}>
-                <div style={{ fontSize: 38, marginBottom: 12 }}>🌊</div>
+                <div style={{ fontSize: 38, marginBottom: 12 }}><EmojiIcon e="🌊" /></div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>{`You matched with ${chatTarget.name}`}</div>
                 <div style={{ fontSize: 12, color: "var(--text2)", lineHeight: 1.5 }}>Break the ice with a quick reply below, or send your own message to kick things off.</div>
               </div>
@@ -415,7 +416,7 @@ export const ChatScreen = memo(function ChatScreen({
                   <div style={{ marginBottom: 6 }}>
                     <audio controls preload="metadata" src={msg.mediaUrl} style={{ width: 220, maxWidth: "100%" }} />
                     <div style={{ fontSize: 10, opacity: 0.65, marginTop: 3 }}>
-                      🎤 Voice note{msg.durationMs ? ` · ${fmtDur(msg.durationMs)}` : ""}
+                      <EmojiIcon e="🎤" /> Voice note{msg.durationMs ? ` · ${fmtDur(msg.durationMs)}` : ""}
                     </div>
                     {msg.transcript && (
                       <details style={{ fontSize: 11, opacity: 0.8, marginTop: 4, maxWidth: 250 }}>
@@ -433,7 +434,7 @@ export const ChatScreen = memo(function ChatScreen({
                        <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontSize: 11, color: "#fff", background: "rgba(10,6,18,0.6)", padding: "4px 10px", borderRadius: 99, whiteSpace: "nowrap" }}>Tap to reveal</span>
                      )}
                      <div style={{ fontSize: 10, opacity: 0.65, marginTop: 3 }}>
-                       🎥 Video note{msg.durationMs ? ` · ${fmtDur(msg.durationMs)}` : ""}
+                       <EmojiIcon e="🎥" /> Video note{msg.durationMs ? ` · ${fmtDur(msg.durationMs)}` : ""}
                      </div>
                    </button>
                 )}

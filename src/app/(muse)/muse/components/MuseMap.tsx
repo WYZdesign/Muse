@@ -2,9 +2,11 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { CITY_GEO } from "./types";
 import { ALL_STUDIOS } from "./studios";
 import type { DiscoveryProfile } from "../lib/discover-deck";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Mapbox GL is loaded at runtime from a CDN script (see the script-injection
 // branch below), so there is no bundled type for it. These narrow shapes
@@ -143,7 +145,7 @@ export default function MuseMap({ filteredProfiles, myGeo, onClose }: { filtered
           if (!building.geo) continue;
           const el = document.createElement("div");
           el.style.cssText = `width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,${profile.color[0]},${profile.color[1]});border:2px solid #0a0612;box-shadow:0 0 14px rgba(233,30,99,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px`;
-          el.textContent = building.emoji || "🎬";
+          el.innerHTML = renderToStaticMarkup(<EmojiIcon e={building.emoji || "🎬"} size={16} />);
           el.setAttribute("aria-label", `${profile.name} — ${building.label}`);
           new w.mapboxgl.Marker({ element: el })
             .setLngLat([building.geo.long, building.geo.lat])
@@ -204,7 +206,7 @@ export default function MuseMap({ filteredProfiles, myGeo, onClose }: { filtered
     return (
       <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "#0a0612", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff" }}>
         <div style={{ textAlign: "center", padding: 24 }}>
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🗺️</div>
+          <div style={{ fontSize: 40, marginBottom: 12 }}><EmojiIcon e="🗺️" /></div>
           <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Map failed to load</div>
           <div style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 18 }}>The map provider could not be reached. Check your connection and try again.</div>
           <button onClick={onClose} style={{ background: "rgba(10,6,18,0.85)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 16px", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", backdropFilter: "blur(8px)" }}>← Back to cards</button>

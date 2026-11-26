@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { authFetch } from "@/app/(muse)/muse/lib/api";
 import RefundsTab from "./RefundsTab";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Report = {
   id: string; reporter_id: { id: string; name: string; avatar: string } | null;
@@ -198,12 +199,12 @@ export default function AdminModerationPanel() {
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
           <a href="/muse/admin" style={{ color: "rgba(255,255,255,0.5)", fontSize: 22, textDecoration: "none", padding: "4px 8px", borderRadius: 8, transition: "all .2s" }}>←</a>
-          <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 0 }}>🛡️ Community Safety</h1>
+          <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 0 }}><EmojiIcon e="🛡️" /> Community Safety</h1>
         </div>
         <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 12 }}>Review reports, manage accounts, and keep the community safe.</p>
         <div style={{ display: "flex", gap: 8, marginBottom: 24, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", scrollbarWidth: "thin" }}>
-          <a href="/muse/admin" style={{ display: "inline-block", padding: "8px 16px", borderRadius: 10, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", fontSize: 13, fontWeight: 600, textDecoration: "none", flexShrink: 0, whiteSpace: "nowrap" }}>📊 Dashboard</a>
-          <a href="/muse" style={{ display: "inline-block", padding: "8px 16px", borderRadius: 10, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", fontSize: 13, fontWeight: 600, textDecoration: "none", flexShrink: 0, whiteSpace: "nowrap" }}>🏠 Back to Musa by WYZ</a>
+          <a href="/muse/admin" style={{ display: "inline-block", padding: "8px 16px", borderRadius: 10, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", fontSize: 13, fontWeight: 600, textDecoration: "none", flexShrink: 0, whiteSpace: "nowrap" }}><EmojiIcon e="📊" /> Dashboard</a>
+          <a href="/muse" style={{ display: "inline-block", padding: "8px 16px", borderRadius: 10, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)", fontSize: 13, fontWeight: 600, textDecoration: "none", flexShrink: 0, whiteSpace: "nowrap" }}><EmojiIcon e="🏠" /> Back to Musa by WYZ</a>
         </div>
 
         {/* NSFW Batch Scan */}
@@ -218,7 +219,7 @@ export default function AdminModerationPanel() {
 
         {/* Tabs */}
         <div style={{ display: "flex", gap: 4, marginBottom: 24, background: "rgba(255,255,255,0.04)", borderRadius: 12, padding: 4, overflowX: "auto", flexWrap: "nowrap", WebkitOverflowScrolling: "touch", scrollbarWidth: "thin" }}>
-          {([["reports", `Reports (${reports.length})`], ["refunds", "Refunds"], ["strikes", `Warnings (${strikes.length})`], ["scans", `Review Queue${incidents.length ? ` ⚠${incidents.length}` : ""}`], ["custom", `Custom Values (${customValueProfiles.length})`], ["brain", "🧠 AI Assistant"], ["audit", "Activity Log"]] as const).map(([key, label]) => (
+          {([["reports", `Reports (${reports.length})`], ["refunds", "Refunds"], ["strikes", `Warnings (${strikes.length})`], ["scans", `Review Queue${incidents.length ? ` (${incidents.length})` : ""}`], ["custom", `Custom Values (${customValueProfiles.length})`], ["brain", "AI Assistant"], ["audit", "Activity Log"]] as const).map(([key, label]) => (
             <button key={key} onClick={() => loadTab(key)} style={{ flex: "1 0 auto", padding: "10px 14px", borderRadius: 8, background: tab === key ? "rgba(255,215,0,0.15)" : "transparent", border: "none", color: tab === key ? "#ffd700" : "rgba(255,255,255,0.5)", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
               {label}
             </button>
@@ -230,7 +231,7 @@ export default function AdminModerationPanel() {
           <div>
             {reports.length === 0 ? (
               <div style={{ ...box, textAlign: "center", padding: 40, color: "rgba(255,255,255,0.4)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>📋</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="📋" /></div>
                 <div>No reports yet</div>
               </div>
             ) : reports.map(r => (
@@ -270,7 +271,7 @@ export default function AdminModerationPanel() {
             <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 12 }}>Content awaiting review, newest first.</div>
             {incidents.length === 0 && scanRows.length === 0 && (
               <div style={{ ...box, textAlign: "center", padding: 40, color: "rgba(255,255,255,0.4)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>🛡️</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="🛡️" /></div>
                 <div>No items in the review queue</div>
               </div>
             )}
@@ -278,7 +279,7 @@ export default function AdminModerationPanel() {
               <div key={i.id} style={{ ...box, marginBottom: 10, borderColor: i.severity === "critical" ? "rgba(255,50,50,0.5)" : "rgba(255,150,0,0.35)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: i.severity === "critical" ? "#ff3232" : "#ff9600" }}>
-                    {i.type === "csam" ? "🚨 CSAM" : "⚠️"} {i.type}
+                    {i.type === "csam" ? "CSAM" : <EmojiIcon e="⚠️" />} {i.type}
                   </span>
                   <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)" }}>{new Date(i.created_at).toLocaleString()}</span>
                 </div>
@@ -300,7 +301,7 @@ export default function AdminModerationPanel() {
               <div key={s.id} style={{ ...box, marginBottom: 8, opacity: s.safe ? 0.65 : 1 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
                   <span style={{ fontSize: 12, fontWeight: 700, color: s.is_csam ? "#ff3232" : s.safe ? "rgba(255,255,255,0.6)" : "#ff9600" }}>
-                    {s.is_csam ? "🚨 CSAM · " : !s.safe ? "⚠ FLAGGED · " : "🎬 "}{s.file_name || "(unnamed)"}
+                    {s.is_csam ? "CSAM ·" : !s.safe ? "FLAGGED ·" : ""}{s.file_name || "(unnamed)"}
                   </span>
                   <span style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", whiteSpace: "nowrap" }}>{new Date(s.scanned_at).toLocaleString()}</span>
                 </div>
@@ -338,7 +339,7 @@ export default function AdminModerationPanel() {
             </div>
             {customValueProfiles.length === 0 ? (
               <div style={{ ...box, textAlign: "center", padding: 40, color: "rgba(255,255,255,0.4)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>✏️</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="✏️" /></div>
                 <div>No custom values pending review</div>
               </div>
             ) : customValueProfiles.map(p => (
@@ -366,7 +367,7 @@ export default function AdminModerationPanel() {
           <div>
             {strikes.length === 0 ? (
               <div style={{ ...box, textAlign: "center", padding: 40, color: "rgba(255,255,255,0.4)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>⚡</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="⚡" /></div>
                 <div>No strikes issued</div>
               </div>
             ) : strikes.map(s => (
@@ -398,7 +399,7 @@ export default function AdminModerationPanel() {
         {tab === "brain" && (
           <div>
             <div style={{ ...box, marginBottom: 20 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: "#ffd700", marginBottom: 8 }}>🧠 Community Insights</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: "#ffd700", marginBottom: 8 }}><EmojiIcon e="🧠" /> Community Insights</div>
               <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginBottom: 12 }}>
                 Ask questions about your community in plain language. Read-only — nothing gets changed.
               </p>
@@ -435,7 +436,7 @@ export default function AdminModerationPanel() {
             </div>
             {auditLog.length === 0 ? (
               <div style={{ ...box, textAlign: "center", padding: 30, color: "rgba(255,255,255,0.4)" }}>
-                <div style={{ fontSize: 32, marginBottom: 8 }}>📝</div>
+                <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="📝" /></div>
                 <div>No activity yet — use the AI Assistant tab to get started</div>
               </div>
             ) : auditLog.map(l => (

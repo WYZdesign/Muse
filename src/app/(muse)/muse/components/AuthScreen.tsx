@@ -2,6 +2,7 @@
 "use client";
 
 import type { AuthMode, FormErrors, OAuthProvider, AuthFetchFn, ShowToastFn } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 /**
  * P2 extraction: the auth (log in / sign up) screen, moved verbatim out of page.tsx.
@@ -53,7 +54,7 @@ export function AuthScreen({ authMode, setAuthMode, authEmail, setAuthEmail, for
                   {formErrors.email && <div className="error-msg">{formErrors.email}</div>}
                   <div style={{position:"relative"}}>
                     <input className={"inp"+(formErrors.pass?" error":"")} placeholder="Password" type={showPass?"text":"password"} aria-label="Password" value={authPass} onChange={(e: React.ChangeEvent<HTMLInputElement>)=>{setAuthPass(e.target.value);setFormErrors((p: FormErrors)=>({...p,pass:""}))}} style={{paddingRight:44}} />
-                    <button type="button" onClick={()=>setShowPass((p: boolean)=>!p)} style={{position:"absolute",right:4,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"var(--muted)",cursor:"pointer",fontSize:18,padding:0,lineHeight:1,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center"}} aria-label={showPass?"Hide password":"Show password"}>{showPass?"🙈":"👁️"}</button>
+                    <button type="button" onClick={()=>setShowPass((p: boolean)=>!p)} style={{position:"absolute",right:4,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"var(--muted)",cursor:"pointer",fontSize:18,padding:0,lineHeight:1,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center"}} aria-label={showPass?"Hide password":"Show password"}>{showPass?<EmojiIcon e="🙈" />:<EmojiIcon e="👁️" />}</button>
                   </div>
                   {authMode==="signup" && authPass && (()=>{const l=authPass.length;const u=/[A-Z]/.test(authPass);const y=/[!@#$%^&*]/.test(authPass);const s=l>=8&&u&&y?l>=12?4:3:l>=6?2:1;const lbl=["","Weak","Fair","Strong","Very strong"][s];const col=["","var(--sunset)","var(--sunset-orange)","var(--amber)","var(--mint)"][s];const t=["","weak","fair","strong","vstrong"][s];return(<div><div className="pw-meter-label" style={{color:col}}>{lbl}</div><div className="pw-meter-wrap"><div className={"pw-meter-bar"+(s>=1?" "+t:"")}/><div className={"pw-meter-bar"+(s>=2?" "+t:"")}/><div className={"pw-meter-bar"+(s>=3?" "+t:"")}/><div className={"pw-meter-bar"+(s>=4?" "+t:"")}/></div></div>);})()}
                   {formErrors.pass && <div className="error-msg">{formErrors.pass}</div>}

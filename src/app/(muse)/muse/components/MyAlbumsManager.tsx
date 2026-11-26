@@ -7,6 +7,7 @@ import Image from "next/image";
 import { FiPlus, FiLock, FiGlobe, FiUsers, FiTrash2, FiX, FiStar } from "react-icons/fi";
 import { authFetch } from "../lib/api";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Album = {
   id: string;
@@ -224,7 +225,7 @@ export default function MyAlbumsManager({
               className={"access-pill" + (selected.access_level === level ? " active" : "")}
               onClick={() => changeAccess(selected.id, level)}
             >
-              {ACCESS_META[level].icon} {ACCESS_META[level].label}
+              <Glyph v={ACCESS_META[level].icon} /> {ACCESS_META[level].label}
             </button>
           ))}
         </div>
@@ -290,7 +291,7 @@ export default function MyAlbumsManager({
             {a.cover_url ? <Image src={a.cover_url} alt={a.title} fill sizes="(max-width: 600px) 50vw, 300px" /> : <div style={{ width: "100%", height: "100%", background: "var(--surface)" }} />}
             <div className="portfolio-item-overlay">
               <div className="portfolio-item-title">{a.title}</div>
-              <div className="portfolio-item-likes" style={{ display: "flex", alignItems: "center", gap: 4 }}>{ACCESS_META[a.access_level].icon} {a.photo_count} photos</div>
+              <div className="portfolio-item-likes" style={{ display: "flex", alignItems: "center", gap: 4 }}><Glyph v={ACCESS_META[a.access_level].icon} /> {a.photo_count} photos</div>
             </div>
           </button>
         ))}
@@ -314,7 +315,7 @@ export default function MyAlbumsManager({
             <div className="album-access-row" style={{ marginBottom: 16 }}>
               {(["public", "private", "invite"] as const).map(level => (
                 <button key={level} className={"access-pill" + (newAccess === level ? " active" : "")} onClick={() => setNewAccess(level)}>
-                  {ACCESS_META[level].icon} {ACCESS_META[level].label}
+                  <Glyph v={ACCESS_META[level].icon} /> {ACCESS_META[level].label}
                 </button>
               ))}
             </div>

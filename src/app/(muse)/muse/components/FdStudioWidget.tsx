@@ -4,6 +4,7 @@
 
 
 import React, { memo, useState } from "react";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface FdStudio {
   id: string;
@@ -152,7 +153,7 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
           border: "1px solid rgba(233,30,99,0.25)",
         }}
       >
-        <div style={{ fontSize: 26 }}>📸</div>
+        <div style={{ fontSize: 26 }}><EmojiIcon e="📸" /></div>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: "var(--text)" }}>FD Photo Studio — Los Angeles</div>
           <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>
@@ -182,7 +183,7 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
               color: "var(--text)",
             }}
           >
-            <div style={{ fontSize: 18 }}>{b.emoji}</div>
+            <div style={{ fontSize: 18 }}><Glyph v={b.emoji} /></div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>{b.label}</div>
               <div style={{ fontSize: 10.5, color: "var(--muted)", marginTop: 1 }}>{b.studios.length} studios · {b.hours} · {b.phone}</div>
@@ -248,7 +249,7 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
         aria-expanded={guideOpen}
         onClick={() => setGuideOpen(!guideOpen)}
       >
-        <div style={{ fontSize: 16 }}>📖</div>
+        <div style={{ fontSize: 16 }}><EmojiIcon e="📖" /></div>
         <div style={{ flex: 1 }}>Client Guide — booking, shooting & rules</div>
         <div style={{ fontSize: 12, color: guideOpen ? "#CE93D8" : "var(--gold)", fontWeight: 700 }}>{guideOpen ? "−" : "+"}</div>
       </button>
@@ -323,7 +324,7 @@ function Section({ icon, title, children, details }: { icon: string; title: stri
   return (
     <div style={{ marginBottom: 10 }}>
       <div style={{ fontSize: 11.5, fontWeight: 800, color: "var(--gold)", marginBottom: 2, display: "flex", alignItems: "center", gap: 6 }}>
-        <span>{icon}</span>
+        <span><Glyph v={icon} /></span>
         {title}
       </div>
       {children}

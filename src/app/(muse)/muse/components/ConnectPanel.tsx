@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback } from "react";
 import { authFetch } from "../lib/auth-client";
 import EmbeddedConnect from "./EmbeddedConnect";
 import LoadingOverlay from "./LoadingOverlay";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type ConnectStatus = {
   connected: boolean;
@@ -93,7 +94,7 @@ export default function ConnectPanel({ onClose }: Props) {
     <div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--gold)", borderRadius: 20, padding: 28, maxWidth: 480, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}>💰 Marketplace Payments</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="💰" /> Marketplace Payments</h2>
           <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer" }}>✕</button>
         </div>
 
@@ -156,7 +157,7 @@ export default function ConnectPanel({ onClose }: Props) {
             {/* Not connected */}
             <div style={{ padding: 16, background: "rgba(255,215,0,0.06)", borderRadius: 12, marginBottom: 16, borderLeft: "3px solid #ffd700" }}>
               <div style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", marginBottom: 4 }}>
-                {status?.connected ? "⚠️ Onboarding Incomplete" : "Not Connected"}
+                {status?.connected ? "Onboarding Incomplete" : "Not Connected"}
               </div>
               <div style={{ fontSize: 12, color: "var(--text2)" }}>
                 {status?.connected

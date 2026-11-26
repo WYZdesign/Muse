@@ -10,6 +10,7 @@ import { FiCamera, FiUsers, FiZap, FiShield, FiStar, FiArrowRight, FiMessageSqua
 import BackgroundScene from "@/components/BackgroundScene";
 import "@/components/BackgroundScene.css";
 import "./landing.css";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const QR_SOURCES = {
   default: "",
@@ -581,7 +582,7 @@ export default function MuseLandingPage({ initialSignupCount = 0 }: { initialSig
               <Reveal key={f.title} delay={i * 0.08}>
                 <TiltCard className="h-full">
                   <article className="muse-feature-card">
-                    <div className="muse-feature-icon">{f.icon}</div>
+                    <div className="muse-feature-icon"><Glyph v={f.icon} /></div>
                     <h3>{f.title}</h3>
                     <p>{f.desc}</p>
                   </article>
@@ -630,7 +631,7 @@ export default function MuseLandingPage({ initialSignupCount = 0 }: { initialSig
               <Reveal key={s.title} delay={i * 0.06}>
                 <TiltCard className="h-full">
                   <div className="muse-safety-card">
-                    {s.icon}
+                    <Glyph v={s.icon} />
                     <h3>{s.title}</h3>
                     <p>{s.desc}</p>
                   </div>

@@ -17,6 +17,7 @@ import { ensureDeviceTiltActive, getDeviceTilt } from "../hooks/useDeviceTilt";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import type { CurrentUser, AuthFetchFn } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // The Collab category chips (page.tsx's museCat state) and the categories a
 // brief itself can carry (briefCat, without the "all" filter value).
@@ -374,10 +375,10 @@ export const CollabScreen = memo(function CollabScreen({
                       disclosed by the global demo-mode indicator. */}
                   <div className="brief-meta" style={{ flexDirection: "column", alignItems: "center", gap: 2 }}>
                     <span className="brief-meta-item"><strong>{brief.budget}</strong></span>
-                    {brief.deadline && <span className="brief-meta-item">⏱ Timeline: {brief.deadline}</span>}
+                    {brief.deadline && <span className="brief-meta-item"><EmojiIcon e="⏱" /> Timeline: {brief.deadline}</span>}
                     {!demo && isOwnBrief(brief) && brief.cat !== "concept" && (
                       <span className="brief-meta-item" style={{ color: "var(--gold)" }}>
-                        👥 {brief.applicantCount || 0} applied
+                        <EmojiIcon e="👥" /> {brief.applicantCount || 0} applied
                       </span>
                     )}
                     {/* Competition signal for browsers, not just the poster (audit
@@ -388,7 +389,7 @@ export const CollabScreen = memo(function CollabScreen({
                         on a fresh post would read as a discouraging non-signal. */}
                     {!demo && !isOwnBrief(brief) && brief.cat !== "concept" && !!brief.applicantCount && (
                       <span className="brief-meta-item" style={{ color: "var(--muted)" }}>
-                        👥 {brief.applicantCount} interested
+                        <EmojiIcon e="👥" /> {brief.applicantCount} interested
                       </span>
                     )}
                                       {!demo && isOwnBrief(brief) && (() => {
@@ -397,7 +398,7 @@ export const CollabScreen = memo(function CollabScreen({
                       const names = Array.isArray(bv.viewers) ? bv.viewers.map((v) => v.name).filter(Boolean) : [];
                       return (
                         <span className="brief-meta-item" style={{ color: "var(--gold)" }} title="People who opened your brief">
-                          👁 {bv.viewCount} viewed{names.length ? ` · ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3}` : ""}` : ""}
+                          <EmojiIcon e="👁" /> {bv.viewCount} viewed{names.length ? ` · ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3}` : ""}` : ""}
                         </span>
                       );
                     })()}

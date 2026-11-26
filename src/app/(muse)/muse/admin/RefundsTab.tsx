@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { authFetch } from "@/app/(muse)/muse/lib/api";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type RefundRequest = {
   id: string;
@@ -91,7 +92,7 @@ export default function RefundsTab() {
 
       {refunds.length === 0 ? (
         <div style={{ ...box, textAlign: "center", padding: 40, color: "rgba(255,255,255,0.4)" }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>💸</div>
+          <div style={{ fontSize: 32, marginBottom: 8 }}><EmojiIcon e="💸" /></div>
           <div>No pending refunds</div>
         </div>
       ) : refunds.map(r => (

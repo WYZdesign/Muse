@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { FiZap } from "react-icons/fi";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 /**
  * "How did my boost do" panel for the user-scoped `boost-analytics` action.
@@ -131,7 +132,7 @@ export function BoostAnalyticsPanel({ apiFetch }: BoostAnalyticsPanelProps) {
         <div style={{ minWidth: 0 }}>
           {data.isBoosted ? (
             <>
-              <div style={{ fontSize: 14, fontWeight: 800, color: "var(--gold)" }}>⚡ Boost active</div>
+              <div style={{ fontSize: 14, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="⚡" /> Boost active</div>
               {data.expiresAt && <div style={{ fontSize: 12, color: "var(--text2)" }}>Until {formatWhen(data.expiresAt)}</div>}
             </>
           ) : (
@@ -161,7 +162,7 @@ export function BoostAnalyticsPanel({ apiFetch }: BoostAnalyticsPanelProps) {
         </>
       ) : (
         <div style={{ textAlign: "center", padding: "24px 12px", borderRadius: 12, background: "var(--card-bg)", border: "1px solid var(--border-subtle)" }}>
-          <div style={{ fontSize: 28, marginBottom: 6 }}>📈</div>
+          <div style={{ fontSize: 28, marginBottom: 6 }}><EmojiIcon e="📈" /></div>
           <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>No boost activity yet</div>
           <div style={{ fontSize: 12, color: "var(--text2)" }}>Activate a boost to see how many views, likes and matches it brings in.</div>
         </div>

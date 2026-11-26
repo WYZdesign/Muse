@@ -9,6 +9,7 @@ import { ALL_STUDIOS, type StudioProfile } from "../components/studios";
 import type { Screen } from "../components/types";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import type { AuthFetchFn } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // A studio profile as rendered here: the registry type plus the optional hero
 // image studios.ts attaches at module load.
@@ -91,7 +92,7 @@ export const StudiosScreen = memo(function StudiosScreen({
         {studio.buildings.length > 1 && (
           <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 8, paddingTop: 8, scrollbarWidth: "thin" }}>
             {studio.buildings.map((b) => (
-              <button key={b.id} onClick={() => setActiveBuilding(b.id)} style={{ flexShrink: 0, padding: "7px 12px", borderRadius: 99, border: "1px solid", borderColor: activeBuilding === b.id ? studio.color[0] : "rgba(255,255,255,0.1)", background: activeBuilding === b.id ? `${studio.color[0]}1e` : "transparent", color: activeBuilding === b.id ? studio.color[0] : "var(--text2)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>{b.emoji} {b.label}</button>
+              <button key={b.id} onClick={() => setActiveBuilding(b.id)} style={{ flexShrink: 0, padding: "7px 12px", borderRadius: 99, border: "1px solid", borderColor: activeBuilding === b.id ? studio.color[0] : "rgba(255,255,255,0.1)", background: activeBuilding === b.id ? `${studio.color[0]}1e` : "transparent", color: activeBuilding === b.id ? studio.color[0] : "var(--text2)", fontSize: 12, fontWeight: 700, cursor: "pointer" }}><Glyph v={b.emoji} /> {b.label}</button>
             ))}
           </div>
         )}
@@ -99,7 +100,7 @@ export const StudiosScreen = memo(function StudiosScreen({
         {/* Spaces (sub-widget) */}
         <div style={{ marginTop: 6 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--muted)", marginBottom: 8 }}>
-            <span>{building?.emoji}</span><span style={{ fontWeight: 700, color: "var(--text)" }}>{building?.label}</span>
+            <span><Glyph v={building?.emoji} /></span><span style={{ fontWeight: 700, color: "var(--text)" }}>{building?.label}</span>
             <span style={{ marginLeft: "auto" }}>{building?.hours} · {building?.phone}</span>
           </div>
           {(building?.studios || []).map((s) => (
@@ -128,7 +129,7 @@ export const StudiosScreen = memo(function StudiosScreen({
         {studio.rules && (
           <div style={{ marginTop: 16, padding: 14, borderRadius: 14, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
             <button type="button" aria-expanded={rulesOpen} onClick={() => setRulesOpen(!rulesOpen)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left", color: "var(--text)" }}>
-              <div style={{ fontSize: 18 }}>📖</div>
+              <div style={{ fontSize: 18 }}><EmojiIcon e="📖" /></div>
               <div style={{ flex: 1, fontSize: 13, fontWeight: 800 }}>Studio Guide — booking, rules & FAQs</div>
               <div style={{ fontSize: 12, color: rulesOpen ? studio.color[0] : "var(--gold)", fontWeight: 700 }}>{rulesOpen ? "−" : "+"}</div>
             </button>
@@ -136,7 +137,7 @@ export const StudiosScreen = memo(function StudiosScreen({
               <div style={{ marginTop: 10 }}>
                 {studio.rules.map((r) => (
                   <div key={r.title} style={{ marginBottom: 12 }}>
-                    <div style={{ fontSize: 11.5, fontWeight: 800, color: studio.color[0], marginBottom: 3, display: "flex", alignItems: "center", gap: 5 }}>{r.icon} {r.title}</div>
+                    <div style={{ fontSize: 11.5, fontWeight: 800, color: studio.color[0], marginBottom: 3, display: "flex", alignItems: "center", gap: 5 }}><Glyph v={r.icon} /> {r.title}</div>
                     {r.items.map((it, i) => <div key={i} style={{ fontSize: 11, color: "var(--text2)", lineHeight: 1.6, paddingLeft: 10, position: "relative" }}><span style={{ position: "absolute", left: 0, color: "var(--gold)" }}>·</span>{it}</div>)}
                   </div>
                 ))}
@@ -147,7 +148,7 @@ export const StudiosScreen = memo(function StudiosScreen({
 
         {/* Oracle — FD tab only (has scraped knowledge); others show general FAQ */}
         <div style={{ marginTop: 16, padding: 14, borderRadius: 14, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
-          <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>🔮 {studio.name} Oracle</div>
+          <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}><EmojiIcon e="🔮" /> {studio.name} Oracle</div>
           <input className="inp" aria-label="Ask about studio" placeholder={studio.id === "fd" ? "Ask about booking, pricing, what's included…" : "Ask about this studio…"} value={oracleQ} onChange={(e) => setOracleQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") askOracle(); }} style={{ margin: 0 }} />
           <button className="btn btn-gold" style={{ marginTop: 8, padding: "10px 0", borderRadius: 10, fontWeight: 700, fontSize: 12.5 }} onClick={askOracle}>Ask</button>
           {oracleAnswer && <div style={{ marginTop: 10, fontSize: 12, color: "var(--text2)", lineHeight: 1.6, padding: "10px 12px", borderRadius: 10, background: "rgba(255,215,0,0.06)" }}>{oracleAnswer}</div>}

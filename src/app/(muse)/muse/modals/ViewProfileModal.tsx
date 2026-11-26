@@ -7,6 +7,7 @@ import Image from "next/image";
 import { BadgeInfoModal, ZODIAC_FULL, MBTI_FULL, LIFE_PATH_FULL, STYLE_FULL } from "../components/badgeInfo";
 import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon } from "../components/traitIcons";
 import type { MuseModalsProps } from "./types";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = Pick<
   MuseModalsProps,
@@ -92,12 +93,12 @@ export function ViewProfileModal({
           {viewProfile.badges && viewProfile.badges.length > 0 && (
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
               {viewProfile.badges.map((b, i) => (
-                <span key={i} style={{padding:"3px 8px",borderRadius:99,background:b.bg||"rgba(255,215,0,0.1)",border:`1px solid ${b.bd||"rgba(255,215,0,0.2)"}`,fontSize:10,fontWeight:700,color:b.color||"var(--gold)",cursor:"pointer"}}>{b.icon} {b.name}</span>
+                <span key={i} style={{padding:"3px 8px",borderRadius:99,background:b.bg||"rgba(255,215,0,0.1)",border:`1px solid ${b.bd||"rgba(255,215,0,0.2)"}`,fontSize:10,fontWeight:700,color:b.color||"var(--gold)",cursor:"pointer"}}><Glyph v={b.icon} /> {b.name}</span>
               ))}
             </div>
           )}
           {viewProfile.bio && <p style={{color:"var(--text2)",lineHeight:1.6,fontSize:14,marginBottom:16}}>{viewProfile.bio}</p>}
-          {viewProfile.location && <div style={{fontSize:13,color:"var(--text2)",marginBottom:12}}>📍 {viewProfile.location}{typeof viewProfile.distanceMi==="number"?` · ${viewProfile.distanceMi} mi`:""}</div>}
+          {viewProfile.location && <div style={{fontSize:13,color:"var(--text2)",marginBottom:12}}><EmojiIcon e="📍" /> {viewProfile.location}{typeof viewProfile.distanceMi==="number"?` · ${viewProfile.distanceMi} mi`:""}</div>}
           {(viewProfile.styles || []).length > 0 && (
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
               {(viewProfile.styles || []).map((s:string)=><button key={s} onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:s,desc:STYLE_FULL[s]||"A creative style this member works in.",icon:"🎨",color:"#FFD700"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(255,215,0,0.1)",border:"1px solid rgba(255,215,0,0.2)",fontSize:10,fontWeight:600,color:"var(--gold)",cursor:"pointer"}}>{s}</button>)}
@@ -113,7 +114,7 @@ export function ViewProfileModal({
             {viewProfile.mbti && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`${viewProfile.mbti} — ${MBTI_FULL[viewProfile.mbti || ""]?.tag||""}`,desc:MBTI_FULL[viewProfile.mbti || ""]?.desc||"",icon:<MbtiIcon code={viewProfile.mbti || ""} size={16}/>,color:"#FFD700"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(255,215,0,0.1)",border:"1px solid rgba(255,215,0,0.2)",fontSize:10,fontWeight:600,color:"var(--gold)",cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><MbtiIcon code={viewProfile.mbti || ""} size={10}/> {viewProfile.mbti}</button>}
             {viewProfile.lifePath && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`Life Path ${viewProfile.lifePath}`,desc:LIFE_PATH_FULL[String(viewProfile.lifePath)]||"",icon:<LifePathIcon n={Number(viewProfile.lifePath)} size={16}/>,color:"#98FB98"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(152,251,152,0.1)",border:"1px solid rgba(152,251,152,0.2)",fontSize:10,fontWeight:600,color:"var(--mint)",cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><LifePathIcon n={Number(viewProfile.lifePath)} size={10}/> LP {viewProfile.lifePath}</button>}
           </div>
-          {typeof viewProfile.collabs === "number" && <div style={{fontSize:13,color:"var(--text2)",marginBottom:16}}>🤝 {viewProfile.collabs} collaborations</div>}
+          {typeof viewProfile.collabs === "number" && <div style={{fontSize:13,color:"var(--text2)",marginBottom:16}}><EmojiIcon e="🤝" /> {viewProfile.collabs} collaborations</div>}
           {viewProfileReviews.length > 0 && (
             <div style={{marginBottom:16}}>
               <div style={{fontSize:14,fontWeight:700,color:"var(--text)",marginBottom:8}}>Reviews</div>

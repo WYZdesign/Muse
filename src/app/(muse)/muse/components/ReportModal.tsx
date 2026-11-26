@@ -2,6 +2,7 @@
 import type { Ref } from "react";
 import { FiArrowLeft, FiX } from "react-icons/fi";
 import { trackError } from "@/lib/errorTracker";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type ReportTarget = {
   id: number | string;
@@ -64,7 +65,7 @@ export function ReportModal({ target, dialogRef, apiFetch, onClose, onReported }
             onClick={() => void submit(reason.label)}
             style={{ textAlign: "left", width: "100%" }}
           >
-            <div className="report-option-icon">{reason.icon}</div>
+            <div className="report-option-icon"><Glyph v={reason.icon} /></div>
             <div>
               <div className="report-option-text">{reason.label}</div>
               <div className="report-option-desc">{reason.desc}</div>

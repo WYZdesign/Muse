@@ -6,6 +6,7 @@
 import Image from "next/image";
 import { getMuseRole } from "@/lib/role";
 import type { MuseModalsProps } from "./types";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = Pick<
   MuseModalsProps,
@@ -71,7 +72,7 @@ export function IntentPickerModal({
               setIntentSelection(prev => prev.includes(intent) ? prev.filter(i => i !== intent) : [...prev, intent]);
             }} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 16px",border:"1px solid rgba(255,255,255,0.06)",borderRadius:14,background:intentSelection.includes(intent) ? "var(--gold)" : "var(--glass)",cursor:"pointer",width:"100%",textAlign:"left",transition:"all .15s"}}
             >
-              <span style={{fontSize:28}}>{icon}</span>
+              <span style={{fontSize:28}}><Glyph v={icon} /></span>
               <div style={{flex:1}}>
                 <div style={{fontSize:14,fontWeight:700,color:intentSelection.includes(intent) ? "#20180a" : "var(--text)"}}>{label}</div>
                 <div style={{fontSize:11,color:intentSelection.includes(intent) ? "rgba(32,24,10,0.72)" : "var(--muted)"}}>{desc}</div>

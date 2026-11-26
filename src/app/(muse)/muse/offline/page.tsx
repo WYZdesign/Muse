@@ -4,6 +4,7 @@
 
 
 import { useEffect, useState } from "react";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export default function OfflinePage() {
   const [clearing, setClearing] = useState(false);
@@ -43,7 +44,7 @@ export default function OfflinePage() {
       minHeight: "100dvh", padding: 32, background: "#0a0612", color: "#f5f0ff", textAlign: "center",
       fontFamily: "system-ui, sans-serif",
     }}>
-      <div style={{ fontSize: 56, marginBottom: 16 }}>📡</div>
+      <div style={{ fontSize: 56, marginBottom: 16 }}><EmojiIcon e="📡" /></div>
       <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8 }}>You&apos;re offline</h1>
       <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", maxWidth: 340, marginBottom: 24 }}>
         Musa needs an internet connection to show content. Check your connection and try again.

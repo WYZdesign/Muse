@@ -20,6 +20,7 @@ import { SESSIONS } from "../components/types";
 import HScroll from "../components/HScroll";
 import { STRINGS } from "@/lib/strings";
 import type { CurrentUser, AuthFetchFn, ViewProfile } from "../page-models";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface SessionsScreenProps {
   screen: Screen;
@@ -481,7 +482,7 @@ export const SessionsScreen = memo(function SessionsScreen({
                           onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: tier.label, desc: tier.key === "elite" ? "Musa's top tier — 25+ completed sessions and a 4.8+ average rating, among the most trusted hosts on Musa." : tier.key === "top" ? "Top Rated — 10+ completed sessions and a 4.5+ average rating, a proven and reliable host." : "Rising Muses — 3+ completed sessions and a 4.0+ average rating, building a strong track record.", icon: tier.icon, color: tier.color }); }}
                           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setBadgeInfo({ name: tier.label, desc: tier.key === "elite" ? "Musa's top tier — 25+ completed sessions and a 4.8+ average rating, among the most trusted hosts on Musa." : tier.key === "top" ? "Top Rated — 10+ completed sessions and a 4.5+ average rating, a proven and reliable host." : "Rising Muses — 3+ completed sessions and a 4.0+ average rating, building a strong track record.", icon: tier.icon, color: tier.color }); } }}
                           style={{ minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: 9.5, fontWeight: 800, letterSpacing: 0.3, padding: "2px 7px", borderRadius: 20, background: tier.bg, border: `1px solid ${tier.border}`, color: tier.color, textTransform: "uppercase", cursor: "pointer" }}
-                        >{tier.icon} {tier.label}</button>
+                        ><Glyph v={tier.icon} /> {tier.label}</button>
                       );
                     })()}
                   </div>
@@ -547,10 +548,10 @@ export const SessionsScreen = memo(function SessionsScreen({
                 Scoped to booker-side only so they stay consistent. */}
             {bookingReminders.filter(rem => !rem.isHost).length > 0 && (
               <div style={{ marginBottom: 12 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", marginBottom: 8 }}>☀️ Upcoming shoots</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", marginBottom: 8 }}><EmojiIcon e="☀️" /> Upcoming shoots</div>
                 {bookingReminders.filter(rem => !rem.isHost).map(rem => (
                   <div key={rem.bookingId} className="conn-card" style={{ marginBottom: 8, padding: 12, flexDirection: "row", alignItems: "center", gap: 10 }}>
-                    <div style={{ fontSize: 20 }}>📅</div>
+                    <div style={{ fontSize: 20 }}><EmojiIcon e="📅" /></div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{rem.sessionTitle || "Shoot"}</div>
                       <div style={{ fontSize: 11.5, color: "var(--muted)", marginTop: 2 }}>
@@ -632,7 +633,7 @@ export const SessionsScreen = memo(function SessionsScreen({
           <div style={{ padding: "0 0 20px" }}>
             {payout?.needsConnect && (
               <div style={{ padding: "12px 14px", marginBottom: 12, borderRadius: 12, background: "var(--card-bg)", border: "1px solid var(--border-subtle)" }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: "var(--gold)" }}>💸 You have earnings pending</div>
+                <div style={{ fontSize: 13, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="💸" /> You have earnings pending</div>
                 <div style={{ fontSize: 11.5, color: "var(--text2)", marginTop: 4 }}>Connect Stripe to receive payouts for your completed bookings ({(payout.unpaidEarningsCents / 100).toFixed(2)} pending).</div>
                 <button className="btn btn-gold" style={{ width: "100%", marginTop: 10, padding: "10px 14px", fontSize: 12, fontWeight: 700, borderRadius: 12 }} onClick={connectStripe}>Connect to get paid</button>
               </div>
@@ -740,10 +741,10 @@ export const SessionsScreen = memo(function SessionsScreen({
               </>
             )}
             {detailSession.location && (
-              <div style={{ fontSize: 12.5, color: "var(--text2)", marginBottom: 4 }}>📍 {detailSession.location}</div>
+              <div style={{ fontSize: 12.5, color: "var(--text2)", marginBottom: 4 }}><EmojiIcon e="📍" /> {detailSession.location}</div>
             )}
             {detailSession.date && (
-              <div style={{ fontSize: 12.5, color: "var(--text2)", marginBottom: 12 }}>📅 {detailSession.date}</div>
+              <div style={{ fontSize: 12.5, color: "var(--text2)", marginBottom: 12 }}><EmojiIcon e="📅" /> {detailSession.date}</div>
             )}
             {isHostOwned(detailSession) ? (
               <div style={{ fontSize: 12, color: "var(--muted)", textAlign: "center", padding: "10px 0" }}>This is your own listing.</div>

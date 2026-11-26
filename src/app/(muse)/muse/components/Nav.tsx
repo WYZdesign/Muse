@@ -6,6 +6,7 @@ import React from "react";
 import { FiCompass, FiUsers, FiZap, FiCamera, FiEye, FiMenu, FiStar } from "react-icons/fi";
 import type { Screen } from "./types";
 import { type MuseRole, navTabLabel } from "@/lib/role";
+import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const lineColor: Record<string,string> = {
   discover: "#FFD700",
@@ -65,7 +66,7 @@ export default React.memo(function Nav({ active, onNavigate, onHamburgerToggle, 
         } as React.CSSProperties : { color: "var(--muted)", fontWeight: 600 };
         return (
           <button key={tab.key} className={"nav-item"+(isActive?" active":"")} onClick={() => { if (tab.hasScreen) onNavigate(tab.key as Screen); else if (tab.key==="briefs") onNavigate("briefs" as Screen); }} aria-label={tab.label} aria-current={isActive ? "page" : undefined} style={buttonStyle}>
-            <span className="nav-icon" style={iconStyle}>{tab.icon}</span>
+            <span className="nav-icon" style={iconStyle}><Glyph v={tab.icon} /></span>
             <span className="nav-label" style={labelStyle}>{" " + tab.label}</span>
           </button>
         );

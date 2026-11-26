@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FiX, FiSquare, FiSend, FiRefreshCw } from "react-icons/fi";
 import { authFetch } from "../lib/auth-client";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export type RecKind = "voice" | "video";
 
@@ -156,7 +157,7 @@ export default function RecorderSheet({
       <div style={{ width: "100%", maxWidth: 420 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
           <div style={{ fontSize: 15, fontWeight: 800, color: "#fff" }}>
-            {kind === "voice" ? "🎤 Voice note" : "🎥 Video note"}
+            {kind === "voice" ? "Voice note" : "Video note"}
           </div>
           <button onClick={onCancel} aria-label="Cancel recording" style={{ width: 44, height: 44, background: "none", border: "none", color: "rgba(255,255,255,0.7)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><FiX size={22} /></button>
         </div>
@@ -184,7 +185,7 @@ export default function RecorderSheet({
 
         {kind === "voice" && phase === "recording" && (
           <div style={{ padding: 28, borderRadius: 18, background: "#141020", border: "1px solid rgba(255,255,255,0.1)", textAlign: "center" }}>
-            <div style={{ fontSize: 40, marginBottom: 8 }}>🎤</div>
+            <div style={{ fontSize: 40, marginBottom: 8 }}><EmojiIcon e="🎤" /></div>
             <div style={{ fontSize: 26, fontWeight: 800, color: "#ffd700", fontVariantNumeric: "tabular-nums" }}>{mm}:{ss}</div>
             <div style={{ fontSize: 12, color: "rgba(255,255,255,0.5)", marginTop: 6 }}>Recording… tap Stop when you&apos;re done</div>
           </div>

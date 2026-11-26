@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { useFocusTrap } from "../hooks/useFocusTrap";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = {
   onVerified: () => void;
@@ -109,7 +110,7 @@ export default function AgeVerificationModal({ onVerified, onClose, purpose = "a
   return (
     <div ref={trapRef} role="dialog" aria-modal="true" aria-label="Age verification" style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.85)" }}>
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--gold)", borderRadius: 24, padding: 32, maxWidth: 440, width: "90%", textAlign: "center" }}>
-        <div style={{ fontSize: 44, marginBottom: 12 }}>🪪</div>
+        <div style={{ fontSize: 44, marginBottom: 12 }}><EmojiIcon e="🪪" /></div>
         <h2 style={{ fontSize: 20, fontWeight: 800, color: "var(--text)", marginBottom: 10 }}>
           {state === "verified" ? "Verified!" : "Age Verification for Paid Bookings"}
         </h2>

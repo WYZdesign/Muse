@@ -12,6 +12,7 @@ import Nav from "../components/Nav";
 import type { Screen } from "../components/types";
 import { getPostShareUrl } from "@/lib/urls";
 import type { AuthFetchFn, FeedStory } from "../page-models";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // One BTS "moment" row in the shared stories slot. The slot holds three
 // sources: the static INITIAL_STORIES demo fallback (numeric 501-505 ids),
@@ -127,7 +128,7 @@ export const BtsScreen = memo(function BtsScreen({
         body: JSON.stringify({ action: "create-moment", text: "", media_url: url, kind, media_type: mediaType, duration_ms: durationMs, transcript }),
       });
       if (!r?.ok) throw new Error("failed");
-      showToast(kind === "voice" ? "Voice moment shared ✨" : "Video moment shared ✨");
+      showToast(kind === "voice" ? "Voice moment shared" : "Video moment shared");
     } catch {
       setStories(prev => prev.filter(s => s.id !== localId));
       showToast("Couldn't share that moment");
@@ -582,7 +583,7 @@ export const BtsScreen = memo(function BtsScreen({
                 {/* Image area */}
                 {(s.type === "voice" && (s.mediaUrl || s.media_url)) && (
                   <div style={{ marginTop: 8, padding: 12, borderRadius: 14, background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.2)" }}>
-                    <div style={{ fontSize: 11, color: "var(--muted)", marginBottom: 6 }}>🎤 Voice moment</div>
+                    <div style={{ fontSize: 11, color: "var(--muted)", marginBottom: 6 }}><EmojiIcon e="🎤" /> Voice moment</div>
                     <audio controls preload="metadata" src={s.mediaUrl || s.media_url} style={{ width: "100%" }} />
                     {s.transcript && (
                       <details style={{ fontSize: 11, color: "var(--text2)", marginTop: 6 }}>
