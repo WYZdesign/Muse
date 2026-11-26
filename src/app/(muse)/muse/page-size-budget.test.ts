@@ -54,11 +54,13 @@ import path from "node:path";
  * filteredProfiles useMemo) -> lib/discover-deck.ts (with behaviour tests).
  * Also: VerificationBanner component + lib/confetti.ts helper. Remaining inline
  * useCallbacks: apiFetch, showToast (tiny + ordering-sensitive).
- * P2 total: ~4000 -> ~1224 lines.
+ * P2 total: ~4000 -> ~1224 lines. Round 28: lazy screen imports -> screens/lazyScreens.ts,
+ * WaveBottom/AgeGate/ToastBanner/CallErrorBanner components, INITIAL_STORIES -> page-constants,
+ * dead imports/types removed.
  * Good next candidates: the remaining Discover/note-composer state still
  * shared with useSwipeActions.
  */
-const BUDGET_LINES = 1224;
+const BUDGET_LINES = 1158;
 
 const file = path.resolve(__dirname, "page.tsx");
 

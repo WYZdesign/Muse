@@ -75,7 +75,7 @@ export function EmojiIcon({
   );
 }
 
-const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u26A1\u26A0\u2600\u2728\u2705\u2709\u270F\u2702\u270D\u270B\u2B50\u23F1\u23F3\u2764\u2B55\u231B\u21A9]/u;
+const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u26A1\u26A0\u2600\u2728\u2705\u2709\u270F\u2702\u270D\u270B\u2B50\u23F1\u23F3\u2764\u2B55\u231B\u21A9\u274C]/u;
 
 /** Renders a data value that may be an emoji string (to icon), any other string, or a React node. */
 export function Glyph({ v, size, className, style }: { v: React.ReactNode; size?: number | string; className?: string; style?: React.CSSProperties }) {

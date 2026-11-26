@@ -2,19 +2,23 @@
 "use client";
 import "./muse.css";
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
-import Image from "next/image";
+
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { supabase } from "@/lib/supabase";
 import { subscribeToMusePush, unsubscribeFromMusePush, ensureMusePushRegistered } from "@/app/muse-pwa";
-import { getGeolocation, distanceMiles } from "@/app/muse-realtime";
-import { FiX } from "react-icons/fi";
+import { getGeolocation } from "@/app/muse-realtime";
+
 import BackgroundScene from "./components/BackgroundScene";
 import { MatchOverlay } from "./components/MatchOverlay";
 import { announce } from "./a11y";
 import { PageSplash } from "./components/PageSplash";
+import { WaveBottom } from "./components/WaveBottom";
+import { AgeGate } from "./components/AgeGate";
+import { ToastBanner } from "./components/ToastBanner";
+import { CallErrorBanner } from "./components/CallErrorBanner";
 import Confetti from "./components/Confetti";
 import SwipeParticles from "./components/SwipeParticles";
-import { OnboardingBirthdateField } from "./components/OnboardingBirthdateField";
+
 import { OnboardingFlow } from "./components/OnboardingFlow";
 import { AuthScreen } from "./components/AuthScreen";
 import { buildFilteredProfiles } from "./lib/discover-deck";
@@ -23,11 +27,10 @@ import { VerificationBanner } from "./components/VerificationBanner";
 import { safeSetItem, safeGetItem, safeGetItemAsync, safeRemoveItem, setRefreshToken, getRefreshToken, clearRefreshToken } from "./lib/safe-storage";
 import { getAccessToken, authFetch, fetchWithTimeout } from "./lib/api";
 import { analytics, setAnalyticsUser, initAnalyticsSession } from "./lib/analytics";
-import { initialsAvatarUrl } from "./lib/initials-avatar";
+
 import { uid } from "./lib/uid";
-import { viewerSide, viewerSideOf } from "@/lib/role";
-import { MUSE_CLOSED_BETA_HIDE_SOCIAL } from "@/lib/config";
-import { STRINGS } from "@/lib/strings";
+import { viewerSideOf } from "@/lib/role";
+
 import type { BadgeInfo } from "./components/badgeInfo";
 import { useChatState } from "./hooks/useChatState";
 import { useCall } from "./hooks/useCall";
@@ -40,34 +43,16 @@ import { useQuestsState } from "./hooks/useQuestsState";
 import { useAuthOnboardingState } from "./hooks/useAuthOnboardingState";
 import { useDiscoverState } from "./hooks/useDiscoverState";
 import SupportChat from "./components/SupportChat";
-import PageTour from "./components/PageTour";
-import { PAGE_TOURS, type TourScreenId } from "./components/pageTourContent";
+
 import { ScreenErrorBoundary } from "./components/ScreenErrorBoundary";
 import { MenuModal } from "./screens/MenuModal";
 import type { PublicProfileUser } from "./screens/PublicProfileScreen";
 // Lazy, same pattern already shipped below for Portfolio/Bts/etc. MenuModal stays eager (always-mounted chrome).
-const DiscoverScreen = React.lazy(() => import("./screens/DiscoverScreen").then(m => ({ default: m.DiscoverScreen })));
-const FeedScreen = React.lazy(() => import("./screens/FeedScreen").then(m => ({ default: m.FeedScreen })));
-const MusesScreen = React.lazy(() => import("./screens/MusesScreen").then(m => ({ default: m.MusesScreen })));
-const ChatScreen = React.lazy(() => import("./screens/ChatScreen").then(m => ({ default: m.ChatScreen })));
-const CollabScreen = React.lazy(() => import("./screens/CollabScreen").then(m => ({ default: m.CollabScreen })));
-const CommunityScreen = React.lazy(() => import("./screens/CommunityScreen").then(m => ({ default: m.CommunityScreen })));
-const SessionsScreen = React.lazy(() => import("./screens/SessionsScreen").then(m => ({ default: m.SessionsScreen })));
-const StudiosScreen = React.lazy(() => import("./screens/StudiosScreen").then(m => ({ default: m.StudiosScreen })));
-const NetworkScreen = React.lazy(() => import("./screens/NetworkScreen").then(m => ({ default: m.NetworkScreen })));
-const ProfileScreen = React.lazy(() => import("./screens/ProfileScreen").then(m => ({ default: m.ProfileScreen })));
-const SettingsScreen = React.lazy(() => import("./screens/SettingsScreen").then(m => ({ default: m.SettingsScreen })));
-const PortfolioScreen = React.lazy(() => import("./screens/PortfolioScreen").then(m => ({ default: m.PortfolioScreen })));
-const BtsScreen = React.lazy(() => import("./screens/BtsScreen").then(m => ({ default: m.BtsScreen })));
-const CodexScreen = React.lazy(() => import("./screens/CodexScreen").then(m => ({ default: m.CodexScreen })));
-const SubscriptionScreen = React.lazy(() => import("./screens/SubscriptionScreen").then(m => ({ default: m.SubscriptionScreen })));
-const AnalyticsScreen = React.lazy(() => import("./screens/AnalyticsScreen").then(m => ({ default: m.AnalyticsScreen })));
-const MatchGuideScreen = React.lazy(() => import("./screens/MatchGuideScreen").then(m => ({ default: m.MatchGuideScreen })));
-const PublicProfileScreen = React.lazy(() => import("./screens/PublicProfileScreen").then(m => ({ default: m.PublicProfileScreen })));
+import { DiscoverScreen, FeedScreen, MusesScreen, ChatScreen, CollabScreen, CommunityScreen, SessionsScreen, StudiosScreen, NetworkScreen, ProfileScreen, SettingsScreen, PortfolioScreen, BtsScreen, CodexScreen, SubscriptionScreen, AnalyticsScreen, MatchGuideScreen } from "./screens/lazyScreens";
 import { CardPreloader } from "@/components/CardPreloader";
 import { MuseModals } from "./modals/MuseModals";
 import { IntentPickerModal } from "./modals/IntentPickerModal";
-import { PROFILES, AESTHETICS, BEHIND_CAMERA, IN_FRONT_CAMERA, lookingForOptions, CITY_GEO, ZODIAC, ZE, CHINESE, CE, MBTI, LIFE_PATHS, ICEBREAKERS, BRIEFS, calcMatch, matchReasons, calcZodiac, calcChineseZodiac, calcLifePath, calcMbti, type Profile, type Match, type Screen, type LikeAnchor, type ShootDisclosure } from "./components/types";
+import { BRIEFS, calcMatch, type Profile, type Match, type Screen, type LikeAnchor, type ShootDisclosure } from "./components/types";
 import { useDiscoveryData } from "./hooks/useDiscoveryData";
 import { useFeedData } from "./hooks/useFeedData";
 import { useCommunityData } from "./hooks/useCommunityData";
@@ -107,28 +92,9 @@ import { useMuseActions } from "./hooks/useMuseActions";
 import { useAuthActions } from "./hooks/useAuthActions";
 import { useChatActions } from "./hooks/useChatActions";
 import { useProfileActions } from "./hooks/useProfileActions";
-import { normalizeCommunity, normalizeEvent, normalizeForumPost, normalizeBrief, normalizeSession, normalizeFeedPost } from "./hooks/normalizers";
-import { AGE_VERIFICATION_VALID_DAYS, DEMO_MODE, MATCH_VARIANTS, OWNER_EMAIL } from "./page-constants";
-import type { CurrentUser, AuthUser, Professional, ProfileReview, RawApiProfile, RawFeedPost, RawForumPost, ViewProfile } from "./page-models";
-type DiscoveryProfile = typeof PROFILES[number] & {
-  showDistance?: boolean;
-  matchScore?: number;
-  distanceMi?: number;
-  matchReasons?: ReturnType<typeof matchReasons>;
-  lat?: number;
-  lng?: number;
-};
 
-
-const INITIAL_STORIES = [
-  {id:501,author:"Maya Chen",avatar:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100",type:"photo",text:"Behind the scenes of today's editorial shoot. The light was absolutely magical.",likes:87,comments:12,shares:3,time:"12m ago",img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"},
-  {id:502,author:"Jordan Rivera",avatar:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100",type:"photo",text:"Color grading session. Testing new LUTs for the indie film.",likes:45,comments:8,shares:2,time:"1h ago",img:"https://images.unsplash.com/photo-1535016120720-40c646be5580?w=600"},
-  {id:503,author:"Sam Taylor",avatar:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100",type:"photo",text:"Studio session vibes. New album art coming together.",likes:62,comments:9,shares:4,time:"3h ago",img:"https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=600"},
-  {id:504,author:"Riley Patel",avatar:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100",type:"photo",text:"Motion capture test for the music video. The visuals are insane.",likes:134,comments:21,shares:7,time:"5h ago",img:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600"},
-  {id:505,author:"Avery Nguyen",avatar:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100",type:"photo",text:"Golden hour at the pier. Sometimes the best shots are the simplest.",likes:98,comments:15,shares:6,time:"8h ago",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"},
-];
-
-
+import { AGE_VERIFICATION_VALID_DAYS, DEMO_MODE, MATCH_VARIANTS, OWNER_EMAIL, INITIAL_STORIES } from "./page-constants";
+import type { CurrentUser, AuthUser, Professional, ViewProfile } from "./page-models";
 /* ═══ COMPONENT ═══ */
 
 export default function MusePageWrapper() {
@@ -562,7 +528,18 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
 
 
 
-  const showToast = useCallback((msg: string | { msg: string; onTap?: () => void; type?: ToastType }) => { const t = typeof msg === "string" ? { msg } : msg; setToastMsg(t); setTimeout(() => setToastMsg(null), 3000); }, []);
+  // One timer shared by every toast: a newer toast must not be dismissed early by
+  // the previous toast's pending timeout (they used to overlap), and the message is
+  // announced to screen readers (the toast itself is not a live region).
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (toastTimerRef.current) clearTimeout(toastTimerRef.current); }, []);
+  const showToast = useCallback((msg: string | { msg: string; onTap?: () => void; type?: ToastType }) => {
+    const t = typeof msg === "string" ? { msg } : msg;
+    setToastMsg(t);
+    announce(t.msg, "type" in t && t.type === "error");
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => { setToastMsg(null); toastTimerRef.current = null; }, 3000);
+  }, []);
   useEffect(() => { if (discoverError) showToast({ msg: discoverError, type: "error" }); }, [discoverError, showToast]);
 
   // Back-navigation history: showScreen pushes the screen we're leaving so a
@@ -832,37 +809,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
       
       {swipeDir && <SwipeParticles active dir={swipeDir} />}
       <BackgroundScene flash={screenFlash} />
-      {/* Torreé audit (2026-09-16): the three layers previously shared nearly
-          the same baseline (85/100/115, a 30px band), the same wavelength
-          (~180-220px per crest), and similar amplitude — stacked with
-          decreasing opacity that reads as one wave traced three times
-          ("stacked pringles chips") rather than three distinct bodies of
-          water at different depths. Now each layer has its own baseline
-          band, crest frequency and amplitude: layer 1 is a few big, slow,
-          far-reaching swells sitting highest; layer 2 is mid-frequency
-          chop sitting lower and further back; layer 3 is small, tight
-          ripples hugging the bottom, furthest back. The bands only lightly
-          overlap, so depth reads clearly even before the drift animation
-          (staggered durations/delays, unchanged) adds motion parallax. */}
-      <div className="wave-bottom" aria-hidden="true">
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="wave-path-1" d="M0,95 C240,45 480,135 720,85 C960,35 1200,120 1440,70 L1440,160 L0,160 Z" />
-        </svg>
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="wave-path-2" d="M0,135 C120,108 240,152 360,122 C480,92 600,148 720,118 C840,88 960,144 1080,114 C1200,84 1320,140 1440,122 L1440,160 L0,160 Z" />
-        </svg>
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="wave-path-3" d="M0,148 C60,138 120,153 180,143 C240,133 300,151 360,141 C420,131 480,149 540,139 C600,129 660,147 720,137 C780,127 840,145 900,135 C960,125 1020,143 1080,133 C1140,123 1200,141 1260,131 C1320,121 1380,139 1440,133 L1440,160 L0,160 Z" />
-        </svg>
-        {/* Round 43: 4th, deepest layer added per Torree's "more stacks of
-            tides... more full" request. Fills in the bottom band so the
-            taller container (height 22%->32%) reads as a fuller body of
-            water rather than the same 3 curves just stretched over more
-            space. Flattest, broadest curve, slowest drift, furthest back. */}
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path className="wave-path-4" d="M0,158 C180,150 360,159 540,152 C720,145 900,158 1080,150 C1200,145 1320,155 1440,150 L1440,160 L0,160 Z" />
-        </svg>
-      </div>
+      <WaveBottom />
       {showMatchOverlay && (
         <MatchOverlay
           match={showMatchOverlay}
@@ -889,21 +836,12 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
         doSwipe={doSwipe}
       />
       {showAgeGate && (
-        <div className="age-gate">
-          <div className="age-gate-icon">18+</div>
-          <div className="age-gate-title">Age Verification</div>
-          <div className="age-gate-text">You must be 18+ to access NSFW content.</div>
-          <div className="age-gate-btns">
-            <button className="btn btn-gold" onClick={() => { setShowAgeGate(false); if (pendingNsfw) setShowNsfw(true); setPendingNsfw(false); }}>I am 18+</button>
-            <button className="btn btn-gold age-gate-deny" onClick={() => { setShowAgeGate(false); setPendingNsfw(false); }}>Under 18</button>
-          </div>
-        </div>
+        <AgeGate
+          onConfirm={() => { setShowAgeGate(false); if (pendingNsfw) setShowNsfw(true); setPendingNsfw(false); }}
+          onDeny={() => { setShowAgeGate(false); setPendingNsfw(false); }}
+        />
       )}
-      {toastMsg && (
-        <button type="button" style={{ position: "fixed", left: "50%", bottom: "calc(84px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 4000, background: "rgba(20,12,34,0.92)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", border: `1px solid ${toastMsg.type === "success" ? "rgba(152,251,152,0.4)" : toastMsg.type === "error" ? "rgba(255,107,107,0.45)" : "rgba(255,215,0,0.28)"}`, color: "#f5f0ff", padding: "10px 18px", borderRadius: 999, fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", boxShadow: "0 6px 24px rgba(0,0,0,0.5)", pointerEvents: toastMsg.onTap ? "auto" : "none", cursor: toastMsg.onTap ? "pointer" : "default", animation: "museToastIn .22s ease-out forwards" }} onClick={toastMsg.onTap}>
-          {toastMsg.type === "success" ? "✓ " : toastMsg.type === "error" ? "✕ " : ""}{toastMsg.msg}
-        </button>
-      )}
+      {toastMsg && <ToastBanner toast={toastMsg} />}
       <ScreenErrorBoundary name="MenuModal">
         <MenuModal showHamburger={showHamburger} setShowHamburger={setShowHamburger} hamburgerScreen={hamburgerScreen} setHamburgerScreen={setHamburgerScreen} showScreen={showScreen} liveCommunities={liveCommunities} liveEvents={liveEvents} showNsfw={showNsfw} rsvpdEvents={rsvpdEvents} setRsvpdEvents={setRsvpdEvents} matches={matches} openChat={openChat} setChatTarget={setChatTarget} showToast={showToast} handleImgError={handleImgError} setViewProfile={setViewProfile} currentUser={currentUser} showNewPost={showNewPost} setShowNewPost={setShowNewPost} newPostTitle={newPostTitle} setNewPostTitle={setNewPostTitle} newPostBody={newPostBody} setNewPostBody={setNewPostBody} setForumPosts={setForumPosts} liveForum={liveForum} setLiveForum={setLiveForum} forumSort={forumSort} setForumSort={setForumSort} expandedPost={expandedPost} setExpandedPost={setExpandedPost} commentText={commentText} setCommentText={setCommentText} setSupportOpen={setSupportOpen} doLogoutFull={doLogoutFull} discoveryPrefs={discoveryPrefs} setDiscoveryPrefs={setDiscoveryPrefs} notifPrefs={notifPrefs} setNotifPrefs={setNotifPrefs} setShowNsfw={setShowNsfw} appliedBriefs={appliedBriefs} savedBriefs={savedBriefs} bookingsForHub={myBookings} setShowSafetyCheckin={setShowSafetyCheckin} setShowPromptBank={setShowPromptBank} setShowBlockedUsers={setShowBlockedUsersPanel} setShowConnect={setShowConnect} setShowPaymentHistory={setShowPaymentHistory} setShowReferral={setShowReferral} nearQuests={nearQuests} topQuests={topQuests} loginStreak={loginStreak} weeklyLogins={weeklyLogins} isUnlimited={isUnlimited} profileViews={myStats ? myStats.views : profileViews} likesReceived={myStats ? myStats.likes : likedBy.length} setObStep={setObStep} showOnline={showOnline} setShowOnline={setShowOnline} showDistance={showDistance} setShowDistance={setShowDistance} blockedUsers={blockedUsers} setScreen={setScreen} setShowAgeVerification={setShowAgeVerification} apiFetch={apiFetch} authFetch={authFetch} uid={uid} authUser={authUser} activityFeed={activityFeed} onOpenActivity={() => { setActivityFeed(prev => prev.map(a => ({ ...a, read: true }))); const unreadIds = activityFeed.filter(a => !a.read).map(a => a.id); if (unreadIds.length) { authFetch("/api/muse", { method: "POST", body: JSON.stringify({ action: "mark-read", notificationIds: unreadIds }) }).catch(() => {}); } }} onMarkAllRead={() => setActivityFeed(prev => prev.map(a => ({ ...a, read: true })))} unreadCount={unreadNotificationCount} briefTitleById={briefTitleById} liveProfessionals={liveProfessionals} setShowQuests={setShowQuests} questClaimables={claimableQuests} getReferralTier={getReferralTier} />
       </ScreenErrorBoundary>
@@ -1213,11 +1151,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
         startCallRecording={startCallRecording}
         stopCallRecording={stopCallRecording}
       />
-      {callError && !activeCall && (
-        <button onClick={() => setCallError(null)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setCallError(null); } }} style={{ position: "fixed", bottom: 96, left: "50%", transform: "translateX(-50%)", zIndex: 10002, background: "#2a1216", color: "#ff8a80", border: "1px solid rgba(255,138,128,0.35)", borderRadius: 12, padding: "10px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer", maxWidth: "90vw" }}>
-          {callError}
-        </button>
-      )}
+      {callError && !activeCall && <CallErrorBanner message={callError} onDismiss={() => setCallError(null)} />}
     </div>
   );
 }

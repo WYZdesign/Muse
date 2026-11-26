@@ -17,7 +17,7 @@ import type { Screen } from "../components/types";
 import type { CurrentUser, ViewProfile, AuthFetchFn, FeedPostRow, FeedReply, FeedStory } from "../page-models";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface FeedScreenProps {
   screen: Screen;
@@ -493,8 +493,11 @@ export const FeedScreen = memo(function FeedScreen({
             </div>
             {showEmojiPicker && (
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap", padding: "8px 0" }}>
+                {/* Real emoji on purpose: this inserts into the user's post text, so the
+                    picker must show the exact character (EmojiIcon collapses several of these
+                    to the same vector glyph). */}
                 {["😍", "🔥", "⭐", "😂", "😢", "😡", "👍", "🎉", "✨", "💯", "👏", "🙌"].map(emoji => (
-                  <button key={emoji} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); } }} style={{ fontSize: 22, cursor: "pointer", transition: "transform .15s", background: "none", border: "none", padding: 0 }} onClick={() => { setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); }} onMouseEnter={ev => ev.currentTarget.style.transform = "scale(1.3)"} onMouseLeave={ev => ev.currentTarget.style.transform = "scale(1)"}><Glyph v={emoji} /></button>
+                  <button key={emoji} type="button" aria-label={`Insert ${emoji}`} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); } }} style={{ fontSize: 22, cursor: "pointer", transition: "transform .15s", background: "none", border: "none", padding: 0 }} onClick={() => { setFeedText(prev => prev + " " + emoji); setShowEmojiPicker(false); }} onMouseEnter={ev => ev.currentTarget.style.transform = "scale(1.3)"} onMouseLeave={ev => ev.currentTarget.style.transform = "scale(1)"}>{emoji}</button>
                 ))}
               </div>
             )}
