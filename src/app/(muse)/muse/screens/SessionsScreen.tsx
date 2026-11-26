@@ -469,7 +469,7 @@ export const SessionsScreen = memo(function SessionsScreen({
                   )}
                 </button>
                 <div className="conn-content" style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-                  <div className="conn-name" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", cursor: "pointer" }} onClick={() => setDetailSession(s)}>
+                  <div className="conn-name" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailSession(s); } }} onClick={() => setDetailSession(s)}>
                     {s.name}
                     {s.hostVerified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); } }}>✓</button>}
                     {(() => {
@@ -486,7 +486,7 @@ export const SessionsScreen = memo(function SessionsScreen({
                       );
                     })()}
                   </div>
-                  <div className="conn-meta" style={{ fontSize: 12, cursor: "pointer" }} onClick={() => setDetailSession(s)}>{s.type} · {s.rate} · ★ {s.rating}</div>
+                  <div className="conn-meta" style={{ fontSize: 12, cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailSession(s); } }} onClick={() => setDetailSession(s)}>{s.type} · {s.rate} · ★ {s.rating}</div>
                   {!!s.hostCompletedSessions && (
                     <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{s.hostCompletedSessions} session{s.hostCompletedSessions === 1 ? "" : "s"} completed</div>
                   )}

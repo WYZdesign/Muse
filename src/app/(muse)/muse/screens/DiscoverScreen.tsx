@@ -718,6 +718,8 @@ export const DiscoverScreen = memo(function DiscoverScreen({
                                       )}
                                       <div
                                         style={{ position: "relative", borderRadius: 14, overflow: "hidden", aspectRatio: "3/4", background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
+                                        role="button" tabIndex={0} aria-label={`Open ${profile.name}'s portfolio photo ${portIdx + 1}`}
+                                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightboxPhotos(albumPhotos); setLightboxIdx(portIdx); } }}
                                         onClick={() => { setLightboxPhotos(albumPhotos); setLightboxIdx(portIdx); }}
                                       >
                                          <Image loading="lazy" src={albumPhotos[portIdx]} alt={`${profile.name}'s portfolio photo ${portIdx + 1}`} fill sizes="(max-width: 600px) 50vw, 300px" style={{ objectFit: "cover", filter: profile.nsfw && !revealedNsfw.has(String(profile.id)) ? "blur(26px) brightness(0.7)" : "none", transition: "filter .3s" }} onError={handleImgError} />
