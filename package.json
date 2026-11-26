@@ -40,7 +40,7 @@
     "@tensorflow/tfjs-core": "^4.22.0",
     "livekit-client": "^2.22.3",
     "livekit-server-sdk": "^2.19.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "qrcode": "^1.5.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
