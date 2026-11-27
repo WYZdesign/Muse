@@ -15,7 +15,7 @@
  */
 
 import { createHmac, timingSafeEqual } from "crypto";
-import { getMuseUrl, getTermsUrl, getPrivacyUrl, getLandingUrl } from "@/lib/urls";
+import { getMuseUrl, getTermsUrl, getPrivacyUrl } from "@/lib/urls";
 
 const FROM = "Musa by WYZ <info@wyzdesign.com>";
 const RESEND_URL = "https://api.resend.com/emails";

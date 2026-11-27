@@ -1,6 +1,6 @@
 /** Shared types, row shapes and scoring helpers for the read-only GET type dispatcher (extracted from get.ts). */
 import { getServiceClient } from "@/lib/supabase";
-import { isAgeVerificationCurrent } from "./shared";
+
 
 import type { NextRequest } from "next/server";
 import type { getServiceClient as _gsc } from "@/lib/supabase";

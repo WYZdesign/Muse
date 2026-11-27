@@ -6,7 +6,7 @@
 
 import { FiArrowLeft, FiShare2, FiFlag, FiMessageCircle, FiChevronDown, FiChevronUp, FiSearch } from "react-icons/fi";
 import type { NetworkForumPost, CurrentUser } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface NetworkForumTabProps {
   showNewPost: boolean;

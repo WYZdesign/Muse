@@ -3,17 +3,17 @@
 // Direct-message conversation screen.
 
 
-import React, { memo, useState, useRef, useEffect } from "react";
+import React, { memo, useState, useRef } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiImage, FiSend, FiMoreVertical, FiFlag, FiUserX, FiSlash, FiMic, FiVideo, FiSquare, FiPhone, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiImage, FiSend, FiMoreVertical, FiFlag, FiUserX, FiSlash, FiMic, FiVideo, FiPhone, FiSearch, FiX } from "react-icons/fi";
 import Nav from "../components/Nav";
 import RecorderSheet from "../components/RecorderSheet";
-import { authFetch } from "../lib/auth-client";
+
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { isPaidTier } from "../components/subscriptionTiers";
 import type { Screen, Match } from "../components/types";
 import type { AuthUser, ViewProfile } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // One message in the active conversation. Match["messages"] only declares
 // from/text/time/img, but the live rows this screen renders also carry the

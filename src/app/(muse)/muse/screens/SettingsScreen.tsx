@@ -4,7 +4,7 @@
 import { THEME_ABBR, DARK_THEMES, LIGHT_THEMES } from "../lib/settings-themes";
 import React, { memo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiUser, FiLink, FiStar, FiUsers, FiShield, FiInstagram, FiMusic, FiHeadphones, FiEye, FiMoreHorizontal, FiZap, FiDollarSign, FiGift, FiFile, FiX, FiLock, FiBell, FiCompass, FiFacebook, FiBriefcase, FiDownload } from "react-icons/fi";
+import { FiArrowLeft, FiUser, FiLink, FiStar, FiUsers, FiShield, FiInstagram, FiMusic, FiHeadphones, FiEye, FiMoreHorizontal, FiZap, FiDollarSign, FiGift, FiFile, FiX, FiLock, FiBell, FiFacebook, FiBriefcase, FiDownload } from "react-icons/fi";
 // Push subscribe/unsubscribe arrive as PROPS (page.tsx owns the real impls) —
 // importing the module fns here too shadowed them and invited drift.
 import type { Screen } from "../components/types"; import type { CurrentUser, AuthUser, AuthFetchFn, MuseTheme, BlockedProfileRow } from "../page-models"; import type { OnboardingData } from "../hooks/useAuthOnboardingState";
@@ -19,7 +19,7 @@ import { SettingsBriefTemplatesPanel, SettingsTeamPanel, SettingsHiringPanel } f
 import { SettingsRateSettingsPanel, SettingsPortfolioPanel, SettingsAvailabilityPanel } from "../components/SettingsPricingPanels";
 import { SettingsPrivacyToggles } from "../components/SettingsPrivacyToggles";
 import { SettingsHelpSupportSection } from "../components/SettingsHelpSupportSection";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface SettingsScreenProps {
   screen: Screen;

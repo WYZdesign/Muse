@@ -5,7 +5,7 @@
 
 import React, { memo, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { FiChevronLeft, FiMoreVertical, FiMapPin, FiMessageCircle, FiExternalLink, FiInstagram, FiTwitter, FiYoutube, FiGlobe, FiStar, FiClock, FiShield, FiCheck, FiFlag, FiSlash, FiVolumeX, FiBriefcase, FiUsers, FiTrendingUp, FiZap } from "react-icons/fi";
+import { FiChevronLeft, FiMoreVertical, FiMapPin, FiMessageCircle, FiExternalLink, FiInstagram, FiTwitter, FiYoutube, FiGlobe, FiStar, FiClock, FiShield, FiCheck, FiFlag, FiSlash, FiVolumeX, FiBriefcase, FiZap } from "react-icons/fi";
 import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon, ChineseZodiacIcon } from "../components/traitIcons";
 import { ZODIAC_FULL, MBTI_FULL, CHINESE_FULL, LIFE_PATH_FULL, STYLE_FULL, BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import Lightbox from "../components/Lightbox";

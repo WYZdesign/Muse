@@ -3,7 +3,7 @@
 // Profile screen edit and draft state.
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import type { Profile } from "../components/types";
+
 import type { BadgeInfo } from "../components/badgeInfo";
 import type { ViewProfile, ProfileReview, Professional, PortfolioSelection, PortfolioStats } from "../page-models";
 

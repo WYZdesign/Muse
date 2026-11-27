@@ -16,7 +16,7 @@ import { matchesSessionSearch } from "../components/searchMatch";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
-import type { Screen, Match, SessionListing } from "../components/types";
+import type { Screen, SessionListing } from "../components/types";
 import { SESSIONS } from "../components/types";
 import HScroll from "../components/HScroll";
 import { STRINGS } from "@/lib/strings";

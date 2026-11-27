@@ -1,7 +1,7 @@
 /** POST /api/muse/auth — signup, login, session, profile update. */
 import { NextRequest, NextResponse } from "next/server";
 import { supabase, getServiceClient } from "@/lib/supabase";
-import crypto from "crypto";
+
 import { safeServerError } from "@/lib/http";
 import { checkRate, clientIp } from "@/lib/rate-limit";
 import { enforceRequestSafety, sanitizeText } from "@/lib/request-safety";
@@ -9,7 +9,7 @@ import { signupWelcome, sendEmail } from "@/lib/email";
 import { demoModeUnavailable, isDemoMode } from "@/lib/demo-mode";
 import { sanitizeBirthdate } from "@/lib/muse-age";
 import { availabilityColumnUpdates, AVAILABILITY_COLUMN_FIELDS } from "@/lib/muse-availability";
-import { validatePassword, MAX_PASSWORD_LENGTH } from "@/lib/password-policy";
+import { validatePassword } from "@/lib/password-policy";
 
 const ACCOUNT_DELETION_RETENTION_DAYS = 30;
 

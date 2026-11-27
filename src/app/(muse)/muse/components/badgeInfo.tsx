@@ -12,7 +12,7 @@
 import React from "react";
 import { FiX } from "react-icons/fi";
 import { useFocusTrap } from "../hooks/useFocusTrap";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export const ZODIAC_FULL: Record<string, { icon: string; tag: string; desc: string }> = {
   Aries: { icon: "♈", tag: "The Pioneer", desc: "Bold, ambitious, and first to try something new. Great at kicking off projects and rallying collaborators." },

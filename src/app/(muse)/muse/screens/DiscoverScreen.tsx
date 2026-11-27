@@ -16,7 +16,7 @@ import type { CardAlbum } from "../hooks/useCardAlbumPhotos";
 import type { CurrentUser, ViewProfile } from "../page-models";
 import { distanceMiles, type GeoResult } from "@/app/muse-realtime";
 import { PORTRAIT_IMG } from "../components/photoOrientation";
-import { ensureDeviceTiltActive, getDeviceTilt, createSpatialScene } from "../hooks/useDeviceTilt";
+import { createSpatialScene } from "../hooks/useDeviceTilt";
 import { attachSpatialDepth } from "../hooks/useSpatialDepth";
 import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon, ChineseZodiacIcon } from "../components/traitIcons";
 import Lightbox from "../components/Lightbox";
@@ -25,7 +25,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 // screen that shows these badges (extracted from here — Discover was the
 // original home of this pattern — into badgeInfo.tsx so Musa/Profile can
 // reuse the exact same maps and modal instead of drifting copies).
-import { ZODIAC_FULL, MBTI_FULL, CHINESE_FULL, LIFE_PATH_FULL, STYLE_FULL, CONN_FULL, BadgeInfoModal } from "../components/badgeInfo";
+import { BadgeInfoModal } from "../components/badgeInfo";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Discover deck cards: the shared DiscoveryProfile shape (demo + live-ranked
