@@ -9,6 +9,18 @@ const SUPABASE_HOST = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
   : "*.supabase.co";
 
+// LiveKit (voice/video calls): the browser opens a signalling WebSocket (wss) plus
+// HTTPS validate/region calls to the LiveKit server whose URL the call API returns.
+// Without this host in connect-src the CSP blocks the connection and every call fails
+// to connect. Use the configured LIVEKIT_URL host, else LiveKit Cloud's wildcard.
+let LIVEKIT_CONNECT = "https://*.livekit.cloud wss://*.livekit.cloud";
+try {
+  if (process.env.LIVEKIT_URL) {
+    const lk = new URL(process.env.LIVEKIT_URL);
+    LIVEKIT_CONNECT = `https://${lk.host} wss://${lk.host}`;
+  }
+} catch { /* malformed LIVEKIT_URL: keep the LiveKit Cloud wildcard */ }
+
 // Vercel's Live feedback toolbar is only useful on Preview deployments. Keep it
 // out of the production CSP entirely so the production custom domain never
 // allowlists third-party tooling (handover item: vercel.live in production CSP).
@@ -29,7 +41,7 @@ const CSP = [
   "media-src 'self' blob: data: https:",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
-  `connect-src 'self' https://${SUPABASE_HOST} wss://${SUPABASE_HOST} https://*.supabase.co https://api.openrouter.ai https://api.stripe.com https://js.stripe.com https://connect-js.stripe.com https://m.stripe.network https://api.mapbox.com https://events.mapbox.com https://*.sentry.io https://storage.googleapis.com`,
+  `connect-src 'self' https://${SUPABASE_HOST} wss://${SUPABASE_HOST} https://*.supabase.co https://api.openrouter.ai https://api.stripe.com https://js.stripe.com https://connect-js.stripe.com https://m.stripe.network https://api.mapbox.com https://events.mapbox.com https://*.sentry.io https://storage.googleapis.com ${LIVEKIT_CONNECT}`,
   "frame-src https://js.stripe.com https://hooks.stripe.com https://connect-js.stripe.com",
 ].join("; ");
 

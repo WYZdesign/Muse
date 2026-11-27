@@ -1,6 +1,6 @@
 {
-  "name": "Muses by WYZ",
-  "short_name": "Muses",
+  "name": "Musa by WYZ",
+  "short_name": "Musa",
   "description": "Creative connections & collaborations",
   "start_url": "/muse",
   "scope": "/",
@@ -10,10 +10,16 @@
   "orientation": "portrait-primary",
   "icons": [
     {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/muse-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "categories": ["social", "lifestyle", "productivity"],

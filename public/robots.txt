@@ -1,3 +1,5 @@
+# Per the robots.txt spec a crawler obeys ONLY the most specific group that names it,
+# so named AI crawlers must repeat the Disallow rules or they would ignore the * group.
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -6,35 +8,22 @@ Disallow: /muse/admin/moderation
 Disallow: /muse/reset-password
 Disallow: /muse/verify
 
-# Allow AI crawlers for SEO
+# Allow AI crawlers for SEO (same private-path rules as above)
 User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Cohere-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: YouBot
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
 User-agent: Bytespider
 Allow: /
+Disallow: /api/
+Disallow: /muse/admin
+Disallow: /muse/admin/moderation
+Disallow: /muse/reset-password
+Disallow: /muse/verify
 
 Sitemap: https://muse.wyzdesign.com/sitemap.xml

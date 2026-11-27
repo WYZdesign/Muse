@@ -111,7 +111,7 @@ export default function Lightbox({ photos, idx, onClose, onNavigate, onError }: 
       >
         <Image
           src={photos[idx] || photos[0]}
-          alt="Photo"
+          alt={`Photo ${idx + 1} of ${photos.length}`}
           fill
           sizes="100vw"
           style={{ objectFit: "contain", transform: zoomed ? "scale(2)" : "scale(1)", transition: "transform 0.2s" }}
