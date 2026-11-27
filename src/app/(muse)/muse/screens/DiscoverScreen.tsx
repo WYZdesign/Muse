@@ -73,12 +73,10 @@ export interface DiscoverScreenProps {
   showNsfw: boolean;
   openHamburger: () => void;
   unreadNotificationCount: number;
-  discoveryPrefs: DiscoveryPrefs;
   setDiscoveryPrefs: React.Dispatch<React.SetStateAction<DiscoveryPrefs>>;
   showDiscoveryPrefs: boolean;
   setShowDiscoveryPrefs: (v: boolean) => void;
   showFilterModal: boolean;
-  setShowFilterModal: (v: boolean) => void;
   mapView: boolean;
   setMapView: (v: boolean | ((p: boolean) => boolean)) => void;
   filteredProfiles: DiscoverCard[];
@@ -93,7 +91,6 @@ export interface DiscoverScreenProps {
   discoverSearch: string;
   setDiscoverSearch: (v: string) => void;
   myGeo: GeoResult;
-  myStyles?: string[];
   apiFetch: (url: string, opts?: RequestInit) => Promise<Response>;
   demo?: boolean;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
@@ -136,11 +133,7 @@ export interface DiscoverScreenProps {
   canRewind?: boolean;
   doLikeWithNote?: (anchor?: LikeAnchor) => void;
   onAnchorLike?: (anchor: LikeAnchor) => void;
-  setDailyLikes?: (v: number) => void;
-  setSuperLikes?: (v: number) => void;
   isUnlimited?: boolean;
-  showUnlimitedBadge?: boolean;
-  setShowUnlimitedBadge?: (v: boolean) => void;
   dailyLikes?: number;
   superLikes?: number;
   galleryView?: GalleryView | null;
@@ -154,79 +147,7 @@ export interface DiscoverScreenProps {
   cardScrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
-export const DiscoverScreen = memo(function DiscoverScreen({
-  screen,
-  discoverSearchOpen,
-  setDiscoverSearchOpen,
-  discoverSearch,
-  setDiscoverSearch,
-  setShowDiscoveryPrefs,
-  discoveryPrefs,
-  setShowFilterModal,
-  mapView,
-  setMapView,
-  boostActive,
-  setBoostActive,
-  setBoostEnd,
-  apiFetch,
-  demo = process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
-  showToast,
-  safeSetItem = () => {},
-  safeRemoveItem = () => {},
-  filteredProfiles,
-  openChat,
-  isLoading = false,
-  myGeo,
-  myStyles = [],
-  currentIdx,
-  setCurrentIdx,
-  onPointerDown = () => {},
-  onPointerMove = () => {},
-  onPointerUp = () => {},
-  onPointerCancel = () => {},
-  currentPhotoIdx = 0,
-  setCurrentPhotoIdx = () => {},
-  cardScrolled = false,
-  setCardScrolled = () => {},
-  showNoteTooltip = false,
-  setShowNoteTooltip = () => {},
-  promptIdx = 0,
-  setPromptIdx = () => {},
-  cardAlbumIdx = 0,
-  setCardAlbumIdx = () => {},
-  cardAlbumPhotos = [],
-  cardAlbums = [],
-  portfolioPhotoIdx = 0,
-  setPortfolioPhotoIdx = () => {},
-  setLightboxPhotos = () => {},
-  setLightboxIdx = () => {},
-  showMatchMenu = false,
-  setShowMatchMenu = () => {},
-  doRewind = () => {},
-  canRewind = false,
-  doSwipe,
-  doLikeWithNote = () => {},
-  setDailyLikes = () => {},
-  setSuperLikes = () => {},
-  isUnlimited = false,
-  showUnlimitedBadge = true,
-  setShowUnlimitedBadge = () => {},
-  dailyLikes = 0,
-  superLikes = 0,
-  galleryView = null,
-  setGalleryView = () => {},
-  lightboxPhotos = [],
-  lightboxIdx = 0,
-  showScreen,
-  openHamburger,
-  unreadNotificationCount,
-  handleImgError,
-  heroRef,
-  likeLabelRef,
-  nopeLabelRef,
-  superLabelRef,
-  cardScrollRef,
-}: DiscoverScreenProps) {
+export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSearchOpen, setDiscoverSearchOpen, discoverSearch, setDiscoverSearch, setShowDiscoveryPrefs, mapView, setMapView, boostActive, setBoostActive, setBoostEnd, apiFetch, demo = process.env.NEXT_PUBLIC_DEMO_MODE !== "false", showToast, safeSetItem = () => {}, safeRemoveItem = () => {}, filteredProfiles, openChat, isLoading = false, myGeo, currentIdx, setCurrentIdx, onPointerDown = () => {}, onPointerMove = () => {}, onPointerUp = () => {}, onPointerCancel = () => {}, currentPhotoIdx = 0, setCurrentPhotoIdx = () => {}, cardScrolled = false, setCardScrolled = () => {}, showNoteTooltip = false, setShowNoteTooltip = () => {}, promptIdx = 0, setPromptIdx = () => {}, cardAlbumIdx = 0, setCardAlbumIdx = () => {}, cardAlbumPhotos = [], cardAlbums = [], portfolioPhotoIdx = 0, setPortfolioPhotoIdx = () => {}, setLightboxPhotos = () => {}, setLightboxIdx = () => {}, showMatchMenu = false, setShowMatchMenu = () => {}, doRewind = () => {}, canRewind = false, doSwipe, doLikeWithNote = () => {}, isUnlimited = false, dailyLikes = 0, superLikes = 0, galleryView = null, setGalleryView = () => {}, lightboxPhotos = [], lightboxIdx = 0, showScreen, openHamburger, unreadNotificationCount, handleImgError, heroRef, likeLabelRef, nopeLabelRef, superLabelRef, cardScrollRef }: DiscoverScreenProps) {
   const [badgeInfo, setBadgeInfo] = useState<{ name: string; desc: string; icon: React.ReactNode; color: string } | null>(null);
   const [whyInfo, setWhyInfo] = useState<{ score: number; reasons: string[] } | null>(null);
   // Focus trap for the "Why this match?" popover. It already declared

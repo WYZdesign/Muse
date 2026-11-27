@@ -39,10 +39,6 @@ export interface ProfileScreenProps {
   goBack?: () => void;
   currentUser: CurrentUser;
   obData: OnboardingData;
-  setObData: React.Dispatch<React.SetStateAction<OnboardingData>>;
-  isUnlimited: boolean;
-  showUnlimitedBadge: boolean;
-  setShowUnlimitedBadge: (v: boolean) => void;
   openHamburger: () => void;
   handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
   setShowEditProfile: (v: boolean) => void;
@@ -55,11 +51,7 @@ export interface ProfileScreenProps {
   setEditNsfw: (v: boolean) => void;
   setEditMediaKit?: (v: string) => void;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
-  promptResponses: PromptResponse[];
-  promptBankData: Prompt[];
-  setShowPromptBank: (v: boolean) => void;
   matches: Match[];
-  obSelects?: string[];
   testLevels?: Record<string, number>;
   showNsfw?: boolean;
   setShowNsfw?: (v: boolean) => void;
@@ -68,7 +60,6 @@ export interface ProfileScreenProps {
   userTier?: string;
   portfolioTab?: "all" | "portrait" | "landscape" | "sets";
   setPortfolioTab?: (t: "all" | "portrait" | "landscape" | "sets") => void;
-  setSelectedPortfolio?: (p: unknown) => void;
   // Portfolio grid photos were wired to setSelectedPortfolio, but that state
   // was never read anywhere — tapping a photo silently did nothing. Reusing
   // the same lifted lightbox state DiscoverScreen already uses (page.tsx)
@@ -80,80 +71,17 @@ export interface ProfileScreenProps {
   activityFeed?: { id: number; type: string; from: string; avatar: string; text: string; time: string; read: boolean }[];
   setShowShareProfile?: (v: boolean) => void;
   setScreen?: (s: Screen) => void;
-  setObTestKey?: (k: string) => void;
-  setTestScreen?: (s: TestScreen) => void;
-  setObStep?: (s: number) => void;
-  setObTestStep?: (s: number) => void;
   setChatTarget?: (m: Match) => void;
   unreadNotificationCount?: number;
   checkProfileBadges?: (stats: CurrentUser["stats"], createdAt: number) => ProfileBadge[];
   getReferralTier?: (count: number) => { tier: string; perks: string; discount?: number; nextThreshold?: number | null };
   apiFetch?: AuthFetchFn;
-  doLogout?: () => void;
   setShowQuests?: (v: boolean) => void;
   loginStreak?: number;
   weeklyLogins?: boolean[];
-  questClaimables?: number;
 }
 
-export const ProfileScreen = memo(function ProfileScreen({
-  screen,
-  currentUser,
-  obData,
-  setObData,
-  isUnlimited,
-  showUnlimitedBadge,
-  setShowUnlimitedBadge,
-  openHamburger,
-  handleImgError,
-  setShowEditProfile,
-  setEditName,
-  setEditBio,
-  setEditLoc,
-  setEditAvatar,
-  setEditType,
-  setEditLooking,
-  setEditNsfw,
-  setEditMediaKit = () => {},
-  showToast,
-  promptResponses,
-  promptBankData,
-  setShowPromptBank,
-  matches,
-  showScreen,
-  goBack,
-  unreadNotificationCount,
-  obSelects = [],
-  testLevels = {},
-  showNsfw = false,
-  setShowNsfw = () => {},
-  setShowAgeVerification = () => {},
-  matchStreak = 0,
-  userTier = "free",
-  portfolioTab = "all",
-  setPortfolioTab = () => {},
-  setSelectedPortfolio = () => {},
-  lightboxPhotos = [],
-  lightboxIdx = 0,
-  setLightboxPhotos = () => {},
-  setLightboxIdx = () => {},
-  activityFeed = [],
-  setShowShareProfile = () => {},
-  setScreen = () => {},
-  setObTestKey = () => {},
-  setTestScreen = () => {},
-  setObStep = () => {},
-  setObTestStep = () => {},
-  setChatTarget = () => {},
-  checkProfileBadges = () => [],
-  getReferralTier = () => ({ tier: "", perks: "" }),
-  apiFetch = async () => ({} as unknown as Response),
-  doLogout = () => {},
-  setShowQuests = () => {},
-  loginStreak = 0,
-  weeklyLogins = [false,false,false,false,false,false,false],
-  questClaimables = 0,
-}: ProfileScreenProps) {
+export const ProfileScreen = memo(function ProfileScreen({ screen, currentUser, obData, openHamburger, handleImgError, setShowEditProfile, setEditName, setEditBio, setEditLoc, setEditAvatar, setEditType, setEditLooking, setEditNsfw, setEditMediaKit = () => {}, showToast, matches, showScreen, goBack, unreadNotificationCount, testLevels = {}, showNsfw = false, setShowNsfw = () => {}, setShowAgeVerification = () => {}, matchStreak = 0, userTier = "free", portfolioTab = "all", setPortfolioTab = () => {}, lightboxPhotos = [], lightboxIdx = 0, setLightboxPhotos = () => {}, setLightboxIdx = () => {}, activityFeed = [], setShowShareProfile = () => {}, setScreen = () => {}, setChatTarget = () => {}, checkProfileBadges = () => [], getReferralTier = () => ({ tier: "", perks: "" }), apiFetch = async () => ({} as unknown as Response), setShowQuests = () => {}, loginStreak = 0, weeklyLogins = [false, false, false, false, false, false, false] }: ProfileScreenProps) {
   const [referralData, setReferralData] = useState<ReferralStatusData | null>(null);
   const [referralStats, setReferralStats] = useState<{totalEarned: number; paid: number; pending: number; purchases: number; signups: number} | null>(null);
   const [loadingReferral, setLoadingReferral] = useState(true);

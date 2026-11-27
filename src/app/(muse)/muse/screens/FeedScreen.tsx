@@ -30,22 +30,14 @@ export interface FeedScreenProps {
   setFeedMedia: React.Dispatch<React.SetStateAction<string[]>>;
   showEmojiPicker: boolean;
   setShowEmojiPicker: (v: boolean | ((p: boolean) => boolean)) => void;
-  showNewPost: boolean;
-  setShowNewPost: (v: boolean) => void;
-  newPostTitle: string;
-  setNewPostTitle: (v: string) => void;
-  newPostBody: string;
-  setNewPostBody: (v: string) => void;
   feedPosts: FeedPostRow[];
   setFeedPosts: React.Dispatch<React.SetStateAction<FeedPostRow[]>>;
   liveFeed?: FeedPostRow[] | null;
   setLiveFeed?: React.Dispatch<React.SetStateAction<FeedPostRow[] | null>>;
   currentUser: CurrentUser;
   apiFetch: AuthFetchFn;
-  authFetch: AuthFetchFn;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
   handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
-  stories: FeedStory[];
   setStories: React.Dispatch<React.SetStateAction<FeedStory[]>>;
   uploadImage: (file: File, context: string) => Promise<string | null>;
   uploadMedia?: (file: File, folder: string, kind: "voice" | "video") => Promise<string | null>;
@@ -56,63 +48,15 @@ export interface FeedScreenProps {
   demo?: boolean;
   replyingTo?: number | null;
   setReplyingTo?: (id: number) => void;
-  commentText?: string;
-  setCommentText?: (t: string) => void;
   openHamburger?: () => void;
   unreadNotificationCount?: number;
   setShowReport?: (v: boolean) => void;
   setReportTarget?: (t: { id: number | string; type: string; name: string }) => void;
   setShareTarget?: (t: { id: number | string; text: string; img: string; author: string }) => void;
   setViewProfile?: (p: ViewProfile | null) => void;
-  onStatusSaved?: (status: string) => void;
 }
 
-export const FeedScreen = memo(function FeedScreen({
-  screen,
-  currentUser,
-  feedFilter,
-  setFeedFilter,
-  feedText,
-  setFeedText,
-  feedMedia,
-  setFeedMedia,
-  showEmojiPicker,
-  setShowEmojiPicker,
-  feedPosts,
-  setFeedPosts,
-  liveFeed = null,
-  setLiveFeed,
-  showScreen,
-  showToast,
-  uploadImage,  apiFetch,
-  uploadMedia,
-  handleImgError,
-  stories,
-  setStories,
-  uid,
-  showNewPost = false,
-  setShowNewPost = () => {},
-  newPostTitle = "",
-  setNewPostTitle = () => {},
-  newPostBody = "",
-  setNewPostBody = () => {},
-  bootstrapped = false,
-  feedPostsStatic = [],
-  setFeedPostsStatic = () => {},
-  demo = true,
-  replyingTo = null,
-  setReplyingTo = () => {},
-  commentText = "",
-  setCommentText = () => {},
-  openHamburger,
-  unreadNotificationCount = 0,
-  setShowReport = () => {},
-  setReportTarget = () => {},
-  setShareTarget = () => {},
-  setViewProfile = () => {},
-  onStatusSaved = () => {},
-  authFetch,
-}: FeedScreenProps) {
+export const FeedScreen = memo(function FeedScreen({ screen, currentUser, feedFilter, setFeedFilter, feedText, setFeedText, feedMedia, setFeedMedia, showEmojiPicker, setShowEmojiPicker, feedPosts, setFeedPosts, liveFeed = null, setLiveFeed, showScreen, showToast, uploadImage, apiFetch, uploadMedia, handleImgError, setStories, uid, bootstrapped = false, feedPostsStatic = [], setFeedPostsStatic = () => {}, demo = true, replyingTo = null, setReplyingTo = () => {}, openHamburger, unreadNotificationCount = 0, setShowReport = () => {}, setReportTarget = () => {}, setShareTarget = () => {}, setViewProfile = () => {} }: FeedScreenProps) {
   const [postReplies, setPostReplies] = useState<Record<number, FeedReply[]>>({});
   const [postCommentTexts, setPostCommentTexts] = useState<Record<number, string>>({});
   const [detailPostId, setDetailPostId] = useState<number | null>(null);
