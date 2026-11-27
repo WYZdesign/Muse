@@ -54,11 +54,8 @@ type CallLogEntry = {
 export interface ChatScreenProps {
   screen: Screen;
   chatTarget: ChatTarget | null;
-  setChatTarget: React.Dispatch<React.SetStateAction<Match | null>>;
   showScreen: (s: Screen) => void;
   goBack?: () => void;
-  messages: Match["messages"];
-  setMessages: React.Dispatch<React.SetStateAction<Match["messages"]>>;
   chatText: string;
   setChatText: (t: string) => void;
   messagesEndRef: React.RefObject<HTMLDivElement | null>;
@@ -98,39 +95,7 @@ export interface ChatScreenProps {
   userTier?: string;
 }
 
-export const ChatScreen = memo(function ChatScreen({
-  screen,
-  chatTarget,
-  userTier = "free",
-  setChatTarget,
-  showScreen,
-  goBack,
-  messages,
-  setMessages,
-  chatText,
-  setChatText,
-  messagesEndRef,
-  sendChat,
-  sendChatImg,
-  handleImgError,
-  setViewProfile,
-  setUnmatchTarget,
-  setBlockTarget,
-  setShowReport,
-  setReportTarget,
-  typingTarget,
-  realtimeStatus,
-  sendTyping,
-  openHamburger,
-  unreadNotificationCount,
-  showToast,
-  uploadImage,
-  uploadMedia,
-  sendChatMedia,
-  startCall,
-  fetchCallHistory,
-  demo = false,
-}: ChatScreenProps) {
+export const ChatScreen = memo(function ChatScreen({ screen, chatTarget, userTier = "free", showScreen, goBack, chatText, setChatText, messagesEndRef, sendChat, sendChatImg, handleImgError, setViewProfile, setUnmatchTarget, setBlockTarget, setShowReport, setReportTarget, typingTarget, realtimeStatus, sendTyping, openHamburger, unreadNotificationCount, showToast, uploadImage, uploadMedia, sendChatMedia, startCall, fetchCallHistory, demo = false }: ChatScreenProps) {
   // Read receipts are a Musa Pro feature: a paying sender sees "✓✓" once the
   // other person has actually opened the thread (read_at set), a free sender
   // only ever sees "✓" for delivered. Nothing is faked.

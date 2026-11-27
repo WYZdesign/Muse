@@ -28,15 +28,10 @@ export interface SessionsScreenProps {
   goBack?: () => void;
   sessTab: "sessions" | "bookings" | "requests";
   setSessTab: (t: "sessions" | "bookings" | "requests") => void;
-  matches: Match[];
-  setMatches: React.Dispatch<React.SetStateAction<Match[]>>;
-  openChat: (m: Match) => void;
-  setChatTarget: (m: Match) => void;
   apiFetch: AuthFetchFn;
   authFetch: AuthFetchFn;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
   handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
-  uid: () => number;
   currentUser: CurrentUser;
   setShowAgeVerification: (v: boolean) => void;
   setShowReport?: (v: boolean) => void;
@@ -49,9 +44,6 @@ export interface SessionsScreenProps {
   myBookings?: { asBooker: SessionBooking[]; asHost: SessionBooking[] };
   setMyBookings?: React.Dispatch<React.SetStateAction<{ asBooker: SessionBooking[]; asHost: SessionBooking[] }>>;
   bookingReminders?: BookingReminder[];
-  setDisclosureTarget?: (t: { id: string; name: string } | null) => void;
-  setDisclosureBookingId?: (id: string) => void;
-  setShowDisclosureModal?: (v: boolean) => void;
   setViewProfile?: (p: ViewProfile | null) => void;
   savedSessionIds?: (string | number)[];
   setSavedSessionIds?: React.Dispatch<React.SetStateAction<(string | number)[]>>;
@@ -116,40 +108,7 @@ function paymentStatusPill(payment_status: string | null | undefined): { label: 
 // Tier threshold logic lives in components/sessionTiers.ts (plain module,
 // no JSX) so it can be unit-tested without pulling React/next/image in.
 
-export const SessionsScreen = memo(function SessionsScreen({
-  screen,
-  sessTab,
-  setSessTab,
-  matches,
-  openChat,
-  setChatTarget,
-  showScreen,
-  goBack,
-  showToast,
-  handleImgError,
-  setShowAgeVerification,
-  setShowReport = () => {},
-  setReportTarget = () => {},
-  uid,
-  currentUser,
-  apiFetch,
-  authFetch,
-  openHamburger,
-  unreadNotificationCount,
-  demo = false,
-  setMatches = () => {},
-  liveSessions = [],
-  setLiveSessions = () => {},
-  myBookings = { asBooker: [], asHost: [] },
-  setMyBookings = () => {},
-  bookingReminders = [],
-  setDisclosureTarget = () => {},
-  setDisclosureBookingId = () => {},
-  setShowDisclosureModal = () => {},
-  setViewProfile = () => {},
-  savedSessionIds = [],
-  setSavedSessionIds = () => {},
-}: SessionsScreenProps) {
+export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, setSessTab, showScreen, goBack, showToast, handleImgError, setShowAgeVerification, setShowReport = () => {}, setReportTarget = () => {}, currentUser, apiFetch, authFetch, openHamburger, unreadNotificationCount, demo = false, liveSessions = [], setLiveSessions = () => {}, myBookings = { asBooker: [], asHost: [] }, setMyBookings = () => {}, bookingReminders = [], setViewProfile = () => {}, savedSessionIds = [], setSavedSessionIds = () => {} }: SessionsScreenProps) {
   const [showCreate, setShowCreate] = useState(false);
   const [badgeInfo, setBadgeInfo] = useState<BadgeInfo | null>(null);
   // Torreé audit items 4-5: tapping a session card opens a full-detail modal

@@ -72,7 +72,6 @@ export interface CollabScreenProps {
   showPostBrief: boolean;
   setShowPostBrief: (v: boolean) => void;
   liveBriefs: CollabBrief[];
-  showNsfw: boolean;
   currentUser: CurrentUser;
   apiFetch: AuthFetchFn;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
@@ -103,43 +102,7 @@ export interface CollabScreenProps {
   handleImgError?: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
 }
 
-export const CollabScreen = memo(function CollabScreen({
-  screen,
-  showScreen,
-  goBack,
-  museCat,
-  setMuseCat,
-  userBriefs,
-  setUserBriefs,
-  showPostBrief,
-  setShowPostBrief,
-  liveBriefs,
-  showNsfw,
-  currentUser,
-  apiFetch,
-  showToast,
-  setUpsell,
-  uid,
-  appliedBriefs = [],
-  setAppliedBriefs = () => {},
-  savedBriefs = [],
-  setSavedBriefs = () => {},
-  setChatTarget = () => {},
-  briefTitle = "",
-  setBriefTitle = () => {},
-  briefDesc = "",
-  setBriefDesc = () => {},
-  briefBudget = "",
-  setBriefBudget = () => {},
-  briefCat = "concept",
-  setBriefCat = () => {},
-  openHamburger,
-  unreadNotificationCount,
-  setShowReport = () => {},
-  setReportTarget = () => {},
-  demo = false,
-  handleImgError,
-}: CollabScreenProps) {
+export const CollabScreen = memo(function CollabScreen({ screen, showScreen, goBack, museCat, setMuseCat, userBriefs, setUserBriefs, showPostBrief, setShowPostBrief, liveBriefs, currentUser, apiFetch, showToast, setUpsell, uid, appliedBriefs = [], setAppliedBriefs = () => {}, savedBriefs = [], setSavedBriefs = () => {}, setChatTarget = () => {}, briefTitle = "", setBriefTitle = () => {}, briefDesc = "", setBriefDesc = () => {}, briefBudget = "", setBriefBudget = () => {}, briefCat = "concept", setBriefCat = () => {}, openHamburger, unreadNotificationCount, setShowReport = () => {}, setReportTarget = () => {}, demo = false, handleImgError }: CollabScreenProps) {
   // Long brief descriptions used to always render in full, which could bloat
   // a card well past its neighbors in a scrolling list (LinkedIn's inline
   // "...more" pattern, audit finding li-1). Briefs have no detail screen to

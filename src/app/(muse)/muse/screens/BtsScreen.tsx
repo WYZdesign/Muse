@@ -50,7 +50,6 @@ export interface BtsScreenProps {
   handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
   apiFetch: AuthFetchFn;
   currentUser?: { name: string; avatar: string } | null;
-  uploadImage?: (file: File) => Promise<string>;
   /** Uploads a recorded voice/video clip (WebM) — kind tells the server which. */
   uploadMedia?: (file: File, folder: string, kind: "voice" | "video") => Promise<string | null>;
   uid?: string;
@@ -79,25 +78,7 @@ function timeAgo(ts: number): string {
 const FILTER_TABS: FilterTab[] = ["All", "Photos", "Videos", "Trending", "New", "Liked"];
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
-export const BtsScreen = memo(function BtsScreen({
-  screen,
-  stories,
-  setStories,
-  showScreen,
-  goBack,
-  openHamburger,
-  unreadNotificationCount,
-  showToast,
-  setShowStory,
-  handleImgError,
-  apiFetch,
-  currentUser,
-  uploadImage,
-  uploadMedia,
-  uid,
-  setShowReport = () => {},
-  setReportTarget = () => {},
-}: BtsScreenProps) {
+export const BtsScreen = memo(function BtsScreen({ screen, stories, setStories, showScreen, goBack, openHamburger, unreadNotificationCount, showToast, setShowStory, handleImgError, apiFetch, currentUser, uploadMedia, uid, setShowReport = () => {}, setReportTarget = () => {} }: BtsScreenProps) {
   const [revealedNsfw, setRevealedNsfw] = useState<Set<string>>(new Set());
   const [activeFilter, setActiveFilter] = useState<FilterTab>("All");
   const [windowEnd, setWindowEnd] = useState(() => Date.now() + 24 * 60 * 60 * 1000);
@@ -478,7 +459,8 @@ export const BtsScreen = memo(function BtsScreen({
                 >
                   {s.author?.split(" ")[0] || "..."}
                 </span>
-                </button>
+                </button>
+
               </div>
             ))}
           </div>
