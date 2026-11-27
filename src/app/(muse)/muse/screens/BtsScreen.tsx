@@ -3,6 +3,7 @@
 // Behind-the-scenes moments feed screen.
 
 
+import { FILTER_TABS, formatCountdown, timeAgo, type FilterTab } from "../lib/bts-helpers";
 import React, { memo, useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { FiArrowLeft, FiCamera, FiClock, FiMic, FiSquare } from "react-icons/fi";
@@ -57,25 +58,6 @@ export interface BtsScreenProps {
   setReportTarget?: (t: { id: number | string; type: string; name: string }) => void;
 }
 
-type FilterTab = "All" | "Photos" | "Videos" | "Trending" | "New" | "Liked";
-
-function formatCountdown(ms: number): { hours: number; minutes: number } {
-  const totalMinutes = Math.max(0, Math.floor(ms / 60000));
-  return { hours: Math.floor(totalMinutes / 60), minutes: totalMinutes % 60 };
-}
-
-function timeAgo(ts: number): string {
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return mins + "m ago";
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return hrs + "h ago";
-  const days = Math.floor(hrs / 24);
-  return days + "d ago";
-}
-
-const FILTER_TABS: FilterTab[] = ["All", "Photos", "Videos", "Trending", "New", "Liked"];
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 
 export const BtsScreen = memo(function BtsScreen({ screen, stories, setStories, showScreen, goBack, openHamburger, unreadNotificationCount, showToast, setShowStory, handleImgError, apiFetch, currentUser, uploadMedia, uid, setShowReport = () => {}, setReportTarget = () => {} }: BtsScreenProps) {
