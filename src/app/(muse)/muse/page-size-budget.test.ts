@@ -60,7 +60,7 @@ import path from "node:path";
  * Good next candidates: the remaining Discover/note-composer state still
  * shared with useSwipeActions.
  */
-const BUDGET_LINES = 1158;
+const BUDGET_LINES = 1153;
 
 const file = path.resolve(__dirname, "page.tsx");
 
