@@ -4,7 +4,7 @@
 
 
 import { useState } from "react";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export type CheckinData = {
   id: string;

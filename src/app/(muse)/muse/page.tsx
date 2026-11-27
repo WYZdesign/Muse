@@ -52,7 +52,7 @@ import { DiscoverScreen, FeedScreen, MusesScreen, ChatScreen, CollabScreen, Comm
 import { CardPreloader } from "@/components/CardPreloader";
 import { MuseModals } from "./modals/MuseModals";
 import { IntentPickerModal } from "./modals/IntentPickerModal";
-import { BRIEFS, calcMatch, type Profile, type Match, type Screen, type LikeAnchor, type ShootDisclosure } from "./components/types";
+import { BRIEFS, calcMatch, type Profile, type Screen, type LikeAnchor, type ShootDisclosure } from "./components/types";
 import { useDiscoveryData } from "./hooks/useDiscoveryData";
 import { useFeedData } from "./hooks/useFeedData";
 import { useCommunityData } from "./hooks/useCommunityData";

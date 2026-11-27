@@ -36,18 +36,7 @@ g.__sbMock = {
   auth: {},
 };
 
-import {
-  scanWithRekognition,
-  scanWithSightengine,
-  logScan,
-  reportIncident,
-  escalateToNcmec,
-  startVideoModeration,
-  getVideoModerationResult,
-  ncmecConfigured,
-  submitToCyberTipline,
-  transmitPendingNcmecReports,
-} from "@/lib/contentScan";
+import { scanWithRekognition, scanWithSightengine, logScan, reportIncident, escalateToNcmec, startVideoModeration, getVideoModerationResult, ncmecConfigured, submitToCyberTipline, transmitPendingNcmecReports } from "@/lib/contentScan";
 
 const cleanResult: ModerationResult = {
   safe: true,

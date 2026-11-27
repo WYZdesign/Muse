@@ -6,7 +6,7 @@
 import Image from "next/image";
 import { getMuseRole } from "@/lib/role";
 import type { MuseModalsProps } from "./types";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = Pick<
   MuseModalsProps,

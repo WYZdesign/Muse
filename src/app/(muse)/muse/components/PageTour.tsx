@@ -6,7 +6,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiX, FiArrowRight, FiArrowLeft } from "react-icons/fi";
 import FocusTrap from "./FocusTrap";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface PageTourSlide {
   eyebrow: string;

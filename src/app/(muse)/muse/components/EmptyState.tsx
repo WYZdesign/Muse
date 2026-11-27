@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Shared empty-state presentational component. The app previously mixed rich
 // (icon+title+sub+CTA) and terse (single flat line) empty states with no shared

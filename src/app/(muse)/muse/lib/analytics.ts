@@ -12,7 +12,7 @@
  */
 
 import { getAccessToken } from "./api";
-import { safeGetItem } from "./safe-storage";
+
 
 let _screen = "unknown";
 let _profileId = "";

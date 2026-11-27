@@ -1,7 +1,7 @@
 /** Root app layout: viewport and metadata, JSON-LD, fonts, and the inline blank-screen watchdog script in head. */
 import type { Viewport, Metadata } from "next";
 import "./globals.css";
-import { getMuseUrl, getTermsUrl, getPrivacyUrl } from "@/lib/urls";
+import { getMuseUrl } from "@/lib/urls";
 
 // Blank-screen / freeze watchdog — runs inline in <head>, before any app
 // chunk loads. Detects failure modes that previously produced a permanent

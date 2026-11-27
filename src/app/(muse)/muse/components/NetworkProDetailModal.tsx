@@ -9,7 +9,7 @@ import type { Professional } from "./types";
 import { buildProfessionalBadges } from "./badgeColors";
 import { STYLE_FULL, type BadgeInfo } from "./badgeInfo";
 import type { ChatLaunchTarget } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const SKILL_COLORS = [
   { bg: "rgba(212,165,255,0.18)", border: "rgba(212,165,255,0.35)", color: "#e6d3ff" },

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FiX } from "react-icons/fi";
 import type { Match } from "./types";
 import type { MatchVariant } from "../page-constants";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type MatchOverlayProps = {
   match: Match;

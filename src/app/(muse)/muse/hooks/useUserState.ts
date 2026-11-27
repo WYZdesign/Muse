@@ -4,7 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import type { Profile } from "../components/types";
 import type { BadgeInfo } from "../components/badgeInfo";
 import type { AuthUser, ViewProfile, ProfileReview, Professional, PortfolioSelection, PortfolioStats } from "../page-models";
-import { safeGetItem, safeSetItem } from "../lib/safe-storage";
+
 import { apiFetch } from "../lib/api";
 
 export function useUserState() {

@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { authFetch, getAccessToken } from "@/app/(muse)/muse/lib/auth-client";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export default function VerifyReturnPage() {
   const [status, setStatus] = useState<"checking" | "verified" | "pending" | "error">("checking");

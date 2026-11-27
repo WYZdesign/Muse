@@ -7,7 +7,7 @@ import Image from "next/image";
 import { FiPlus, FiLock, FiGlobe, FiUsers, FiTrash2, FiX, FiStar } from "react-icons/fi";
 import { authFetch } from "../lib/api";
 import { useFocusTrap } from "../hooks/useFocusTrap";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Album = {
   id: string;
