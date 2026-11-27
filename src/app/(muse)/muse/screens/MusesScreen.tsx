@@ -29,21 +29,15 @@ export interface MusesScreenProps {
   showLikesYou: boolean;
   setShowLikesYou: (v: boolean | ((p: boolean) => boolean)) => void;
   likedBy: Profile[];
-  openChat: (m: Match) => void;
-  setChatTarget: (m: Match) => void;
   setBlockTarget: (t: { id: string; name: string } | null) => void;
-  setReportTarget: (t: { id: number | string; type: string; name: string } | null) => void;
   apiFetch: AuthFetchFn;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
-  handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
   setViewProfile: (p: ViewProfile | null) => void;
   currentUser: CurrentUser;
-  showNsfw: boolean;
   openHamburger?: () => void;
   unreadNotificationCount?: number;
   searchQuery?: string;
   setSearchQuery?: (v: string) => void;
-  expandedMatchId?: string | null;
   matchActions: MusesMatchActions;
   messageRequests?: unknown[];
   setMessageRequests?: React.Dispatch<React.SetStateAction<unknown[]>>;
@@ -81,39 +75,7 @@ type MessageRequest = {
   time?: string;
 };
 
-export const MusesScreen = memo(function MusesScreen({
-  screen,
-  matches,
-  likedBy,
-  showLikesYou,
-  setShowLikesYou,
-  matchesView,
-  setMatchesView,
-  searchOpen,
-  setSearchOpen,
-  currentUser,
-  showScreen,
-  goBack,
-  showToast,
-  setViewProfile,
-  showNsfw,
-  setMatches = () => {},
-  openChat,
-  setChatTarget,
-  setBlockTarget,
-  setReportTarget,
-  apiFetch,
-  handleImgError,
-  openHamburger,
-  unreadNotificationCount,
-  searchQuery = "",
-  setSearchQuery = () => {},
-  expandedMatchId = null,
-  matchActions,
-  messageRequests = [],
-  setMessageRequests = () => {},
-  demo = process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
-}: MusesScreenProps) {
+export const MusesScreen = memo(function MusesScreen({ screen, matches, likedBy, showLikesYou, setShowLikesYou, matchesView, setMatchesView, searchOpen, setSearchOpen, currentUser, showScreen, goBack, showToast, setViewProfile, setMatches = () => {}, setBlockTarget, apiFetch, openHamburger, unreadNotificationCount, searchQuery = "", setSearchQuery = () => {}, matchActions, messageRequests = [], setMessageRequests = () => {}, demo = process.env.NEXT_PUBLIC_DEMO_MODE !== "false" }: MusesScreenProps) {
   // Track which matches the user has opened so the "new match" right-edge tab
   // disappears once they've gone into the chat. Persisted so it survives reloads.
   const [seenMatches, setSeenMatches] = useState<Set<string>>(() => {

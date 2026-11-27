@@ -12,7 +12,6 @@ import type { AuthFetchFn, CurrentUser } from "../page-models";
 interface AnalyticsScreenProps {
   screen: Screen;
   showScreen: (s: Screen) => void;
-  currentUser: CurrentUser;
   apiFetch: AuthFetchFn;
   showToast: (msg: string) => void;
   openHamburger: () => void;
@@ -20,16 +19,7 @@ interface AnalyticsScreenProps {
   goBack?: () => void;
 }
 
-export const AnalyticsScreen = memo(function AnalyticsScreen({
-  screen,
-  showScreen,
-  currentUser,
-  apiFetch,
-  showToast,
-  openHamburger,
-  unreadNotificationCount,
-  goBack,
-}: AnalyticsScreenProps) {
+export const AnalyticsScreen = memo(function AnalyticsScreen({ screen, showScreen, apiFetch, showToast, openHamburger, unreadNotificationCount, goBack }: AnalyticsScreenProps) {
   const [analytics, setAnalytics] = useState<{
     views: number;
     viewsLast30Days: number;
