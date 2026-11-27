@@ -134,9 +134,7 @@ function MusePage() {
     testMbtiAnswers, setTestMbtiAnswers,
     testLevels, setTestLevels,
     obSelects, setObSelects,
-    obTestKey: _obTestKey, setObTestKey,
-    obTestStep: _obTestStep, setObTestStep,
-    obProfilePic, setObProfilePic,
+    obTestKey: _obTestKey, obTestStep: _obTestStep, obProfilePic, setObProfilePic,
     obConnectedSocials, setObConnectedSocials,
     obPortfolioItems, setObPortfolioItems,
     obPortfolioSlot, setObPortfolioSlot,
@@ -151,7 +149,7 @@ function MusePage() {
     showConfetti, setShowConfetti,
     matchAnimVariant, setMatchAnimVariant,
     swipeDir, setSwipeDir,
-    expandedMatchId, setExpandedMatchId,
+    setExpandedMatchId,
     boostActive, setBoostActive,
     boostEnd, setBoostEnd,
     discoverSearch, setDiscoverSearch,
@@ -184,7 +182,6 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   // gated behind isUnlimited at the render site, not a modal that should
   // start hidden. Starting it false meant the badge (and its dismiss button)
   // could never actually appear for any Pro user.
-  const [showUnlimitedBadge, setShowUnlimitedBadge] = useState(true);
   const [showLikeNote, setShowLikeNote] = useState(false);
   const [likeNoteText, setLikeNoteText] = useState("");
   const [noteTargetProfile, setNoteTargetProfile] = useState<Profile | null>(null);
@@ -270,8 +267,6 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   const [forumCategory, _setForumCategory] = useState<string>("all");
   const [newPostTitle, setNewPostTitle] = useState("");
   const [newPostBody, setNewPostBody] = useState("");
-  const [expandedPost, setExpandedPost] = useState<number|null>(null);
-  const [commentText, setCommentText] = useState("");
   const [_replyingTo, setReplyingTo] = useState<number | null>(null);
   const [feedText, setFeedText] = useState("");
   const [feedMedia, setFeedMedia] = useState<string[]>([]);
@@ -297,7 +292,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
 
 // ═══ TRUST & SAFETY STATE ═══
   const [disclosureTarget, setDisclosureTarget] = useState<{id:string;name:string} | null>(null);
-  const [disclosureBookingId, setDisclosureBookingId] = useState<string | undefined>();
+  const [disclosureBookingId] = useState<string | undefined>();
   const [existingDisclosure, _setExistingDisclosure] = useState<ShootDisclosure | null>(null);
   const [ageVerified, setAgeVerified] = useState(false);
   const [verificationExpiringSoon, setVerificationExpiringSoon] = useState(false);
@@ -319,7 +314,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   const [pendingDisclosureCreate, setPendingDisclosureCreate] = useState<Record<string, unknown> | null>(null);
   const {
     claimableQuests, setClaimableQuests,
-    nearQuests, setNearQuests,
+    setNearQuests,
     topQuests, setTopQuests,
     loginStreak, setLoginStreak,
     weeklyLogins, setWeeklyLogins,
@@ -400,7 +395,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   const { liveCommunities, setLiveCommunities, liveEvents, setLiveEvents, rsvpdEvents, setRsvpdEvents } = useCommunityData({ authFetch, profileId: authUser?.profile?.id ?? null });
   const { myBookings, setMyBookings, liveSessions, setLiveSessions, bookingReminders } = useSessionData({ authFetch, profileId: authUser?.profile?.id ?? null });
   const { liveBriefs, setLiveBriefs } = useBriefsData({ authFetch, profileId: authUser?.profile?.id ?? null });
-  const { myStats, setMyStats: _setMyStats, safetyCheckins, setSafetyCheckins, safetyProfile, setSafetyProfile, promptBankData, setPromptBankData: _setPromptBankData, promptResponses, setPromptResponses } = useProfileData({ apiFetch, authFetch, profileId: authUser?.profile?.id ?? null });
+  const { setMyStats: _setMyStats, safetyCheckins, setSafetyCheckins, safetyProfile, setSafetyProfile, promptBankData, setPromptBankData: _setPromptBankData, promptResponses, setPromptResponses } = useProfileData({ apiFetch, authFetch, profileId: authUser?.profile?.id ?? null });
 
   // ── Calls (LiveKit): ringing + in-call state for the whole app ──
   const { incoming: incomingCall, active: activeCall, error: callError, setError: setCallError, startCall, acceptCall, declineCall, endCall, leaveVoicemail, fetchHistory: fetchCallHistory, startRoom, recording: callRecording, peerRecording: callPeerRecording, startRecording: startCallRecording, stopRecording: stopCallRecording } = useCall(authUser?.profile?.id ?? null);
@@ -408,7 +403,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   // Load a profile's reviews when the profile modal opens (reviews are
   // written via submit-review but were previously never read back).
   // (also resets the photo carousel — see useViewedProfile)
-  const { viewProfilePhotoIdx, setViewProfilePhotoIdx, viewProfileReviews, setViewProfileReviews } = useViewedProfile({ viewProfileId: viewProfile?.id, fetchWithTimeout });
+  const { viewProfilePhotoIdx, setViewProfilePhotoIdx, viewProfileReviews } = useViewedProfile({ viewProfileId: viewProfile?.id, fetchWithTimeout });
 
   // Saved searches: hydrate whenever the Discovery Preferences modal opens so
   // the list reflects the latest server state (save/delete both happen inside
@@ -621,7 +616,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
   // Auth action handlers (login/signup submit, OAuth, logout) — see
   // useAuthActions. Called here so `doLogout` is already declared for
   // useSessionRefresh below (same ordering constraint Phase E noted).
-  const { doLogout, doLogoutFull, handleOAuth, handleAuthClick } = useAuthActions({
+  const { doLogout, handleOAuth, handleAuthClick } = useAuthActions({
     authMode,
     authEmail,
     authPass,
@@ -701,7 +696,7 @@ const { chatTarget, setChatTarget, chatInput, setChatInput, showMatchMenu, setSh
     ...advancedFilterInput(currentUser.tier, filterStyles, filterScore, discoveryPrefs.distance),
   }), [liveProfiles, showNsfw, filterStyles, filterScore, myGeo, discoverSearch, obData, currentUser.tier, discoveryPrefs.distance]);
 
-  const { cardAlbums, setCardAlbums, cardAlbumIdx, setCardAlbumIdx, cardAlbumPhotos, setCardAlbumPhotos } = useCardAlbumPhotos({ apiFetch, filteredProfiles, currentIdx });
+  const { cardAlbums, cardAlbumIdx, setCardAlbumIdx, cardAlbumPhotos } = useCardAlbumPhotos({ apiFetch, filteredProfiles, currentIdx });
 
   useDailyLikesReset({ safeGetItem, safeSetItem, setDailyLikes, setSuperLikes });
 
