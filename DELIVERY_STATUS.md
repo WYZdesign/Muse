@@ -27,9 +27,18 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `f3dfbfba`
+## Confirmed merged, last verified at: `888f0454`
 
-### Reconciliation — 2026-11-11 (opencode): `b581f5b4` → `f3dfbfba` (round 25 merge)
+### Reconciliation — 2026-11-27 (opencode): `b2839195` → `888f0454` (round 29 merge)
+
+Merged Claude's round-29 bundle (4 commits on `b2839195`). Supersedes rounds 27 & 28. Verified before merge: Next 16.4.6 bump, page.tsx split with lazyScreens, toast/emoji-picker fixes, a11y/copy fixes, robots.txt AI-crawler groups, CSP for LiveKit, PWA manifest branding/icons, ShareProfileSheet fixes, unsubscribe pages, alt-text improvements. Gates: tsc 0, 175 files / 1679 tests PASS, next build clean. Live check: CSP headers include LiveKit host, robots.txt has AI-crawler rules, robots.txt test added, sitemap/manifest updated. Live verification: robots.txt AI-group rules present, CSP connect-src includes LiveKit host, manifest shows "Musa by WYZ". `DEPLOY IS LIVE` for `888f0454`.
+
+- `888f0454` fix: robots AI-crawler groups, CSP for LiveKit calls, PWA manifest branding/icons, share/unsubscribe/alt fixes.
+- `13cc2149` fix(a11y,copy): keyboard access for session/portfolio openers; correct quest-reward notification path.
+- `bc5b5157` refactor(muse): split page.tsx helpers out; fix toast timer/announce, feed emoji picker.
+- `94c1fd0a` chore(deps): next 16.4.3 -> 16.4.6 (patch; fixes 6 advisories affecting <=16.4.4).
+
+### Reconciliation — 2026-11-11 (opencode): `b2839195` → `f3dfbfba` (round 25 merge)
 
 Merged Claude's round-25 bundle (2 commits). Verified before merge: `favicon-192x192.png` (67 KB) and `apple-touch-icon.png` (60 KB) exist and the diff only repoints icon/shortcut/apple links off the 377 KB `muse-icon.png` (which stays for the PWA manifest + JSON-LD logo, crawler/install-only). Gates re-run: tsc 0, 174 files / 1671 tests PASS, build 0. Live check: landing head now references `favicon-192x192.png` ×6 + `apple-touch-icon.png` ×6, single remaining `muse-icon.png` is the JSON-LD logo. Landing transfer 2.04 MB → 0.95 MB. `DEPLOY IS LIVE` for `f3dfbfba`.
 
