@@ -3,7 +3,7 @@
 // Discovery filter preferences modal.
 
 
-import { FiArrowLeft, FiLock } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import { STRINGS } from "@/lib/strings";
 import { AESTHETICS } from "../components/types";
 import { isPaidTier } from "../components/subscriptionTiers";

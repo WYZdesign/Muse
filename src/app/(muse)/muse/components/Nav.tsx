@@ -3,10 +3,10 @@
 // Bottom navigation bar with unread badge.
 
 import React from "react";
-import { FiCompass, FiUsers, FiZap, FiCamera, FiEye, FiMenu, FiStar } from "react-icons/fi";
+import { FiCompass, FiUsers, FiZap, FiCamera, FiEye, FiMenu } from "react-icons/fi";
 import type { Screen } from "./types";
 import { type MuseRole, navTabLabel } from "@/lib/role";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const lineColor: Record<string,string> = {
   discover: "#FFD700",

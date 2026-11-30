@@ -6,7 +6,7 @@
 import { STRINGS } from "@/lib/strings";
 import { getPostShareUrl } from "@/lib/urls";
 import type { MuseModalsProps } from "./types";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type Props = Pick<MuseModalsProps, "shareTarget" | "setShareTarget" | "shareTargetTrap" | "showToast">;
 

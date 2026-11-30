@@ -1,7 +1,7 @@
 /** Own/public profile screen: view and edit, portfolio, and match shortcuts. */
 import React, { memo, useState, useEffect } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiEdit2, FiSettings, FiUsers, FiShoppingBag, FiDollarSign, FiClock, FiExternalLink, FiTrendingUp, FiFileText, FiBriefcase, FiZap } from "react-icons/fi";
+import { FiArrowLeft, FiEdit2, FiSettings, FiExternalLink, FiTrendingUp, FiFileText, FiBriefcase, FiZap } from "react-icons/fi";
 import { getReferralUrl } from "@/lib/urls";
 import Nav from "../components/Nav";
 import StreakWidget from "../components/StreakWidget";
@@ -10,11 +10,11 @@ import { isPaidTier, isStudioTier } from "../components/subscriptionTiers";
 import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon, ChineseZodiacIcon } from "../components/traitIcons";
 import Lightbox from "../components/Lightbox";
 import { ZODIAC_FULL, MBTI_FULL, CHINESE_FULL, LIFE_PATH_FULL, STYLE_FULL, BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
-import type { CurrentUser, AuthFetchFn, TestScreen } from "../page-models";
+import type { CurrentUser, AuthFetchFn } from "../page-models";
 import type { OnboardingData } from "../hooks/useAuthOnboardingState";
-import type { Prompt, Response as PromptResponse } from "../components/PromptBankModal";
+
 import type { ProfileBadge } from "../page-helpers";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
 

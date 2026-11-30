@@ -2,7 +2,7 @@
 "use client";
 
 import type { AuthMode, FormErrors, OAuthProvider, AuthFetchFn, ShowToastFn } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 /**
  * P2 extraction: the auth (log in / sign up) screen, moved verbatim out of page.tsx.

@@ -2,9 +2,11 @@
 "use client";
 
 import { THEME_ABBR, DARK_THEMES, LIGHT_THEMES } from "../lib/settings-themes";
+import ThemeCustomizer from "../components/ThemeCustomizer";
+import { saveCustomTheme } from "../lib/custom-theme";
 import React, { memo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiUser, FiLink, FiStar, FiUsers, FiShield, FiInstagram, FiMusic, FiHeadphones, FiEye, FiMoreHorizontal, FiZap, FiDollarSign, FiGift, FiFile, FiX, FiLock, FiBell, FiCompass, FiFacebook, FiBriefcase, FiDownload } from "react-icons/fi";
+import { FiArrowLeft, FiUser, FiLink, FiStar, FiUsers, FiShield, FiInstagram, FiMusic, FiHeadphones, FiEye, FiMoreHorizontal, FiZap, FiDollarSign, FiGift, FiFile, FiX, FiLock, FiBell, FiFacebook, FiBriefcase, FiDownload } from "react-icons/fi";
 // Push subscribe/unsubscribe arrive as PROPS (page.tsx owns the real impls) —
 // importing the module fns here too shadowed them and invited drift.
 import type { Screen } from "../components/types"; import type { CurrentUser, AuthUser, AuthFetchFn, MuseTheme, BlockedProfileRow } from "../page-models"; import type { OnboardingData } from "../hooks/useAuthOnboardingState";
@@ -19,7 +21,7 @@ import { SettingsBriefTemplatesPanel, SettingsTeamPanel, SettingsHiringPanel } f
 import { SettingsRateSettingsPanel, SettingsPortfolioPanel, SettingsAvailabilityPanel } from "../components/SettingsPricingPanels";
 import { SettingsPrivacyToggles } from "../components/SettingsPrivacyToggles";
 import { SettingsHelpSupportSection } from "../components/SettingsHelpSupportSection";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export interface SettingsScreenProps {
   screen: Screen;
@@ -426,6 +428,8 @@ export const SettingsScreen = memo(function SettingsScreen({
     { icon: <FiX size={18} />, label: "Delete Account", desc: "Remove account access and associated content", action: () => setShowDeleteConfirm(true) },
   ];
 
+  // A preset theme replaces any custom accent so the swatch you tap is what you see.
+  const pickPreset = (t: MuseTheme) => { saveCustomTheme(null); setTheme(t); };
   const renderRow = (item: { icon: React.ReactNode; label: string; desc: string; action: () => void; dot?: boolean }) => (
     <button type="button" key={item.label} className="settings-item" onClick={item.action} style={{ textAlign: "left", width: "100%" }}>
       <div className="settings-item-left">
@@ -497,7 +501,7 @@ export const SettingsScreen = memo(function SettingsScreen({
             </div>
             <div style={{ padding: "0 0 10px" }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 8 }}>Show Me</div>
-              <div className="filter-scroll-row" style={{ gap: 8, flexWrap: "wrap", paddingTop: 8 }}>
+              <div className="filter-scroll-row" style={{ gap: 8, flexWrap: "nowrap", paddingTop: 8 }}>
                 {["all", "women", "men", "non-binary"].map(g => (
                   <button key={g} type="button" aria-pressed={discoveryPrefs.gender === g} onClick={() => setDiscoveryPrefs(p => ({ ...p, gender: g }))} style={{ minWidth: 44, minHeight: 44, padding: "8px 16px", borderRadius: 99, cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all .25s", background: discoveryPrefs.gender === g ? "rgba(255,215,0,0.12)" : "rgba(255,255,255,0.04)", border: "1px solid " + (discoveryPrefs.gender === g ? "rgba(255,215,0,0.3)" : "rgba(255,255,255,0.06)"), color: discoveryPrefs.gender === g ? "var(--gold)" : "var(--muted)" }}>{g.charAt(0).toUpperCase() + g.slice(1)}</button>
                 ))}
@@ -576,27 +580,18 @@ export const SettingsScreen = memo(function SettingsScreen({
 <div className="settings-group">
             <div className="settings-group-title">Appearance</div>
             <div className="theme-grid" style={{ margin: "12px 0 4px" }}>
-              {/* Audit fix (2026-09-08): t.slice(0,3) gave "deepspace" and
-                  "deepsea" the same "Dee" label — two swatches reading
-                  identically, distinguishable only by color/hover title. A
-                  fixed abbreviation map keeps every label unique.
-                  Second audit fix (2026-09-08): the selected swatch used to
-                  replace its label outright with a bare "✓", so the one
-                  swatch you'd actually want to identify — the active theme —
-                  was the one swatch with no name on it. Now the checkmark is
-                  appended after the label instead of replacing it.
-                  Torreé: light mode is now its own section under the dark
-                  themes instead of being mixed into the same grid. */}
+              {/* Fixed abbreviation map keeps every label unique (deepspace vs deepsea); active swatch keeps its name with a ✓; light themes get their own section. */}
               {DARK_THEMES.map(t => (
-                <div key={t} role="radio" aria-checked={theme === t} className={"theme-swatch" + (theme === t ? " active" : "")} data-val={t} title={t} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTheme(t); } }} onClick={() => setTheme(t)} style={{ textTransform: "uppercase" }}>{theme === t ? `${THEME_ABBR[t]} ✓` : THEME_ABBR[t]}</div>
+                <div key={t} role="radio" aria-checked={theme === t} className={"theme-swatch" + (theme === t ? " active" : "")} data-val={t} title={t} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickPreset(t); } }} onClick={() => pickPreset(t)} style={{ textTransform: "uppercase" }}>{theme === t ? `${THEME_ABBR[t]} ✓` : THEME_ABBR[t]}</div>
               ))}
             </div>
             <div className="settings-group-title" style={{ marginTop: 16 }}>Light Mode</div>
             <div className="theme-grid" style={{ margin: "10px 0 4px" }}>
               {LIGHT_THEMES.map(t => (
-                <div key={t} role="radio" aria-checked={theme === t} className={"theme-swatch" + (theme === t ? " active" : "")} data-val={t} title={t} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTheme(t); } }} onClick={() => setTheme(t)} style={{ textTransform: "uppercase" }}>{theme === t ? `${THEME_ABBR[t]} ✓` : THEME_ABBR[t]}</div>
+                <div key={t} role="radio" aria-checked={theme === t} className={"theme-swatch" + (theme === t ? " active" : "")} data-val={t} title={t} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickPreset(t); } }} onClick={() => pickPreset(t)} style={{ textTransform: "uppercase" }}>{theme === t ? `${THEME_ABBR[t]} ✓` : THEME_ABBR[t]}</div>
               ))}
             </div>
+            <ThemeCustomizer />
             <div className="settings-group-title" style={{ marginTop: 16 }}>Background Effects</div>
             <OpacitySlider label="Sprites & Animations" storageKey="muse_sprite_opacity" cssVar="--sprite-opacity" />
             <OpacitySlider label="Background" storageKey="muse_bg_opacity" cssVar="--scene-opacity" />

@@ -2,7 +2,7 @@
 import type { Ref } from "react";
 import { FiArrowLeft, FiX } from "react-icons/fi";
 import { trackError } from "@/lib/errorTracker";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 type ReportTarget = {
   id: number | string;

@@ -7,7 +7,7 @@ import { TIERS, TIERS_BY_SIDE } from "./types";
 import { viewerSideOf } from "@/lib/role";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import type { CurrentUser } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // Reusable contextual upsell modal — shown at the moment a free-tier user
 // hits a Pro-gated limit (Rewind, Boost, daily/super likes, viewing "Likes

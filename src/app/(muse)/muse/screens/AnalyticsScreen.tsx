@@ -4,10 +4,10 @@
 
 
 import React, { memo, useEffect, useState } from "react";
-import { FiArrowLeft, FiEye, FiStar, FiMessageSquare, FiFileText, FiCalendar, FiDollarSign, FiTrendingUp, FiUsers } from "react-icons/fi";
+import { FiArrowLeft, FiEye, FiStar, FiMessageSquare, FiFileText, FiCalendar, FiDollarSign, FiUsers } from "react-icons/fi";
 import Nav from "../components/Nav";
 import type { Screen } from "../components/types";
-import type { AuthFetchFn, CurrentUser } from "../page-models";
+import type { AuthFetchFn } from "../page-models";
 
 interface AnalyticsScreenProps {
   screen: Screen;

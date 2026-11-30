@@ -9,15 +9,15 @@ import { FiArrowLeft, FiPlus, FiSearch, FiGrid, FiRepeat, FiDollarSign, FiVolume
 import { matchesBriefSearch } from "../components/searchMatch";
 import Nav from "../components/Nav";
 import { EmptyState } from "../components/EmptyState";
-import type { Screen, Brief, Match } from "../components/types";
+import type { Screen, Match } from "../components/types";
 import { BRIEFS } from "../components/types";
-import HScroll from "../components/HScroll";
+
 import { viewerSide } from "@/lib/role";
 import { ensureDeviceTiltActive, getDeviceTilt } from "../hooks/useDeviceTilt";
 import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import type { CurrentUser, AuthFetchFn } from "../page-models";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 // The Collab category chips (page.tsx's museCat state) and the categories a
 // brief itself can carry (briefCat, without the "all" filter value).

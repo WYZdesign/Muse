@@ -1,14 +1,10 @@
 /** POST /api/muse — the action monolith: auth, validateRest, then dispatch. */
 import { NextRequest, NextResponse } from "next/server";
-import { supabase, getServiceClient } from "@/lib/supabase";
+import { getServiceClient } from "@/lib/supabase";
 import { safeServerError } from "@/lib/http";
 import { checkRate, clientIp } from "@/lib/rate-limit";
 import { enforceRequestSafety } from "@/lib/request-safety";
-import {
-  UUID_RE,
-  getAuthedProfile, bearerTokenFromReq, isAdminEmail, isConvoParticipant,
-  type ActionContext, type ActionHandler,
-} from "@/lib/muse-actions/shared";
+import { getAuthedProfile, type ActionContext, type ActionHandler } from "@/lib/muse-actions/shared";
 import { validateRest } from "@/lib/muse-actions/restSchemas";
 import { questGetQuests, questTrackQuest, questClaimQuest, questNotifyClaimable } from "@/lib/muse-actions/quests";
 import { albumCreate, albumUpdate, albumDelete, albumAddPhoto, albumRemovePhoto, albumGrantAccess, albumRevokeAccess, albumListAccess, albumView, albumLike } from "@/lib/muse-actions/albums";

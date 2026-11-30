@@ -29,6 +29,10 @@ same way.
 
 ## Confirmed merged, last verified at: `888f0454`
 
+### ⏳ PENDING — round 32 (Claude): splits + dead-prop cleanup, not yet merged
+
+- Bundle `V:\\Muse\\_to_delete\\round32.bundle` (7 commits on `97cd931a`): get.ts split, landing split, MenuModal/ActivityPanel + dead-prop removal (58 + 53), helper extractions with tests, unused-import cleanup. Handover: `_STATE/handovers/round32-done.md`. Supersedes round30/round31 bundles. Not merged until an ancestor of `origin/main`.
+
 ### Reconciliation — 2026-11-27 (opencode): `b2839195` → `888f0454` (round 29 merge)
 
 Merged Claude's round-29 bundle (4 commits on `b2839195`). Supersedes rounds 27 & 28. Verified before merge: Next 16.4.6 bump, page.tsx split with lazyScreens, toast/emoji-picker fixes, a11y/copy fixes, robots.txt AI-crawler groups, CSP for LiveKit, PWA manifest branding/icons, ShareProfileSheet fixes, unsubscribe pages, alt-text improvements. Gates: tsc 0, 175 files / 1679 tests PASS, next build clean. Live check: CSP headers include LiveKit host, robots.txt has AI-crawler rules, robots.txt test added, sitemap/manifest updated. Live verification: robots.txt AI-group rules present, CSP connect-src includes LiveKit host, manifest shows "Musa by WYZ". `DEPLOY IS LIVE` for `888f0454`.

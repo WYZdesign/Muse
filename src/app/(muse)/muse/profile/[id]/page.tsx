@@ -5,7 +5,7 @@ import Image from "next/image";
 import { getServiceClient } from "@/lib/supabase";
 import type { Metadata } from "next";
 import { getProfileShareUrl } from "@/lib/urls";
-import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
+import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 export const dynamic = "force-dynamic";
 
