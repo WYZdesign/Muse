@@ -3,6 +3,7 @@
 // Bookable sessions browse and manage screen.
 
 
+import { paymentStatusPill, type BookingParty, type BookingSessionRef, type SessionBooking, type BookingReminder } from "../lib/booking-status";
 import React, { memo, useState, useEffect } from "react";
 import Image from "next/image";
 import { FiArrowLeft, FiBookmark, FiSearch, FiCompass, FiCalendar, FiInbox, FiEye, FiX } from "react-icons/fi";
@@ -28,15 +29,10 @@ export interface SessionsScreenProps {
   goBack?: () => void;
   sessTab: "sessions" | "bookings" | "requests";
   setSessTab: (t: "sessions" | "bookings" | "requests") => void;
-  matches: Match[];
-  setMatches: React.Dispatch<React.SetStateAction<Match[]>>;
-  openChat: (m: Match) => void;
-  setChatTarget: (m: Match) => void;
   apiFetch: AuthFetchFn;
   authFetch: AuthFetchFn;
   showToast: (msg: string | { msg: string; onTap?: () => void }) => void;
   handleImgError: (e: React.SyntheticEvent<HTMLImageElement, Event>) => void;
-  uid: () => number;
   currentUser: CurrentUser;
   setShowAgeVerification: (v: boolean) => void;
   setShowReport?: (v: boolean) => void;
@@ -49,9 +45,6 @@ export interface SessionsScreenProps {
   myBookings?: { asBooker: SessionBooking[]; asHost: SessionBooking[] };
   setMyBookings?: React.Dispatch<React.SetStateAction<{ asBooker: SessionBooking[]; asHost: SessionBooking[] }>>;
   bookingReminders?: BookingReminder[];
-  setDisclosureTarget?: (t: { id: string; name: string } | null) => void;
-  setDisclosureBookingId?: (id: string) => void;
-  setShowDisclosureModal?: (v: boolean) => void;
   setViewProfile?: (p: ViewProfile | null) => void;
   savedSessionIds?: (string | number)[];
   setSavedSessionIds?: React.Dispatch<React.SetStateAction<(string | number)[]>>;
@@ -69,87 +62,10 @@ type SessionDetail = SessionListing & {
   isMine?: boolean;
 };
 
-// A muse_bookings row as the Bookings/Requests tabs and their action
-// handlers see it (get.ts "bookings" handler: id + status + payment_status
-// plus the embedded session/host/user join objects).
-type BookingParty = { id?: string; name?: string; avatar?: string; verified?: boolean; type?: string };
-type BookingSessionRef = { id?: string; title?: string; rate?: string; img?: string; type?: string; duration?: string };
-type SessionBooking = {
-  id: string;
-  status?: string | null;
-  payment_status?: string | null;
-  host_id?: BookingParty | null;
-  user_id?: BookingParty | null;
-  session_id?: BookingSessionRef | null;
-};
-
-// One upcoming-shoot reminder row (useSessionData booking-reminders).
-type BookingReminder = {
-  bookingId?: string;
-  isHost?: boolean;
-  sessionTitle?: string;
-  sessionDate?: string;
-  sessionTime?: string;
-  sessionLocation?: string;
-};
-
-// Booking/payment confirmation transparency (competitive-audit finding —
-// Calendly+Stripe / Airbnb both show both sides a plain-language payment
-// state, not just a booking state). muse_booking_payments.status is already
-// fetched into b.payment_status (see get.ts's "bookings" handler) but was
-// never shown anywhere — a booker had no visual confirmation their payment
-// actually went through, and a host had no way to tell a booking was paid
-// vs. still awaiting payment. Read-only display of data that already
-// exists; does not touch the escrow/payment-capture logic itself.
-// Status values confirmed via sql/MUSE_BOOKING_PAYMENT_HELD_STATUS_20260831.sql
-// and the webhook/connect-route write sites: pending | held | succeeded | failed | refunded.
-function paymentStatusPill(payment_status: string | null | undefined): { label: string; colors: typeof BADGE_COLORS[keyof typeof BADGE_COLORS] } | null {
-  switch (payment_status) {
-    case "held": return { label: "Payment held", colors: BADGE_COLORS.blue };
-    case "succeeded": return { label: "Paid", colors: BADGE_COLORS.green };
-    case "refunded": return { label: "Refunded", colors: BADGE_COLORS.muted };
-    case "failed": return { label: "Payment failed", colors: BADGE_COLORS.red };
-    default: return null; // "pending" / not yet attempted — nothing to confirm yet, don't imply otherwise
-  }
-}
-
 // Tier threshold logic lives in components/sessionTiers.ts (plain module,
 // no JSX) so it can be unit-tested without pulling React/next/image in.
 
-export const SessionsScreen = memo(function SessionsScreen({
-  screen,
-  sessTab,
-  setSessTab,
-  matches,
-  openChat,
-  setChatTarget,
-  showScreen,
-  goBack,
-  showToast,
-  handleImgError,
-  setShowAgeVerification,
-  setShowReport = () => {},
-  setReportTarget = () => {},
-  uid,
-  currentUser,
-  apiFetch,
-  authFetch,
-  openHamburger,
-  unreadNotificationCount,
-  demo = false,
-  setMatches = () => {},
-  liveSessions = [],
-  setLiveSessions = () => {},
-  myBookings = { asBooker: [], asHost: [] },
-  setMyBookings = () => {},
-  bookingReminders = [],
-  setDisclosureTarget = () => {},
-  setDisclosureBookingId = () => {},
-  setShowDisclosureModal = () => {},
-  setViewProfile = () => {},
-  savedSessionIds = [],
-  setSavedSessionIds = () => {},
-}: SessionsScreenProps) {
+export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, setSessTab, showScreen, goBack, showToast, handleImgError, setShowAgeVerification, setShowReport = () => {}, setReportTarget = () => {}, currentUser, apiFetch, authFetch, openHamburger, unreadNotificationCount, demo = false, liveSessions = [], setLiveSessions = () => {}, myBookings = { asBooker: [], asHost: [] }, setMyBookings = () => {}, bookingReminders = [], setViewProfile = () => {}, savedSessionIds = [], setSavedSessionIds = () => {} }: SessionsScreenProps) {
   const [showCreate, setShowCreate] = useState(false);
   const [badgeInfo, setBadgeInfo] = useState<BadgeInfo | null>(null);
   // Torreé audit items 4-5: tapping a session card opens a full-detail modal

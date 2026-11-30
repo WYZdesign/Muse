@@ -7,281 +7,14 @@
 // ══════════════════════════════════════════════════════════════════════════════
 import { NextRequest, NextResponse } from "next/server";
 import { supabase, getServiceClient } from "@/lib/supabase";
-import { safeServerError } from "@/lib/http";
 import { checkRate, checkRateUser, clientIp } from "@/lib/rate-limit";
-import { sanitizeText } from "@/lib/request-safety";
-import { bearerTokenFromReq, isConvoParticipant, UUID_RE, isAdminEmail, isAgeVerificationCurrent, isPaidTier, applyLikeTierGate } from "./shared";
-import { getBoostStatus, isBoostActive } from "./misc";
-import { resolvePortfolioGate } from "@/lib/muse-portfolio-visibility";
+import { bearerTokenFromReq, isConvoParticipant, UUID_RE, isAgeVerificationCurrent, isPaidTier } from "./shared";
+import { isBoostActive } from "./misc";
 import { publicAge } from "@/lib/muse-age";
-
-const PRIVATE_ALBUM_PREFIX = "storage://muse-private/";
-/** A gallery row as stored; only `img_url` is inspected, the rest pass through. */
-type AlbumPhotoRow = { img_url?: unknown } & Record<string, unknown>;
-
-async function albumPhotoForViewer(sb: ReturnType<typeof getServiceClient>, photo: AlbumPhotoRow): Promise<AlbumPhotoRow> {
-  const value = typeof photo?.img_url === "string" ? photo.img_url : "";
-  if (!value.startsWith(PRIVATE_ALBUM_PREFIX)) return photo;
-  const path = value.slice(PRIVATE_ALBUM_PREFIX.length);
-  if (!path || path.includes("..")) return { ...photo, img_url: "" };
-  const { data, error } = await sb.storage.from("muse-private").createSignedUrl(path, 3600);
-  return error || !data?.signedUrl ? { ...photo, img_url: "" } : { ...photo, img_url: data.signedUrl };
-}
-
-// Server-side mirror of the client's calcMatch (components/types.ts) so
-// discovery can rank against live rows. Professional fit + vibe signals.
-const CREATIVE_SIDE: Record<string, "behind" | "front"> = {
-  Photographer: "behind", Director: "behind", Videographer: "behind", Editor: "behind", Writer: "behind", Producer: "behind", Designer: "behind", MUA: "behind", Stylist: "behind",
-  Model: "front", Actor: "front", "Content Creator": "front", Influencer: "front", Dancer: "front", Musician: "front",
-};
-const Z_COMPAT: Record<string, string[]> = { Aries: ["Leo", "Sagittarius", "Gemini", "Aquarius"], Taurus: ["Virgo", "Capricorn", "Cancer", "Pisces"], Gemini: ["Libra", "Aquarius", "Aries", "Leo"], Cancer: ["Scorpio", "Pisces", "Taurus", "Virgo"], Leo: ["Aries", "Sagittarius", "Gemini", "Libra"], Virgo: ["Taurus", "Capricorn", "Cancer", "Scorpio"], Libra: ["Gemini", "Aquarius", "Aries", "Sagittarius"], Scorpio: ["Cancer", "Pisces", "Taurus", "Capricorn"], Sagittarius: ["Aries", "Leo", "Gemini", "Libra"], Capricorn: ["Taurus", "Virgo", "Cancer", "Scorpio"], Aquarius: ["Gemini", "Libra", "Aries", "Sagittarius"], Pisces: ["Cancer", "Scorpio", "Taurus", "Virgo"] };
-const M_COMPAT: Record<string, string[]> = { INTJ: ["ENTP", "ENFP"], INTP: ["ENTJ", "ENFJ"], ENTJ: ["INTP", "INFP"], ENTP: ["INTJ", "INFJ"], INFJ: ["ENFP", "ENTP"], INFP: ["ENFJ", "ENTJ"], ENFJ: ["INFP", "INTP"], ENFP: ["INFJ", "INTJ"], ISTJ: ["ESFP", "ESTP"], ISFJ: ["ESFP", "ESTP"], ESTJ: ["ISFP", "ISTP"], ESFJ: ["ISFP", "ISTP"], ISTP: ["ESFJ", "ESTJ"], ISFP: ["ESFJ", "ESTJ"], ESTP: ["ISTJ", "ISFJ"], ESFP: ["ISTJ", "ISFJ"] };
-/** The subset of a profile row calcMatchScore reads. Fields are optional and
- *  loosely typed because the values come straight off Supabase rows. */
-type MatchProfile = {
-  styles?: unknown;
-  looking?: unknown;
-  type?: string | null;
-  zodiac?: string | null;
-  chinese?: string | null;
-  mbti?: string | null;
-  life_path?: string | number | null;
-  verified?: boolean | null;
-};
-
-function calcMatchScore(a: MatchProfile, b: MatchProfile): number {
-  let s = 40;
-  const aStyles = Array.isArray(a.styles) ? a.styles : [];
-  const bStyles = Array.isArray(b.styles) ? b.styles : [];
-  const shared = aStyles.filter((x: string) => bStyles.includes(x));
-  s += Math.min(shared.length * 7, 21);
-  const aLooking = Array.isArray(a.looking) ? a.looking : [];
-  const bLooking = Array.isArray(b.looking) ? b.looking : [];
-  if (aLooking.some((l: string) => bLooking.some((bl: string) => bl.toLowerCase().includes(l.toLowerCase()) || l.toLowerCase().includes(bl.toLowerCase())))) s += 15;
-  if (aLooking.some((l: string) => (b.type || "").toLowerCase().includes(l.toLowerCase()))) s += 8;
-  const aSide = a.type ? CREATIVE_SIDE[a.type] : undefined; const bSide = b.type ? CREATIVE_SIDE[b.type] : undefined;
-  if (aSide && bSide && aSide !== bSide) {
-    s += 6;
-    const aLooks = aLooking.some((l: string) => (b.type || "").toLowerCase().includes(l.toLowerCase()));
-    const bLooks = bLooking.some((l: string) => (a.type || "").toLowerCase().includes(l.toLowerCase()));
-    if (aLooks && bLooks) s += 4;
-  }
-  if (a.zodiac && b.zodiac) { if (a.zodiac === b.zodiac) s += 6; else if (Z_COMPAT[a.zodiac]?.includes(b.zodiac)) s += 4; }
-  if (a.chinese && b.chinese && a.chinese === b.chinese) s += 6;
-  if (a.mbti && b.mbti) { if (a.mbti === b.mbti) s += 5; else if (M_COMPAT[a.mbti]?.includes(b.mbti)) s += 4; }
-  if (a.life_path && b.life_path && a.life_path === b.life_path) s += 5;
-  if (b.verified) s += 3;
-  return Math.min(s, 99);
-}
-
-// Row shapes for the Supabase reads below. The clients are created without a
-// generated Database type, so every `.data` comes back as `any`; these name
-// only the columns the code actually reads and are narrowed at each query.
-// Fields are optional so one shape can serve the several selects that hit the
-// same table. Genuinely opaque values stay `unknown`.
-type BlockRow = { user_id?: unknown; target_id?: unknown };
-
-/** The single "other party" id per muse_blocks row: if the row's user_id is me,
- *  the other party is target_id, otherwise it is user_id. Every block check in
- *  this file (Discover/feed/briefs/forum/events/sessions/moments) maps rows
- *  through exactly this expression - one helper keeps them in lockstep. */
-function blockedIdSet(
-  blocks: BlockRow[] | null | undefined,
-  profileId: string | null | undefined,
-): Set<string> {
-  return new Set((blocks || []).map((b) => (String(b.user_id) === String(profileId) ? String(b.target_id) : String(b.user_id))));
-}
-
-/** The age-verification columns read by isAgeVerificationCurrent(). */
-type ViewerVerifiedRow = { age_verified?: boolean | null; age_verified_at?: string | null };
-
-/** A muse_profiles row, narrowed to the columns this dispatcher reads. */
-type ProfileRow = {
-  id?: unknown;
-  auth_id?: string | null;
-  name?: string | null;
-  type?: string | null;
-  avatar?: string | null;
-  bio?: string | null;
-  loc?: string | null;
-  email?: string | null;
-  styles?: string[] | null;
-  looking?: string[] | null;
-  nsfw?: boolean | null;
-  suspended?: boolean | null;
-  photos?: unknown;
-  preferences?: {
-    showAge?: boolean;
-    showOnline?: boolean;
-    notifications?: Record<string, unknown>;
-    [key: string]: unknown;
-  } | null;
-  birthdate?: string | null;
-  zodiac?: string | null;
-  chinese?: string | null;
-  mbti?: string | null;
-  life_path?: string | number | null;
-  age_verified?: boolean | null;
-  age_verified_at?: string | null;
-  verified?: boolean | null;
-  tier?: string | null;
-  boost_inventory?: string | number | null;
-  boost_expires_at?: string | null;
-  last_seen_at?: string | null;
-  views_count?: number | null;
-  profile_completion_pct?: number | null;
-  created_at?: string | null;
-};
-
-/** Just the id of a row (album ids, completed-booking ids, etc.). */
-type IdRow = { id?: unknown };
-
-/** A nested reviewer reference (muse_reviews.reviewer_id). */
-type ReviewerRef = { name?: string | null; avatar?: string | null; type?: string | null };
-
-/** A muse_reviews row, including the five structured criteria columns. */
-type ReviewRow = {
-  id?: unknown;
-  rating?: number | null;
-  body?: string | null;
-  created_at?: string | null;
-  reviewee_id?: unknown;
-  reviewer_id?: ReviewerRef | null;
-  criteria_communication?: number | null;
-  criteria_reliability?: number | null;
-  criteria_creative_quality?: number | null;
-  criteria_professionalism?: number | null;
-  criteria_safety?: number | null;
-};
-
-/** Criteria columns keyed dynamically by the short name in the review loops. */
-type ReviewCriteriaAccess = Record<string, number | null | undefined>;
-
-/** A muse_matches row that only carries an outgoing target id. */
-type MatchTargetRow = { target_id?: unknown };
-
-/** A muse_matches row with its embedded target profile. */
-type MatchRow = { id?: unknown; user_id?: unknown; target_id?: ProfileRow | null };
-
-/** A feed or forum post with its embedded author profile. */
-type PostRow = { author_id?: ProfileRow | null };
-
-/** A muse_briefs row with its embedded author profile. */
-type BriefRow = { id?: string; author_id?: ProfileRow | null; boost_expires_at?: string | null };
-
-/** A muse_events row (the organizer lives in created_by). */
-type EventRow = { created_by?: unknown };
-
-/** A muse_rsvps row. */
-type RsvpRow = { event_id?: unknown };
-
-/** A muse_community_members row for the roster view. */
-type MemberRow = {
-  user_id?: unknown;
-  user_name?: string | null;
-  user_avatar?: string | null;
-  role?: string | null;
-  joined_at?: string | null;
-};
-
-/** A muse_sessions row. host_id is a required FK; name is the session title. */
-type SessionRow = { host_id: string; name?: string | null; title?: string | null };
-
-/** The profile columns used to resolve a session host's trust signals. */
-type HostRefRow = { id: string; name?: string | null; verified?: boolean | null };
-
-/** A muse_professionals row (user_id references auth.users). */
-type ProfessionalRow = { user_id?: string | null };
-
-/** The muse_profiles columns used to resolve a professional's profile id. */
-type ProfileAuthRow = { id: string; auth_id: string; verified?: boolean | null };
-
-/** A muse_activity_log row with just its actor. */
-type ActivityActorRow = { actor_id?: unknown; created_at?: string | null };
-
-/** A muse_activity_log row with just its user. */
-type ActivityUserRow = { user_id?: unknown };
-
-/** A muse_notifications row with its embedded sender profile. */
-type NotificationRow = {
-  id?: unknown;
-  user_id?: unknown;
-  type?: string | null;
-  read?: boolean | null;
-  body?: string | null;
-  created_at?: string | null;
-  from_id?: { name?: string | null; avatar?: string | null } | null;
-};
-
-/** A muse_photo_likes row. */
-type PhotoLikeRow = { photo_url: string };
-
-/** A muse_moments row with its embedded author profile. */
-type MomentRow = { author_id?: ProfileRow | null };
-
-/** A muse_bookings row (embedded session/host/user rows pass through). */
-type BookingRow = {
-  id: string;
-  status?: string | null;
-  created_at?: string | null;
-  completed_at?: string | null;
-  session_id?: unknown;
-  host_id?: unknown;
-  user_id?: unknown;
-};
-
-/** A muse_booking_payments row joined to a booking. */
-type BookingPaymentRow = { booking_id?: unknown; status?: string | null };
-
-/** A muse_booking_payments row carrying an amount (my-analytics). */
-type AmountRow = { amount_cents?: number | null; status?: string | null };
-
-/** A muse_booking_payments row carrying a net amount (payout readiness). */
-type NetAmountRow = { net_amount_cents?: number | null; status?: string | null };
-
-/** A muse_stripe_connect row. */
-type ConnectRow = {
-  stripe_account_id?: unknown;
-  charges_enabled?: boolean | null;
-  payouts_enabled?: boolean | null;
-  details_submitted?: boolean | null;
-};
-
-/** A muse_albums row. */
-type AlbumRow = {
-  id: string;
-  profile_id?: string | null;
-  title?: string | null;
-  description?: string | null;
-  cover_url?: string | null;
-  access_level?: string | null;
-  tags?: unknown;
-  position?: number | null;
-  view_count?: number | null;
-  like_count?: number | null;
-  created_at?: string | null;
-};
-
-/** A muse_album_access grant row. */
-type AlbumGrantRow = { album_id: string };
-
-/** A muse_album_photos row counted per album. */
-type AlbumPhotoCountRow = { album_id: string };
-
-/** A muse_admin_audit_log row (shape varies, only passed through to JSON). */
-type AuditRow = Record<string, unknown>;
-
-/** A muse_safety_incidents row for the moderation SLA tile. */
-type IncidentRow = { status?: string | null; created_at: string; reviewed_at?: string | null };
-
-/** A status-only row (refund requests). */
-type StatusRow = { status?: string | null };
-
-/** A muse_calls row for the call stats tile. */
-type CallRow = { status?: string | null; kind?: string | null };
-
-/** A profile row plus a recorded activity count (top creators). */
-type TopCreatorRow = ProfileRow & { activity: number };
+import { CREATIVE_SIDE, calcMatchScore, BlockRow, blockedIdSet, ViewerVerifiedRow, ProfileRow, ReviewRow, ReviewCriteriaAccess, MatchTargetRow, MatchRow, PostRow, BriefRow, EventRow, RsvpRow, MemberRow, SessionRow, HostRefRow, ProfessionalRow, ProfileAuthRow, PhotoLikeRow, MomentRow, BookingRow, BookingPaymentRow, StatusRow } from "./get-shared";
+import { handleGetAdminAnalytics, handleGetAdminAuditLog } from "./get-admin";
+import { handleGetMyReports, handleGetMyStats, handleGetProfileViewers, handleGetProfileCompletion, handleGetMyAnalytics, handleGetNotifications, handleGetNotificationCount, handleGetNotificationsGrouped, handleGetNotificationPrefs, handleGetSavedSearchList, handleGetBoostStatus, handleGetPayoutReadiness, handleGetMyRefunds } from "./get-me";
+import { handleGetAlbums, handleGetAlbumPhotos } from "./get-albums";
 
 export async function GET(req: NextRequest) {
   try {
@@ -981,282 +714,68 @@ export async function GET(req: NextRequest) {
     }
 
     if (type === "my-reports" && user) {
-      const { data: myReports } = await sb.from("muse_reports")
-        .select("id, target_type, reason, status, created_at")
-        .eq("reporter_id", profileId)
-        .order("created_at", { ascending: false })
-        .limit(50);
-      return NextResponse.json({ reports: myReports || [] });
+      const r = await handleGetMyReports({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "my-stats" && user) {
-      const { count: likesReceived } = await sb.from("muse_matches")
-        .select("*", { count: "exact", head: true })
-        .eq("target_id", profileId);
-      const { data: me }: { data: ProfileRow | null } = await sb.from("muse_profiles").select("views_count").eq("id", profileId).maybeSingle();
-      return NextResponse.json({ views: me?.views_count || 0, likesReceived: likesReceived || 0 });
+      const r = await handleGetMyStats({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "profile-viewers" && user) {
-      const { data: viewers }: { data: ActivityActorRow[] | null } = await sb.from("muse_activity_log")
-        .select("actor_id, created_at")
-        .eq("user_id", profileId)
-        .eq("action", "profile_view")
-        .order("created_at", { ascending: false })
-        .limit(50);
-      const viewerIds = [...new Set((viewers || []).map((v) => v.actor_id).filter(Boolean))];
-      if (viewerIds.length === 0) return NextResponse.json({ viewers: [] });
-      const { data: profiles }: { data: ProfileRow[] | null } = await sb.from("muse_profiles")
-        .select("id, name, avatar, verified, type")
-        .in("id", viewerIds);
-      const profileMap = new Map((profiles || []).map((p) => [p.id, p]));
-      const result = (viewers || [])
-        .filter((v) => profileMap.has(v.actor_id))
-        .reduce<Array<ProfileRow & { viewedAt?: string | null }>>((acc, v) => {
-          if (!acc.find((x) => x.id === v.actor_id)) {
-            acc.push({ ...profileMap.get(v.actor_id), viewedAt: v.created_at });
-          }
-          return acc;
-        }, []);
-      return NextResponse.json({ viewers: result });
+      const r = await handleGetProfileViewers({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "profile-completion" && user) {
-      // Audit fix: this select included media_kit_url + photos, both
-      // nonexistent on muse_profiles in production — selecting either fails
-      // the whole query, `p` comes back null, and every user shows "0%".
-      // Dropped both. Real per-user photos live in the albums system.
-      const { data: p, error: pErr }: { data: ProfileRow | null; error: { message?: string } | null } = await sb.from("muse_profiles")
-        .select("id, name, bio, styles, looking, avatar, type, age_verified, zodiac, chinese, mbti, life_path")
-        .eq("id", profileId).maybeSingle();
-      if (pErr) console.error("[profile-completion] query failed:", pErr.message);
-      if (!p) return NextResponse.json({ completion: 0, breakdown: {} });
-      const { count: promptCount } = await sb.from("muse_prompt_responses")
-        .select("*", { count: "exact", head: true }).eq("user_id", profileId);
-      const { count: totalPrompts } = await sb.from("muse_prompt_bank")
-        .select("*", { count: "exact", head: true }).eq("active", true);
-      const { data: myAlbums }: { data: IdRow[] | null } = await sb.from("muse_albums").select("id").eq("profile_id", profileId);
-      const myAlbumIds = (myAlbums || []).map((a) => a.id);
-      let myPhotoCount = 0;
-      if (myAlbumIds.length) {
-        const { count: pc } = await sb.from("muse_album_photos")
-          .select("id", { count: "exact", head: true }).in("album_id", myAlbumIds);
-        myPhotoCount = pc || 0;
-      }
-      const breakdown: Record<string, { done: boolean; weight: number }> = {
-        avatar: { done: !!p.avatar, weight: 15 },
-        bio: { done: !!(p.bio && p.bio.length >= 20), weight: 15 },
-        styles: { done: !!(p.styles && p.styles.length > 0), weight: 10 },
-        looking: { done: !!(p.looking && p.looking.length > 0), weight: 10 },
-        type: { done: !!p.type, weight: 10 },
-        prompts: { done: (promptCount || 0) >= 3, weight: 15 },
-        verification: { done: !!p.age_verified, weight: 10 },
-        photos: { done: myPhotoCount >= 2, weight: 10 },
-        personality: { done: !!(p.zodiac || p.chinese || p.mbti || p.life_path), weight: 5 },
-      };
-      let totalWeight = 0;
-      let doneWeight = 0;
-      for (const item of Object.values(breakdown)) {
-        totalWeight += item.weight;
-        if (item.done) doneWeight += item.weight;
-      }
-      const completion = totalWeight > 0 ? Math.round((doneWeight / totalWeight) * 100) : 0;
-      await sb.from("muse_profiles").update({ profile_completion_pct: completion }).eq("id", profileId);
-      return NextResponse.json({ completion, breakdown });
+      const r = await handleGetProfileCompletion({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "my-analytics" && user) {
-      // Profile views over time (last 30 days from activity log)
-      const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-      const { data: viewsLog } = await sb.from("muse_activity_log")
-        .select("created_at")
-        .eq("user_id", profileId)
-        .eq("type", "profile_view")
-        .gte("created_at", thirtyDaysAgo);
-
-      // Matches received
-      const { count: matchesReceived } = await sb.from("muse_matches")
-        .select("*", { count: "exact", head: true })
-        .eq("target_id", profileId);
-
-      // Messages sent
-      const { count: messagesSent } = await sb.from("muse_messages")
-        .select("*", { count: "exact", head: true })
-        .eq("from_id", profileId);
-
-      // Brief applications
-      const { count: briefApplications } = await sb.from("muse_brief_applications")
-        .select("*", { count: "exact", head: true })
-        .eq("applicant_id", profileId);
-
-      // Bookings as host
-      const { count: bookingsAsHost } = await sb.from("muse_bookings")
-        .select("*", { count: "exact", head: true })
-        .eq("host_id", profileId);
-
-      // Bookings as booker
-      const { count: bookingsAsBooker } = await sb.from("muse_bookings")
-        .select("*", { count: "exact", head: true })
-        .eq("user_id", profileId);
-
-      // Earnings (completed bookings as host)
-      const { data: completedBookings }: { data: IdRow[] | null } = await sb.from("muse_bookings")
-        .select("id")
-        .eq("host_id", profileId)
-        .eq("status", "completed");
-      const bookingIds = (completedBookings || []).map(b => b.id);
-      let totalEarnings = 0;
-      if (bookingIds.length) {
-        const { data: payments }: { data: AmountRow[] | null } = await sb.from("muse_booking_payments")
-          .select("amount_cents, status")
-          .in("booking_id", bookingIds)
-          .eq("status", "succeeded");
-        totalEarnings = (payments || []).reduce((sum, p) => sum + (p.amount_cents || 0), 0);
-      }
-
-      // Profile views (current total)
-      const { data: me }: { data: ProfileRow | null } = await sb.from("muse_profiles").select("views_count").eq("id", profileId).maybeSingle();
-
-      return NextResponse.json({
-        views: me?.views_count || 0,
-        viewsLast30Days: viewsLog?.length || 0,
-        matchesReceived: matchesReceived || 0,
-        messagesSent: messagesSent || 0,
-        briefApplications: briefApplications || 0,
-        bookingsAsHost: bookingsAsHost || 0,
-        bookingsAsBooker: bookingsAsBooker || 0,
-        totalEarningsCents: totalEarnings,
-        totalEarningsUsd: (totalEarnings / 100).toFixed(2),
-      });
+      const r = await handleGetMyAnalytics({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "notifications" && user) {
-      const { data: profile } = await sb.from("muse_profiles").select("id, tier").eq("auth_id", user.id).maybeSingle();
-      if (!profile) return NextResponse.json({ notifications: [] });
-      // Root-cause fix (Torreé batch Part B item 8 — "Activity ghost 'S'
-      // avatars"): this used to `select("*")` on the raw table, which
-      // returns only from_id (a UUID FK, see muse_notifications' schema in
-      // muse_fix_chat.sql) — no sender name or avatar. The client then had
-      // nothing real to show, so ProfileScreen's Activity tab and
-      // MenuModal's side-panel Notification sub-tab both fell back to
-      // "Someone" -> its first-letter avatar "S" for every single
-      // server-sourced notification, regardless of who actually triggered
-      // it. This mirrors the same from_id -> muse_profiles(name, avatar)
-      // embed feedbackGetNotifications (misc.ts's "get-notifications"
-      // action, used by MenuModal's own panel) already does — that fix
-      // just never made it to this GET endpoint, which is what
-      // ProfileScreen's Activity tab / page.tsx's activityFeed merge
-      // actually calls.
-      const { data }: { data: NotificationRow[] | null } = await sb.from("muse_notifications").select("*, from_id(name, avatar)").eq("user_id", profile.id).order("created_at", { ascending: false }).limit(30);
-      // "See who likes you" gate: a Free recipient must not receive the liker's
-      // name/avatar in the join or in the stored body. The normal from/avatar
-      // mapping runs first so non-like notifications keep their sender.
-      const recipientPaid = isPaidTier(String(profile.tier ?? ""));
-      const notifications = (data || []).map((n) =>
-        applyLikeTierGate({ ...n, from: n.from_id?.name || "", avatar: n.from_id?.avatar || "" }, n.from_id?.name, n.from_id?.avatar, recipientPaid));
-      return NextResponse.json({ notifications });
+      const r = await handleGetNotifications({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "notification-count" && user) {
-      const { data: profile } = await sb.from("muse_profiles").select("id").eq("auth_id", user.id).maybeSingle();
-      if (!profile) return NextResponse.json({ count: 0 });
-      const { count } = await sb.from("muse_notifications").select("*", { count: "exact", head: true }).eq("user_id", profile.id).eq("read", false);
-      const { count: requestCount } = await sb.from("muse_message_requests").select("*", { count: "exact", head: true }).eq("request_to", profile.id).eq("status", "pending");
-      return NextResponse.json({ count: (count || 0) + (requestCount || 0) });
+      const r = await handleGetNotificationCount({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "notifications-grouped" && user) {
-      const { data: profile } = await sb.from("muse_profiles").select("id, tier").eq("auth_id", user.id).maybeSingle();
-      if (!profile) return NextResponse.json({ groups: {} });
-      // Same sender join as GET ?type=notifications — without it the stored
-      // body (which leads with the liker's name) can't be redacted for Free.
-      const { data }: { data: NotificationRow[] | null } = await sb.from("muse_notifications").select("*, from_id(name, avatar)").eq("user_id", profile.id).order("created_at", { ascending: false }).limit(100);
-      const recipientPaid = isPaidTier(String(profile.tier ?? ""));
-      const groups: Record<string, { items: NotificationRow[]; unread: number }> = {};
-      const categorize = (t: string) => {
-        if (t === "match" || t === "like") return "matches";
-        if (t === "message" || t === "message_request" || t === "message_request_accepted") return "messages";
-        if (t === "booking" || t === "booking_update") return "bookings";
-        if (t === "suspension" || t === "strike") return "safety";
-        return "other";
-      };
-      for (const raw of (data || [])) {
-        const n = applyLikeTierGate(raw, raw.from_id?.name, raw.from_id?.avatar, recipientPaid);
-        const cat = categorize(String(n.type ?? ""));
-        if (!groups[cat]) groups[cat] = { items: [], unread: 0 };
-        groups[cat].items.push(n);
-        if (!n.read) groups[cat].unread++;
-      }
-      const { count: pendingRequests } = await sb.from("muse_message_requests").select("*", { count: "exact", head: true }).eq("request_to", profile.id).eq("status", "pending");
-      if (pendingRequests && pendingRequests > 0) {
-        if (!groups.messages) groups.messages = { items: [], unread: 0 };
-        groups.messages.unread += pendingRequests;
-      }
-      return NextResponse.json({ groups });
+      const r = await handleGetNotificationsGrouped({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "notification-prefs" && user) {
-      const { data: profile }: { data: ProfileRow | null } = await sb.from("muse_profiles").select("id, preferences").eq("auth_id", user.id).maybeSingle();
-      if (!profile) return NextResponse.json({ prefs: {} });
-      const prefs = profile.preferences?.notifications || {};
-      return NextResponse.json({ prefs });
+      const r = await handleGetNotificationPrefs({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "saved-search-list" && profileId) {
-      const { data } = await sb.from("muse_saved_searches")
-        .select("id, name, query, filters, created_at")
-        .eq("user_id", profileId)
-        .order("created_at", { ascending: false })
-        .limit(20);
-      return NextResponse.json({ searches: data || [] });
+      const r = await handleGetSavedSearchList({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "boost-status" && user) {
-      const status = await getBoostStatus(sb, profileId || "");
-      return NextResponse.json(status);
+      const r = await handleGetBoostStatus({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "payout-readiness" && user && profileId) {
-      // Host onboarding nudge: is the host Connected to Stripe, and do they
-      // have earnings sitting unpaid? If a host has completed bookings but is
-      // not Connected, that's the exact friction the UI should nudge on
-      // ("connect Stripe to get paid"). Stripe Connect account state lives in
-      // muse_stripe_connect; earnings aggregate from completed-as-host
-      // succeeded payments.
-      const { data: connectRow }: { data: ConnectRow | null } = await sb.from("muse_stripe_connect")
-        .select("stripe_account_id, charges_enabled, payouts_enabled, details_submitted")
-        .eq("user_id", profileId)
-        .maybeSingle();
-      const connected = !!connectRow?.stripe_account_id;
-      const chargesEnabled = !!connectRow?.charges_enabled;
-      const { data: completedAsHost }: { data: IdRow[] | null } = await sb.from("muse_bookings")
-        .select("id").eq("host_id", profileId).eq("status", "completed");
-      const ids = (completedAsHost || []).map((b) => b.id);
-      let unpaidEarningsCents = 0;
-      if (ids.length) {
-        const { data: pays }: { data: NetAmountRow[] | null } = await sb.from("muse_booking_payments")
-          .select("net_amount_cents, status").in("booking_id", ids)
-          .in("status", ["succeeded", "held"]);
-        unpaidEarningsCents = (pays || []).reduce((s, p) => s + Number(p.net_amount_cents || 0), 0);
-      }
-      return NextResponse.json({
-        connected,
-        chargesEnabled,
-        payoutsEnabled: !!connectRow?.payouts_enabled,
-        detailsSubmitted: !!connectRow?.details_submitted,
-        completedBookingsCount: ids.length,
-        unpaidEarningsCents,
-        needsConnect: ids.length > 0 && !connected,
-      });
+      const r = await handleGetPayoutReadiness({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "my-refunds" && user && profileId) {
-      const { data: requests } = await sb.from("muse_refund_requests")
-        .select("id, booking_id, reason, amount_cents, status, resolution_note, created_at, resolved_at")
-        .eq("user_id", profileId)
-        .order("created_at", { ascending: false })
-        .limit(20);
-      return NextResponse.json({ requests: requests || [] });
+      const r = await handleGetMyRefunds({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     // Albums: visibility is enforced here in application code, not by Postgres
@@ -1264,245 +783,23 @@ export async function GET(req: NextRequest) {
     // RLS by design). The RLS policies on muse_albums/muse_album_photos still
     // exist as defense-in-depth for any future direct client-side query.
     if (type === "albums") {
-      let targetProfileId = req.nextUrl.searchParams.get("profile_id");
-      if (!targetProfileId) return NextResponse.json({ error: "profile_id required" }, { status: 400 });
-      if (targetProfileId === "me") {
-        if (!profileId) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
-        targetProfileId = profileId;
-      } else if (!UUID_RE.test(targetProfileId)) {
-        return NextResponse.json({ albums: [] });
-      }
-      const isOwner = !!profileId && String(profileId) === String(targetProfileId);
-      // Outer privacy gate: the owner's preferences.portfolioVisibility applies
-      // before any per-album access_level filtering. A denied viewer gets an
-      // empty list, not a 403 — a list route should not leak that albums exist.
-      const portfolioGate = await resolvePortfolioGate(sb, targetProfileId, profileId);
-      if (!portfolioGate.allowed) return NextResponse.json({ albums: [] });
-      const query = sb.from("muse_albums").select("id, profile_id, title, description, cover_url, access_level, tags, position, view_count, like_count, created_at").eq("profile_id", targetProfileId).order("position");
-      const { data: albums, error }: { data: AlbumRow[] | null; error: unknown } = await query;
-      if (error) return safeServerError(error, "db op");
-      let visible = albums || [];
-      if (!isOwner) {
-        const inviteAlbumIds = (albums || []).filter((a) => a.access_level === "invite").map((a) => a.id);
-        let grantedIds = new Set<string>();
-        if (profileId && inviteAlbumIds.length) {
-          const { data: grants }: { data: AlbumGrantRow[] | null } = await sb.from("muse_album_access").select("album_id").eq("viewer_profile_id", profileId).in("album_id", inviteAlbumIds);
-          grantedIds = new Set((grants || []).map((g) => g.album_id));
-        }
-        visible = (albums || []).filter((a) => a.access_level === "public" || (a.access_level === "invite" && grantedIds.has(a.id)));
-      }
-      // Attach photo counts without exposing photo rows for albums the viewer can't open.
-      const albumIds = visible.map((a) => a.id);
-      const counts: Record<string, number> = {};
-      if (albumIds.length) {
-        const { data: photoRows }: { data: AlbumPhotoCountRow[] | null } = await sb.from("muse_album_photos").select("album_id").in("album_id", albumIds);
-        for (const row of photoRows || []) counts[row.album_id] = (counts[row.album_id] || 0) + 1;
-      }
-      return NextResponse.json({ albums: visible.map((a) => ({ ...a, photo_count: counts[a.id] || 0 })) });
+      const r = await handleGetAlbums({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "album-photos") {
-      const albumId = req.nextUrl.searchParams.get("album_id");
-      if (!albumId) return NextResponse.json({ error: "album_id required" }, { status: 400 });
-      if (!UUID_RE.test(albumId)) return NextResponse.json({ photos: [] });
-      const { data: album }: { data: AlbumRow | null } = await sb.from("muse_albums").select("id, profile_id, access_level").eq("id", albumId).maybeSingle();
-      if (!album) return NextResponse.json({ error: "Not found" }, { status: 404 });
-      const isOwner = !!profileId && String(profileId) === String(album.profile_id);
-      // Outer privacy gate: the owner's portfolioVisibility applies before the
-      // per-album access_level checks. A denied viewer never reaches the signed
-      // URL step below, so no private storage locator can leak.
-      const portfolioGate = await resolvePortfolioGate(sb, String(album.profile_id), profileId);
-      if (!portfolioGate.allowed) {
-        return NextResponse.json({ error: "This portfolio is private" }, { status: 403 });
-      }
-      if (!isOwner && album.access_level === "private") {
-        return NextResponse.json({ error: "This album is private" }, { status: 403 });
-      }
-      if (!isOwner && album.access_level === "invite") {
-        const hasGrant = profileId ? !!(await sb.from("muse_album_access").select("id").eq("album_id", albumId).eq("viewer_profile_id", profileId).maybeSingle()).data : false;
-        if (!hasGrant) return NextResponse.json({ error: "You don't have access to this album" }, { status: 403 });
-      }
-      const { data: photos, error }: { data: AlbumPhotoRow[] | null; error: unknown } = await sb.from("muse_album_photos").select("id, img_url, caption, position, created_at").eq("album_id", albumId).order("position");
-      if (error) return safeServerError(error, "db op");
-      return NextResponse.json({ photos: await Promise.all((photos || []).map((photo) => albumPhotoForViewer(sb, photo))) });
+      const r = await handleGetAlbumPhotos({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "admin-analytics") {
-      const token = bearerTokenFromReq(req);
-      if (!token) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      const { data: authData, error: authErr } = await supabase.auth.getUser(token);
-      if (authErr || !authData.user) {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
-      const { data: adminProfile } = await sb.from("muse_profiles").select("email").eq("auth_id", authData.user.id).maybeSingle();
-      if (!isAdminEmail(adminProfile?.email)) {
-        return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-      }
-
-      const since30d = new Date(Date.now() - 30 * 86400000).toISOString();
-      const since7d = new Date(Date.now() - 7 * 86400000).toISOString();
-      const since14d = new Date(Date.now() - 14 * 86400000).toISOString();
-
-      const [signups30d, activity7d, activity14dPrior, eventCounts, recentEvents] = await Promise.all([
-        sb.from("muse_profiles").select("created_at").gte("created_at", since30d),
-        sb.from("muse_activity_log").select("user_id").gte("created_at", since7d),
-        sb.from("muse_activity_log").select("user_id").gte("created_at", since14d).lt("created_at", since7d),
-        sb.from("muse_events_log").select("name").gte("created_at", since30d).limit(5000),
-        sb.from("muse_events_log").select("name, props, created_at").order("created_at", { ascending: false }).limit(50),
-      ]);
-
-      // Daily signup buckets for the last 30 days
-      const signupsByDay: Record<string, number> = {};
-      for (const row of signups30d.data || []) {
-        const day = String(row.created_at).slice(0, 10);
-        signupsByDay[day] = (signupsByDay[day] || 0) + 1;
-      }
-
-      // Simple week-over-week retention: users active in the prior 7-14 day
-      // window who were also active in the most recent 7 days.
-      const activeLastWeek = new Set(((activity7d.data || []) as ActivityUserRow[]).map((r) => r.user_id).filter(Boolean));
-      const activePriorWeek = new Set(((activity14dPrior.data || []) as ActivityUserRow[]).map((r) => r.user_id).filter(Boolean));
-      let retained = 0;
-      activePriorWeek.forEach((id) => { if (activeLastWeek.has(id)) retained++; });
-      const retentionRate = activePriorWeek.size > 0 ? Math.round((retained / activePriorWeek.size) * 100) : null;
-
-      // Feature usage breakdown by event name
-      const featureUsage: Record<string, number> = {};
-      for (const row of eventCounts.data || []) {
-        featureUsage[row.name] = (featureUsage[row.name] || 0) + 1;
-      }
-
-      const { count: totalUsers } = await sb.from("muse_profiles").select("*", { count: "exact", head: true });
-      const { count: totalMatches } = await sb.from("muse_matches").select("*", { count: "exact", head: true });
-      const { count: totalAlbums } = await sb.from("muse_albums").select("*", { count: "exact", head: true });
-
-      // Referral stats (safe to query even if tables don't exist yet)
-      let referrals = undefined;
-      try {
-        const { count: refTotal } = await sb.from("muse_referrals").select("*", { count: "exact", head: true });
-        const { count: refSignedUp } = await sb.from("muse_referrals").select("*", { count: "exact", head: true }).neq("status", "pending");
-        const { count: refRewarded } = await sb.from("muse_referrals").select("*", { count: "exact", head: true }).eq("status", "reward_issued");
-        referrals = { total: refTotal || 0, signedUp: refSignedUp || 0, rewarded: refRewarded || 0 };
-      } catch { /* table may not exist yet */ }
-
-      // Payment stats
-      let payments = undefined;
-      let connectedAccounts = 0;
-      try {
-        const { data: payData }: { data: Array<AmountRow & { commission_cents?: number | null }> | null } = await sb.from("muse_booking_payments").select("amount_cents, commission_cents, status");
-        const succeeded = (payData || []).filter((p) => p.status === "succeeded");
-        payments = {
-          total: (payData || []).length,
-          succeeded: succeeded.length,
-          totalVolume: succeeded.reduce((s: number, p) => s + (p.amount_cents || 0), 0),
-          totalCommission: succeeded.reduce((s: number, p) => s + (p.commission_cents || 0), 0),
-        };
-        const { count } = await sb.from("muse_stripe_connect").select("*", { count: "exact", head: true });
-        connectedAccounts = count || 0;
-      } catch { /* tables may not exist yet */ }
-
-      // Audit log: recent 50 admin queries
-      let auditLog: AuditRow[] = [];
-      try {
-        const { data: auditEntries } = await sb.from("muse_admin_audit_log")
-          .select("*").order("created_at", { ascending: false }).limit(50);
-        auditLog = auditEntries || [];
-      } catch { /* table may not exist yet */ }
-
-      // ── Round 2: moderation SLA, refunds, calls, top creators ──
-      let moderation = undefined;
-      try {
-        const { data: inc }: { data: IncidentRow[] | null } = await sb.from("muse_safety_incidents").select("status, created_at, reviewed_at").limit(2000);
-        const rows = inc || [];
-        const open = rows.filter((r) => r.status !== "resolved" && r.status !== "dismissed").length;
-        const resolved = rows.filter((r): r is IncidentRow & { reviewed_at: string } => !!r.reviewed_at);
-        const avgHours = resolved.length
-          ? Math.round(resolved.reduce((s: number, r) =>
-              s + (new Date(r.reviewed_at).getTime() - new Date(r.created_at).getTime()) / 3600000, 0) / resolved.length)
-          : null;
-        moderation = { total: rows.length, open, resolved: resolved.length, avgResolutionHours: avgHours };
-      } catch { /* table may not exist yet */ }
-
-      // Reports — the SAME queue the ModerationPanel renders (`muse_reports`
-      // with status "open"), counted EXACTLY rather than limited to the queue's
-      // 50-row page. Previously the dashboard's "Reports Needing Review" tile
-      // read `moderation.open` (which counts muse_safety_incidents), while the
-      // moderation screen listed muse_reports — so the two surfaces disagreed.
-      let reportCounts = undefined;
-      try {
-        const { count: openReports } = await sb.from("muse_reports").select("*", { count: "exact", head: true }).eq("status", "open");
-        const { count: totalReports } = await sb.from("muse_reports").select("*", { count: "exact", head: true });
-        reportCounts = { open: openReports ?? 0, total: totalReports ?? 0 };
-      } catch { /* table may not exist yet */ }
-
-      let refunds = undefined;
-      try {
-        const { data: rr }: { data: StatusRow[] | null } = await sb.from("muse_refund_requests").select("status").limit(2000);
-        const rows = rr || [];
-        refunds = {
-          total: rows.length,
-          open: rows.filter((r) => r.status === "open" || r.status === "pending").length,
-          approved: rows.filter((r) => r.status === "approved").length,
-          rejected: rows.filter((r) => r.status === "rejected").length,
-        };
-      } catch { /* table may not exist yet */ }
-
-      let calls = undefined;
-      try {
-        const { data: cl }: { data: CallRow[] | null } = await sb.from("muse_calls").select("status, kind").limit(5000);
-        const rows = cl || [];
-        calls = {
-          total: rows.length,
-          answered: rows.filter((r) => r.status === "answered" || r.status === "ended").length,
-          missed: rows.filter((r) => r.status === "missed" || r.status === "declined").length,
-          voicemails: rows.filter((r) => r.status === "voicemail").length,
-        };
-      } catch { /* table may not exist yet */ }
-
-      // Top creators by recorded activity (30d) — who's actually driving the app.
-      let topCreators: TopCreatorRow[] = [];
-      try {
-        const counts = new Map<string, number>();
-        for (const r of (activity7d.data || []) as ActivityUserRow[]) {
-          const id = r.user_id;
-          if (id) counts.set(String(id), (counts.get(String(id)) || 0) + 1);
-        }
-        const topIds = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => id);
-        if (topIds.length) {
-          const { data: profs }: { data: ProfileRow[] | null } = await sb.from("muse_profiles").select("id, name, type, avatar").in("id", topIds);
-          topCreators = (profs || []).map((p) => ({ ...p, activity: counts.get(String(p.id)) || 0 }))
-            .sort((a, b) => b.activity - a.activity);
-        }
-      } catch { /* best-effort */ }
-
-      return NextResponse.json({
-        totals: { users: totalUsers || 0, matches: totalMatches || 0, albums: totalAlbums || 0 },
-        signupsByDay,
-        retention: { activeLastWeek: activeLastWeek.size, activePriorWeek: activePriorWeek.size, retainedCount: retained, retentionRatePct: retentionRate },
-        featureUsage,
-        recentEvents: recentEvents.data || [],
-        referrals,
-        payments,
-        connectedAccounts,
-        auditLog,
-        moderation,
-        reportCounts,
-        refunds,
-        calls,
-        topCreators,
-      });
+      const r = await handleGetAdminAnalytics({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     if (type === "admin-audit-log" && user) {
-      const { data: adminProfile } = await sb.from("muse_profiles").select("email").eq("id", profileId).maybeSingle();
-      if (!isAdminEmail(adminProfile?.email)) return NextResponse.json({ error: "Admin only" }, { status: 403 });
-      const limit = Math.min(parseInt(req.nextUrl.searchParams.get("limit") || "50", 10), 200);
-      const offset = parseInt(req.nextUrl.searchParams.get("offset") || "0", 10);
-      const { data: entries } = await sb.from("muse_admin_audit_log")
-        .select("id, admin_user_id, query_text, created_at")
-        .order("created_at", { ascending: false })
-        .range(offset, offset + limit - 1);
-      return NextResponse.json({ entries: entries || [], offset, limit });
+      const r = await handleGetAdminAuditLog({ req, sb, type, token, user, profileId });
+      if (r) return r;
     }
 
     return NextResponse.json({ error: "Unknown type" }, { status: 400 });

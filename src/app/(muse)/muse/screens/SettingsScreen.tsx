@@ -1,6 +1,7 @@
 /** Settings screen: profile, privacy, notifications, theme, MFA, boost, pricing, and hiring sub-pages for the account. */
 "use client";
 
+import { THEME_ABBR, DARK_THEMES, LIGHT_THEMES } from "../lib/settings-themes";
 import React, { memo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { FiArrowLeft, FiUser, FiLink, FiStar, FiUsers, FiShield, FiInstagram, FiMusic, FiHeadphones, FiEye, FiMoreHorizontal, FiZap, FiDollarSign, FiGift, FiFile, FiX, FiLock, FiBell, FiCompass, FiFacebook, FiBriefcase, FiDownload } from "react-icons/fi";
@@ -19,10 +20,6 @@ import { SettingsRateSettingsPanel, SettingsPortfolioPanel, SettingsAvailability
 import { SettingsPrivacyToggles } from "../components/SettingsPrivacyToggles";
 import { SettingsHelpSupportSection } from "../components/SettingsHelpSupportSection";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
-
-const THEME_ABBR: Record<string, string> = { lasunset: "SUNSET", deepspace: "SPACE", nebula: "NEBULA", deepsea: "DEEPSEA", cinder: "CINDER", boreal: "BOREAL", sunrise: "SUNRISE", daylight: "DAY", sky: "SKY", rose: "ROSE", meadow: "MEADOW", frost: "FROST" };
-const DARK_THEMES = ["lasunset", "deepspace", "nebula", "deepsea", "cinder", "boreal"] as const;
-const LIGHT_THEMES = ["sunrise", "daylight", "sky", "rose", "meadow", "frost"] as const;
 
 export interface SettingsScreenProps {
   screen: Screen;

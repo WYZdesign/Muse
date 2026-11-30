@@ -22,7 +22,7 @@ const BUDGETS: Record<string, number> = {
   // SettingsPersonalityCreativePanels.tsx, SettingsBusinessPanels.tsx,
   // SettingsPricingPanels.tsx, SettingsHelpSupportSection.tsx.
   // 1600 -> 843; keep this ratcheted down, never raised.
-  "screens/SettingsScreen.tsx": 850,
+  "screens/SettingsScreen.tsx": 792,
 };
 
 describe("oversized screens size ratchet", () => {
