@@ -4,6 +4,7 @@
 import type { AuthMode, FormErrors, OAuthProvider, AuthFetchFn, ShowToastFn } from "../page-models";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiSpark as GlSpark } from "@/components/icons/muse-icons";
 /**
  * P2 extraction: the auth (log in / sign up) screen, moved verbatim out of page.tsx.
  * Pure presentational — all state and handlers are passed in as props.
@@ -39,9 +40,9 @@ export function AuthScreen({ authMode, setAuthMode, authEmail, setAuthEmail, for
             <div className="notch" />
             <div className="screen-el active">
               <div className="onboard" role="main" id="muse-main" tabIndex={-1} style={{paddingTop:30}}>
-                <div className="sparkle" style={{top:"8%",left:"6%",fontSize:24}}>✦</div>
+                <div className="sparkle" style={{top:"8%",left:"6%",fontSize:24}}><GlSpark aria-hidden="true" /></div>
                 <div className="sparkle" style={{top:"15%",right:"10%",fontSize:18}}>✧</div>
-                <div className="sparkle" style={{bottom:"35%",left:"12%",fontSize:20}}>✦</div>
+                <div className="sparkle" style={{bottom:"35%",left:"12%",fontSize:20}}><GlSpark aria-hidden="true" /></div>
                 <div className="sparkle" style={{bottom:"12%",right:"6%",fontSize:16}}>✧</div>
                 <div className="hero-text muse-brand-lockup" style={{marginBottom:14}}>Musa <span><span className="by">by </span><span className="wyz">WYZ</span></span></div>
                 <div className="hero-sub">Where creatives find <em>real connections</em></div>

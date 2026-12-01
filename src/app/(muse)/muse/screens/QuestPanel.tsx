@@ -1,13 +1,14 @@
 /** Quest panel: tiered daily, weekly, and monthly quest board with streak widget and reward claiming. */
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { FiX, FiCheck, FiStar } from "react-icons/fi";
+import { FiX, FiCheck, FiStar } from "@/components/icons/muse-icons";
 import StreakWidget from "../components/StreakWidget";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { rotateQuests } from "@/lib/questEngine";
 import type { Quest } from "../page-models";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiChevronDown as GlChevronDown, FiChevronRight as GlChevronRight, FiChevronUp as GlChevronUp } from "@/components/icons/muse-icons";
 // A quest board row. Mirrors the get-quests payload (page-models Quest) plus the
 // reward/description fields the card renders. `reward_amount` is part of the
 // real `select("*")` payload (the claim path reads it); the demo board omits it,
@@ -197,7 +198,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
               style={{ flexShrink: 0, textAlign: "center" }}
             >
               <StreakWidget weeklyLogins={weeklyLogins} loginStreak={loginStreak} />
-              <div style={{ textAlign: "center", fontSize: 11, color: "var(--muted)", marginTop: 4 }}>▲ Collapse</div>
+              <div style={{ textAlign: "center", fontSize: 11, color: "var(--muted)", marginTop: 4 }}><GlChevronUp aria-hidden="true" /> Collapse</div>
             </button>
           ) : (
             <button
@@ -209,7 +210,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
               <span style={{ fontSize: 22 }}><EmojiIcon e="🔥" /></span>
               <span style={{ fontSize: 16, fontWeight: 700, color: "var(--gold)" }}>{loginStreak}</span>
               <span style={{ fontSize: 12, color: "var(--text2)" }}>day streak</span>
-              <span style={{ marginLeft: "auto", color: "var(--muted)", fontSize: 13 }}>▼</span>
+              <span style={{ marginLeft: "auto", color: "var(--muted)", fontSize: 13 }}><GlChevronDown aria-hidden="true" /></span>
             </button>
           )}
         </div>
@@ -413,7 +414,7 @@ export default function QuestPanel({ show, onClose, apiFetch, showToast, onRewar
                     transition: "transform .2s",
                     transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)",
                     flexShrink: 0,
-                  }}>›</span>
+                  }}><GlChevronRight aria-hidden="true" /></span>
                 </div>
 
                 {/* Thin progress bar at bottom of tab */}

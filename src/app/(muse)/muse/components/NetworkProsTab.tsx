@@ -5,11 +5,12 @@
 "use client";
 
 import Image from "next/image";
-import { FiMapPin, FiBriefcase, FiStar, FiUserPlus, FiSearch, FiBookmark } from "react-icons/fi";
+import { FiMapPin, FiBriefcase, FiStar, FiUserPlus, FiSearch, FiBookmark } from "@/components/icons/muse-icons";
 import type { Professional } from "./types";
 import { buildProfessionalBadges } from "./badgeColors";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiChevronRight as GlChevronRight, FiStar as GlStar } from "@/components/icons/muse-icons";
 export type ProExp = "all" | "rising" | "established" | "veteran";
 export type ProSort = "match" | "expDesc" | "expAsc" | "rateDesc" | "rateAsc" | "openings";
 export type ProRateBand = "all" | "tfp" | "50to100" | "100to150" | "gt150";
@@ -102,7 +103,7 @@ export function NetworkProsTab({
             }}
             style={{ cursor: "pointer", fontSize: 11, fontWeight: 700, color: f.active ? "#0a0612" : "var(--text)", background: f.active ? f.grad : "rgba(255,255,255,0.06)", border: f.active ? "none" : "1px solid rgba(255,255,255,0.1)", borderRadius: 99, padding: "10px 14px", minHeight: 44, display: "flex", alignItems: "center", transition: "all .2s", whiteSpace: "nowrap", flexShrink: 0 }}
           >
-            {f.label}{f.active ? " ✓" : ""}{proFiltersLocked ? " · Pro" : ""}
+            {f.label}{f.active ? <>{" "}<GlCheck aria-hidden="true" /></> : ""}{proFiltersLocked ? " · Pro" : ""}
           </button>
         ))}
         <button
@@ -114,7 +115,7 @@ export function NetworkProsTab({
           onClick={() => setProHiringOnly(!proHiringOnly)}
           style={{ cursor: "pointer", fontSize: 11, fontWeight: 700, color: "var(--text)", background: proHiringOnly ? "#4cdd88" : "rgba(255,255,255,0.06)", border: proHiringOnly ? "none" : "1px solid rgba(255,255,255,0.1)", borderRadius: 99, padding: "10px 14px", minHeight: 44, display: "flex", alignItems: "center", transition: "all .2s", whiteSpace: "nowrap", flexShrink: 0 }}
         >
-          Hiring{proHiringOnly ? " ✓" : ""}
+          Hiring{proHiringOnly ? <>{" "}<GlCheck aria-hidden="true" /></> : ""}
         </button>
       </div>
       {/* Expanded filter panels — single-line horizontal scroll, color-coded per category */}
@@ -238,7 +239,7 @@ export function NetworkProsTab({
           <div className="pro-card-content" style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 22, fontWeight: 800, color: "#fff", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>
               {p.name}
-              {p.verified && <span className="card-verified-mark" title="Identity verified" style={{ fontSize: 12 }}>✓</span>}
+              {p.verified && <span className="card-verified-mark" title="Identity verified" style={{ fontSize: 12 }}><GlCheck aria-hidden="true" /></span>}
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, color: "var(--gold)", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>
               <FiBriefcase size={13} /> {p.type}
@@ -246,7 +247,7 @@ export function NetworkProsTab({
             {!!p.reviewCount && (
               <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text2)", textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}>
                 <FiStar size={12} style={{ marginRight: 4, verticalAlign: -1, color: "var(--gold)" }} />
-                {p.reviewRating}★ ({p.reviewCount} review{p.reviewCount === 1 ? "" : "s"})
+                {p.reviewRating}<GlStar aria-hidden="true" /> ({p.reviewCount} review{p.reviewCount === 1 ? "" : "s"})
               </div>
             )}
             <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "rgba(255,255,255,0.7)" }}>
@@ -290,7 +291,7 @@ export function NetworkProsTab({
               })()}
             </div>
             <div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 4 }}>
-              Tap to see details ›
+              Tap to see details <GlChevronRight aria-hidden="true" />
             </div>
           </div>
         </div>

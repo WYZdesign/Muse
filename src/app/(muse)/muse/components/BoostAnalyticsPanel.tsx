@@ -2,7 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FiZap } from "react-icons/fi";
+import { FiZap } from "@/components/icons/muse-icons";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
 /**

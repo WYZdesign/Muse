@@ -9,6 +9,7 @@ import EmbeddedConnect from "./EmbeddedConnect";
 import LoadingOverlay from "./LoadingOverlay";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiX as GlX } from "@/components/icons/muse-icons";
 type ConnectStatus = {
   connected: boolean;
   chargesEnabled?: boolean;
@@ -95,7 +96,7 @@ export default function ConnectPanel({ onClose }: Props) {
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--gold)", borderRadius: 20, padding: 28, maxWidth: 480, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="💰" /> Marketplace Payments</h2>
-          <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer" }}>✕</button>
+          <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer" }}><GlX aria-hidden="true" /></button>
         </div>
 
         {connecting && <LoadingOverlay message="Redirecting to Stripe…" />}
@@ -123,7 +124,7 @@ export default function ConnectPanel({ onClose }: Props) {
           <div>
             {/* Connected & Active */}
             <div style={{ padding: 16, background: "rgba(78,205,196,0.08)", borderRadius: 12, marginBottom: 16, borderLeft: "3px solid #4ecdc4" }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#4ecdc4", marginBottom: 4 }}>✓ Connected to Stripe</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "#4ecdc4", marginBottom: 4 }}>Connected to Stripe</div>
               <div style={{ fontSize: 12, color: "var(--text2)" }}>
                 You can receive payments for bookings. Musa takes a 7% host commission on each booking.
               </div>
@@ -132,13 +133,13 @@ export default function ConnectPanel({ onClose }: Props) {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
               <div style={{ padding: 12, background: "var(--surface)", borderRadius: 10, textAlign: "center" }}>
                 <div style={{ fontSize: 18, fontWeight: 800, color: status?.chargesEnabled ? "#4ecdc4" : "#ff6b6b" }}>
-                  {status?.chargesEnabled ? "✓" : "✗"}
+                  {status?.chargesEnabled ? <><GlCheck aria-hidden="true" /></> : <><GlX aria-hidden="true" /></>}
                 </div>
                 <div style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}>Charges Enabled</div>
               </div>
               <div style={{ padding: 12, background: "var(--surface)", borderRadius: 10, textAlign: "center" }}>
                 <div style={{ fontSize: 18, fontWeight: 800, color: status?.payoutsEnabled ? "#4ecdc4" : "#ff6b6b" }}>
-                  {status?.payoutsEnabled ? "✓" : "✗"}
+                  {status?.payoutsEnabled ? <><GlCheck aria-hidden="true" /></> : <><GlX aria-hidden="true" /></>}
                 </div>
                 <div style={{ fontSize: 10, color: "var(--muted)", marginTop: 2 }}>Payouts Enabled</div>
               </div>

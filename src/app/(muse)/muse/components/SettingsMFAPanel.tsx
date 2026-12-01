@@ -8,7 +8,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiShield } from "react-icons/fi";
+import { FiShield } from "@/components/icons/muse-icons";
 import { mfaStatus, mfaEnroll, mfaVerify, mfaUnenroll } from "../lib/api";
 import { SettingsSubPage } from "./SettingsSubPage";
 
@@ -102,7 +102,7 @@ export function SettingsMFAPanel({ mfaEnabled, setMfaEnabled, showToast, onClose
                     setMfaQrUri("");
                     setMfaSecret("");
                     setMfaVerifyCode("");
-                    showToast("✓ Two-factor authentication enabled");
+                    showToast("Two-factor authentication enabled");
                     // Refresh factors
                     const status = await mfaStatus();
                     setMfaFactors(status.factors || []);

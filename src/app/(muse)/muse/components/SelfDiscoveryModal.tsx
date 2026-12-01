@@ -4,7 +4,7 @@
 
 
 import { useState } from "react";
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import { ZE, CE, calcZodiac, calcChineseZodiac, calcLifePath, calcMbti } from "./types";
 import type { OnboardingData } from "../hooks/useAuthOnboardingState";
 import { useFocusTrap } from "../hooks/useFocusTrap";

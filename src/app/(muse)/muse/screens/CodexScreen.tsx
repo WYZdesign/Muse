@@ -5,14 +5,15 @@
 
 import React, { memo, useState } from "react";
 import type { IconType } from "react-icons";
-import { FiArrowLeft, FiBookOpen } from "react-icons/fi";
+import { FiArrowLeft, FiBookOpen } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import type { Screen } from "../components/types";
 import { CODEX_ZODIAC, CODEX_CHINESE, CODEX_LIFE_PATH, CODEX_MBTI, CODEX_TYPES, CODEX_AESTHETICS } from "../components/codexData";
 import { MBTI_ICON, LIFE_PATH_ICON } from "../components/traitIcons";
 import { GiMoon, GiCrown, GiButterfly, GiPaintBrush, GiRat, GiBullHorns, GiTigerHead, GiRabbit, GiDragonHead, GiSnake, GiHorseHead, GiGoat, GiMonkey, GiRooster, GiSittingDog, GiPig } from "react-icons/gi";
-import { FiZap, FiMapPin, FiSun, FiBriefcase, FiUsers, FiStar, FiTarget } from "react-icons/fi";
+import { FiZap, FiMapPin, FiSun, FiBriefcase, FiUsers, FiStar, FiTarget } from "@/components/icons/muse-icons";
 
+import { FiChevronRight as GlChevronRight } from "@/components/icons/muse-icons";
 export interface CodexScreenProps {
   screen: Screen;
   showScreen: (s: Screen) => void;
@@ -119,7 +120,7 @@ export const CodexScreen = memo(function CodexScreen({
                         <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>{b.name}</div>
                         <div style={{ fontSize: 12, color: "var(--text2)" }}>{b.short}</div>
                       </div>
-                      <div style={{ color: "var(--muted)", fontSize: 16, transition: "transform .25s", transform: openBadge === b.name ? "rotate(90deg)" : "none" }}>›</div>
+                      <div style={{ color: "var(--muted)", fontSize: 16, transition: "transform .25s", transform: openBadge === b.name ? "rotate(90deg)" : "none" }}><GlChevronRight aria-hidden="true" /></div>
                     </div>
                     {openBadge === b.name && <div style={{ marginTop: 12, fontSize: 13, color: "var(--text2)", lineHeight: 1.6, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,0.06)" }}>{b.long}</div>}
                   </button>
@@ -206,7 +207,7 @@ function Expandable({ icon, name, short, long, color }: { icon: string; name: st
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: "#fff", flex: 1 }}>{name}</div>
-          <div style={{ color: "var(--muted)", fontSize: 15, transition: "transform .25s", transform: open ? "rotate(90deg)" : "none", flexShrink: 0 }}>›</div>
+          <div style={{ color: "var(--muted)", fontSize: 15, transition: "transform .25s", transform: open ? "rotate(90deg)" : "none", flexShrink: 0 }}><GlChevronRight aria-hidden="true" /></div>
         </div>
         <div style={{ fontSize: 12, color: "var(--text2)", lineHeight: 1.5 }}>{short}</div>
         {open && <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.06)", fontSize: 12, color: "var(--text2)", lineHeight: 1.6 }}>{long}</div>}

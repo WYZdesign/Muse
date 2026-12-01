@@ -10,6 +10,7 @@ import type { OnboardingData } from "../hooks/useAuthOnboardingState";
 import type { CurrentUser, AuthUser, TestScreen, AuthFetchFn, ShowToastFn } from "../page-models";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowRight as GlArrowRight, FiCheck as GlCheck, FiSpark as GlSpark, FiX as GlX } from "@/components/icons/muse-icons";
 /**
  * P2 extraction: the multi-step onboarding flow, moved verbatim out of page.tsx.
  * Pure presentational component — every piece of state and every handler it
@@ -56,9 +57,9 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
   <div className="onboard">
     {obStep === 0 && (
                   <div className="onboard-content">
-                    <div className="sparkle" style={{top:"10%",left:"6%",fontSize:24}}>✦</div>
+                    <div className="sparkle" style={{top:"10%",left:"6%",fontSize:24}}><GlSpark aria-hidden="true" /></div>
                     <div className="sparkle" style={{top:"20%",right:"10%",fontSize:18}}>✧</div>
-                    <div className="sparkle" style={{bottom:"30%",left:"15%",fontSize:20}}>✦</div>
+                    <div className="sparkle" style={{bottom:"30%",left:"15%",fontSize:20}}><GlSpark aria-hidden="true" /></div>
                     <div className="sparkle" style={{bottom:"15%",right:"6%",fontSize:16}}>✧</div>
                     <div className="hero-text" style={{textAlign:"center"}}>Find your Musa</div>
                     <div className="hero-sub">Where creatives find <em>real connections</em> for professional collaboration</div>
@@ -160,7 +161,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                     {(obData.styles||[]).filter((s) => !AESTHETICS.includes(s)).length > 0 && (
                       <div className="chips" style={{ marginTop: 8 }}>
                         {(obData.styles||[]).filter((s) => !AESTHETICS.includes(s)).map((s) => (
-                          <button key={s} className="chip sel" tabIndex={0} title="Tap to remove" onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setObData((d) => ({ ...d, styles: (d.styles||[]).filter((x) => x !== s) })); } }} onClick={() => setObData((d) => ({ ...d, styles: (d.styles||[]).filter((x) => x !== s) }))}><span>✎ {s} ✕</span></button>
+                          <button key={s} className="chip sel" tabIndex={0} title="Tap to remove" onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setObData((d) => ({ ...d, styles: (d.styles||[]).filter((x) => x !== s) })); } }} onClick={() => setObData((d) => ({ ...d, styles: (d.styles||[]).filter((x) => x !== s) }))}><span>✎ {s} <GlX aria-hidden="true" /></span></button>
                         ))}
                       </div>
                     )}
@@ -405,7 +406,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                         <button key={s.key} className={"ob-social-btn"+(obConnectedSocials[s.key]?" connected":"")} onClick={() => toggleSocial(s.key)}>
                           <span className="ob-social-icon"><Glyph v={s.icon} /></span>
                           <span>{s.label}</span>
-                          <span className="ob-social-check">{obConnectedSocials[s.key] ? "✓" : "→"}</span>
+                          <span className="ob-social-check">{obConnectedSocials[s.key] ? <><GlCheck aria-hidden="true" /></> : <><GlArrowRight aria-hidden="true" /></>}</span>
                         </button>
                       ))}
                     </div>
@@ -416,9 +417,9 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                 )}
                 {obStep === 17 && (
                   <div className="onboard-content">
-                    <div className="sparkle" style={{top:"10%",left:"6%",fontSize:24}}>✦</div>
+                    <div className="sparkle" style={{top:"10%",left:"6%",fontSize:24}}><GlSpark aria-hidden="true" /></div>
                     <div className="sparkle" style={{top:"20%",right:"10%",fontSize:18}}>✧</div>
-                    <div className="sparkle" style={{bottom:"30%",left:"15%",fontSize:20}}>✦</div>
+                    <div className="sparkle" style={{bottom:"30%",left:"15%",fontSize:20}}><GlSpark aria-hidden="true" /></div>
                     <div className="sparkle" style={{bottom:"15%",right:"6%",fontSize:16}}>✧</div>
                     <div className="step-title" style={{fontSize:32}}>You're All Set!</div>
                     <div className="step-sub">Ready to find your creative connections?</div>
@@ -487,7 +488,7 @@ export function OnboardingFlow({ obStep, setObStep, obData, setObData, obConnect
                         }
                       }
                       setScreen("discover");showToast("Welcome to Musa!")
-                    }}>Enter Musa →</button>
+                    }}>Enter Musa <GlArrowRight aria-hidden="true" /></button>
                     <button className="back-link" onClick={()=>setObStep(16)}>Back</button>
                   </div>
                 )}

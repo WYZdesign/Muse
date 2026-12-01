@@ -5,7 +5,7 @@
 
 import React, { memo, useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
-import { FiSearch, FiSettings, FiCompass, FiZap, FiCamera, FiX, FiChevronRight, FiFilter, FiInfo } from "react-icons/fi";
+import { FiSearch, FiSettings, FiCompass, FiZap, FiCamera, FiX, FiChevronRight, FiFilter, FiInfo } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import MuseMap from "../components/MuseMap";
 import { EmptyState } from "../components/EmptyState";
@@ -28,6 +28,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 import { BadgeInfoModal } from "../components/badgeInfo";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowRight as GlArrowRight, FiCheck as GlCheck, FiChevronLeft as GlChevronLeft, FiChevronRight as GlChevronRight, FiSpark as GlSpark, FiStar as GlStar, FiX as GlX } from "@/components/icons/muse-icons";
 // Discover deck cards: the shared DiscoveryProfile shape (demo + live-ranked
 // rows) plus the fields only the live "discover-ranked" response carries
 // (boosted / showOnline) and the creative side/skills shown by the card
@@ -472,7 +473,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                           <div className={"card-hero-info" + (cardScrolled ? " hidden" : "")}>
                             <div className="card-hero-name">
                               {profile.name}
-                              {profile.verified && <span className="card-verified-mark">✓</span>}
+                              {profile.verified && <span className="card-verified-mark"><GlCheck aria-hidden="true" /></span>}
                               {profile.online && profile.showOnline !== false && <span className="card-online-dot" />}
                             </div>
                             {!!profile.boosted && (
@@ -504,7 +505,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                               // already lives in full).
                               const all: React.ReactNode[] = [];
                               profile.skills?.slice(0, 2).forEach((s: string) => all.push(<span key={"sk-" + s} className="card-hero-badge">{s}</span>));
-                              if (profile.zodiac) all.push(<span key="zo" className="card-hero-badge">{ZODIAC_GLYPH[profile.zodiac] || "✦"} {profile.zodiac}</span>);
+                              if (profile.zodiac) all.push(<span key="zo" className="card-hero-badge">{ZODIAC_GLYPH[profile.zodiac] || <><GlSpark aria-hidden="true" /></>} {profile.zodiac}</span>);
                               if (profile.mbti) all.push(<span key="mb" className="card-hero-badge" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><MbtiIcon code={profile.mbti} size={11} /> {profile.mbti}</span>);
                               if (profile.lifePath) all.push(<span key="lp" className="card-hero-badge" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><LifePathIcon n={Number(profile.lifePath)} size={11} /> LP {profile.lifePath}</span>);
                               if (profile.chinese) all.push(<span key="cn" className="card-hero-badge" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><ChineseZodiacIcon animal={profile.chinese} size={11} /> {profile.chinese}</span>);
@@ -536,7 +537,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                                   e.stopPropagation();
                                   setCurrentPhotoIdx?.((p) => ((p ?? 0) > 0 ? (p as number) - 1 : photos.length - 1));
                                 }}
-                              ><span className="card-photo-nav" aria-hidden="true">‹</span></button>
+                              ><span className="card-photo-nav" aria-hidden="true"><GlChevronLeft aria-hidden="true" /></span></button>
                               <button
                                 className={"card-photo-zone card-photo-zone-right" + (cardScrolled ? " hidden" : "")}
                                 tabIndex={0}
@@ -553,7 +554,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                                   e.stopPropagation();
                                   setCurrentPhotoIdx?.((p) => ((p ?? 0) + 1) % photos.length);
                                 }}
-                              ><span className="card-photo-nav" aria-hidden="true">›</span></button>
+                              ><span className="card-photo-nav" aria-hidden="true"><GlChevronRight aria-hidden="true" /></span></button>
                             </>
                           )}
                           <div className={"card-photo-dots" + (cardScrolled || !isTop ? " hidden" : "")} aria-hidden={cardScrolled || undefined} inert={cardScrolled || undefined}>
@@ -589,12 +590,12 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                                 <div className="card-section">
                                   <div className="card-section-title">Prompts</div>
                                   <div className="card-prompts" onClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
-                                    <button className="card-prompt-arrow" aria-label="Previous prompt" onClick={(e) => { e.stopPropagation(); setPromptIdx?.(prev => Math.max(0, (prev ?? 0) - 1)); }} style={{ opacity: (promptIdx ?? 0) > 0 ? 1 : 0.3 }}>‹</button>
+                                    <button className="card-prompt-arrow" aria-label="Previous prompt" onClick={(e) => { e.stopPropagation(); setPromptIdx?.(prev => Math.max(0, (prev ?? 0) - 1)); }} style={{ opacity: (promptIdx ?? 0) > 0 ? 1 : 0.3 }}><GlChevronLeft aria-hidden="true" /></button>
                                     <div className="card-prompt-text">
                                       <div className="card-prompt-q">{profile.prompts[promptIdx ?? 0]?.q || ""}</div>
                                       <div className="card-prompt-a">{profile.prompts[promptIdx ?? 0]?.a || ""}</div>
                                     </div>
-                                    <button className="card-prompt-arrow" aria-label="Next prompt" onClick={(e) => { e.stopPropagation(); setPromptIdx?.(prev => Math.min((profile.prompts.length - 1), (prev ?? 0) + 1)); }} style={{ opacity: (promptIdx ?? 0) < (profile.prompts.length - 1) ? 1 : 0.3 }}>›</button>
+                                    <button className="card-prompt-arrow" aria-label="Next prompt" onClick={(e) => { e.stopPropagation(); setPromptIdx?.(prev => Math.min((profile.prompts.length - 1), (prev ?? 0) + 1)); }} style={{ opacity: (promptIdx ?? 0) < (profile.prompts.length - 1) ? 1 : 0.3 }}><GlChevronRight aria-hidden="true" /></button>
                                   </div>
                                 </div>
                               )}
@@ -659,8 +660,8 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                                         {/* Left/Right arrows */}
                                         {albumPhotos.length > 1 && (
                                           <>
-                                            <button aria-label="Previous portfolio photo" onClick={(e) => { e.stopPropagation(); setPortfolioPhotoIdx(p => Math.max(0, p - 1)); }} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 800, cursor: "pointer", zIndex: 3, backgroundImage: "linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFD700)", backgroundSize: "300% 300%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: "44px", filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.8))" }}>‹</button>
-                                            <button aria-label="Next portfolio photo" onClick={(e) => { e.stopPropagation(); setPortfolioPhotoIdx(p => Math.min(albumPhotos.length - 1, p + 1)); }} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 800, cursor: "pointer", zIndex: 3, backgroundImage: "linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFD700)", backgroundSize: "300% 300%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: "44px", filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.8))" }}>›</button>
+                                            <button aria-label="Previous portfolio photo" onClick={(e) => { e.stopPropagation(); setPortfolioPhotoIdx(p => Math.max(0, p - 1)); }} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 800, cursor: "pointer", zIndex: 3, backgroundImage: "linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFD700)", backgroundSize: "300% 300%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: "44px", filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.8))" }}><GlChevronLeft aria-hidden="true" /></button>
+                                            <button aria-label="Next portfolio photo" onClick={(e) => { e.stopPropagation(); setPortfolioPhotoIdx(p => Math.min(albumPhotos.length - 1, p + 1)); }} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", background: "rgba(0,0,0,0.5)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 800, cursor: "pointer", zIndex: 3, backgroundImage: "linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFD700)", backgroundSize: "300% 300%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: "44px", filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.8))" }}><GlChevronRight aria-hidden="true" /></button>
                                           </>
                                         )}
                                       </div>
@@ -694,9 +695,9 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                               <button className={"match-fab-btn" + (showMatchMenu ? " open" : "")} onClick={() => setShowMatchMenu(v => !v)} aria-label="Match actions" aria-haspopup="true" aria-expanded={showMatchMenu} aria-controls="match-radial-menu" style={{ fontFamily: "'Playfair Display',serif", fontStyle: "italic", lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>{showMatchMenu ? <FiCamera size={28} /> : "M"}</button>
                               <div id="match-radial-menu" className={"match-radial" + (showMatchMenu ? " open" : "")}>
                                 <button className={"match-radial-btn btn-rewind" + (canRewind ? "" : " is-disabled")} style={{ left: -110, top: 7, width: 44, height: 44 }} onClick={canRewind ? doRewind : undefined} disabled={!canRewind} aria-disabled={!canRewind} aria-label="Rewind"><span aria-hidden="true">↺</span></button>
-                                <button className="match-radial-btn btn-nope" style={{ left: -106, top: -40, width: 44, height: 44 }} onClick={() => doSwipe("left")} aria-label="Pass"><span aria-hidden="true">✕</span></button>
-                                <button className="match-radial-btn btn-super" style={{ left: -77, top: -77, width: 44, height: 44, fontSize: 24 }} onClick={() => doSwipe("super")} aria-label="Super Like"><span aria-hidden="true">★</span></button>
-                                <button className="match-radial-btn btn-like" style={{ left: -40, top: -106, width: 44, height: 44, flexDirection: "column", fontSize: 24, lineHeight: 1 }} onClick={() => doSwipe("right")} aria-label="Like this match"><span aria-hidden="true" style={{ fontSize: 24 }}>✦</span></button>
+                                <button className="match-radial-btn btn-nope" style={{ left: -106, top: -40, width: 44, height: 44 }} onClick={() => doSwipe("left")} aria-label="Pass"><span aria-hidden="true"><GlX aria-hidden="true" /></span></button>
+                                <button className="match-radial-btn btn-super" style={{ left: -77, top: -77, width: 44, height: 44, fontSize: 24 }} onClick={() => doSwipe("super")} aria-label="Super Like"><span aria-hidden="true"><GlStar aria-hidden="true" /></span></button>
+                                <button className="match-radial-btn btn-like" style={{ left: -40, top: -106, width: 44, height: 44, flexDirection: "column", fontSize: 24, lineHeight: 1 }} onClick={() => doSwipe("right")} aria-label="Like this match"><span aria-hidden="true" style={{ fontSize: 24 }}><GlSpark aria-hidden="true" /></span></button>
                                 <button className="match-radial-btn btn-note" style={{ left: 7, top: -110, width: 44, height: 44 }} onClick={() => doLikeWithNote()} aria-label="Like + Note"><span aria-hidden="true">✎</span></button>
                               </div>
                               </div>
@@ -778,13 +779,13 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
               {whyInfo.reasons.map((r, i) => (
                 <li key={i} style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, display: "flex", gap: 8 }}>
-                  <span style={{ color: "var(--gold)", flexShrink: 0 }}>✦</span>
+                  <span style={{ color: "var(--gold)", flexShrink: 0 }}><GlSpark aria-hidden="true" /></span>
                   <span>{r}</span>
                 </li>
               ))}
             </ul>
             <button onClick={() => setWhyInfo(null)} style={{ marginTop: 18, width: "100%", padding: "12px 0", borderRadius: 12, border: "none", background: "linear-gradient(135deg,rgba(255,69,0,0.25),rgba(255,215,0,0.15))", color: "var(--gold)", fontWeight: 700, fontSize: 14, cursor: "pointer" }}>Got it</button>
-            <button onClick={() => { setWhyInfo(null); showScreen("matchGuide"); }} style={{ marginTop: 8, width: "100%", padding: "10px 0", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)", background: "none", color: "var(--text2)", fontWeight: 600, fontSize: 12.5, cursor: "pointer" }}>See the full matching breakdown →</button>
+            <button onClick={() => { setWhyInfo(null); showScreen("matchGuide"); }} style={{ marginTop: 8, width: "100%", padding: "10px 0", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)", background: "none", color: "var(--text2)", fontWeight: 600, fontSize: 12.5, cursor: "pointer" }}>See the full matching breakdown <GlArrowRight aria-hidden="true" /></button>
           </div>
         </div>
       )}

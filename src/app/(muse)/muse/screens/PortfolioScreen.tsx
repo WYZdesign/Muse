@@ -4,7 +4,7 @@
 
 
 import React, { memo } from "react";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import type { Screen, Match } from "../components/types";
 import Nav from "../components/Nav";
 import MyAlbumsManager from "../components/MyAlbumsManager";

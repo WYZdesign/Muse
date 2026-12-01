@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiShield } from "react-icons/fi";
+import { FiShield } from "@/components/icons/muse-icons";
 
 export type CommunityBansMutesProps = {
   communityId: string;

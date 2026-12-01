@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getMuseUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "About Musa by WYZ — The Creative Professional Network",
   description: "Musa is a creative professional network by WYZ Design. We connect photographers, models, filmmakers, musicians, and designers for real collaboration, booking, and community.",
@@ -29,7 +30,7 @@ export default function AboutPage() {
           build teams, and collaborate safely.
         </p>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

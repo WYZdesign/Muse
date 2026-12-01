@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getSafetyUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "Safety Center — Musa",
   description: "Musa's safety features: disclosure forms, 24-hour check-ins, trusted contacts, verified profiles, and block/report tools.",
@@ -34,7 +35,7 @@ export default function SafetyPage() {
           ))}
         </div>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

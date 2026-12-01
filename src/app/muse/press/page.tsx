@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getPressUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "Press — Musa by WYZ",
   description: "Press and media inquiries for Musa. Brand assets and contact information.",
@@ -25,7 +26,7 @@ export default function PressPage() {
           tools for the creative industry.
         </p>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

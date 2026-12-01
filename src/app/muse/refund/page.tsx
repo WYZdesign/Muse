@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getMuseUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "Refund Policy | Musa by WYZ",
   description: "Musa by WYZ refund policy for Musa Pro and Musa Studio subscriptions.",
@@ -35,7 +36,7 @@ export default function RefundPolicyPage() {
         <p style={{ marginBottom: 24 }}>
           Cancellations take effect at the end of the current billing period. You keep Pro or Studio features until then.
         </p>
-        <a href="/muse/pricing" style={{ display: "inline-block", marginTop: 24, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Pricing</a>
+        <a href="/muse/pricing" style={{ display: "inline-block", marginTop: 24, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Pricing</a>
       </div>
     </div>
   );

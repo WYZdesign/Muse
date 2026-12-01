@@ -4,7 +4,7 @@
 
 
 import Image from "next/image";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import { STRINGS } from "@/lib/strings";
 import { BEHIND_CAMERA, IN_FRONT_CAMERA, lookingForOptions } from "../components/types";
 import type { MuseModalsProps } from "./types";

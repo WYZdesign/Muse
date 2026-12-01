@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { isStudioTier } from "../components/subscriptionTiers";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 type SupportTicket = {
   id: string;
   subject: string;
@@ -71,7 +72,7 @@ export function SupportModal({ open, onClose, apiFetch, showToast, userTier }: S
         style={{ position: "relative", width: "100%", maxWidth: 460, maxHeight: "86vh", overflowY: "auto", background: "linear-gradient(135deg,#0d0520,#1a0a2e,#0d0520)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, padding: 20 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
           <h2 style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", margin: 0 }}>Contact support</h2>
-          <button type="button" onClick={onClose} aria-label="Close support" style={{ background: "transparent", border: "none", color: "var(--muted)", fontSize: 18, cursor: "pointer" }}>×</button>
+          <button type="button" onClick={onClose} aria-label="Close support" style={{ background: "transparent", border: "none", color: "var(--muted)", fontSize: 18, cursor: "pointer" }}><GlX aria-hidden="true" /></button>
         </div>
         <p style={{ fontSize: 12, color: "var(--muted)", margin: "0 0 14px" }}>
           {isStudio ? "Musa Studio requests are flagged priority and sorted first in the queue." : "We reply by email. Musa Studio requests are prioritized."}

@@ -5,7 +5,7 @@
 
 import React, { memo, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiPlus, FiSearch, FiGrid, FiRepeat, FiDollarSign, FiVolume2, FiZap, FiFlag, FiInfo, FiX, FiBookmark } from "react-icons/fi";
+import { FiArrowLeft, FiPlus, FiSearch, FiGrid, FiRepeat, FiDollarSign, FiVolume2, FiZap, FiFlag, FiInfo, FiX, FiBookmark } from "@/components/icons/muse-icons";
 import { matchesBriefSearch } from "../components/searchMatch";
 import Nav from "../components/Nav";
 import { EmptyState } from "../components/EmptyState";
@@ -19,6 +19,7 @@ import { useFocusTrap } from "../hooks/useFocusTrap";
 import type { CurrentUser, AuthFetchFn } from "../page-models";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 // The Collab category chips (page.tsx's museCat state) and the categories a
 // brief itself can carry (briefCat, without the "all" filter value).
 type BriefCatAll = "all" | "tfp" | "paid" | "opencall" | "concept";
@@ -235,7 +236,7 @@ export const CollabScreen = memo(function CollabScreen({ screen, showScreen, goB
       <div style={{ margin: "0 12px 10px", display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, padding: "6px 12px" }}>
         <FiSearch size={14} color="var(--muted)" />
         <input className="inp search-input" aria-label="Search briefs" placeholder="Describe what you're looking for..." value={briefSearchQuery} onChange={e => setBriefSearchQuery(e.target.value)} style={{ flex: 1, margin: 0, padding: "4px 0", border: "none", background: "transparent", fontSize: 13, color: "var(--text)" }} />
-        {briefSearchQuery && <button onClick={() => setBriefSearchQuery("")} aria-label="Clear search" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 12 }}>✕</button>}
+        {briefSearchQuery && <button onClick={() => setBriefSearchQuery("")} aria-label="Clear search" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 12 }}><GlX aria-hidden="true" /></button>}
       </div>
       {/* Audit fix (2026-09-08, wyzmind's Torreé batch item 3): .conn-tabs is a
           horizontally-scrolling row (overflow-x:auto). justifyContent:"center"
@@ -315,7 +316,7 @@ export const CollabScreen = memo(function CollabScreen({ screen, showScreen, goB
                   title="Not interested"
                   onClick={() => hideBrief(brief.id)}
                   style={{ position: "absolute", top: 8, left: 8, zIndex: 2, width: 28, height: 28, borderRadius: "50%", border: "none", background: "transparent", color: "var(--text)", fontSize: 13, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
-                >✕</button>
+                ><GlX aria-hidden="true" /></button>
               )}
               {/* Report flag + safety info (top-right cluster) */}
               <div style={{ position: "absolute", top: 14, right: 14, zIndex: 3, display: "flex", gap: 4, alignItems: "center" }}>
@@ -519,7 +520,7 @@ export const CollabScreen = memo(function CollabScreen({ screen, showScreen, goB
                 <li>Only agree to content and boundaries you're comfortable with.</li>
                 <li>Report any concern — we review every report.</li>
               </ul>
-              <p style={{ fontSize: 12, color: "var(--muted)" }}>Tap outside or ✕ to close.</p>
+              <p style={{ fontSize: 12, color: "var(--muted)" }}>Tap outside or <GlX aria-hidden="true" /> to close.</p>
             </div>
           </div>
         </div>

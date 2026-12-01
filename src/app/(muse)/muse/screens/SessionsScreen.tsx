@@ -6,7 +6,7 @@
 import { paymentStatusPill, type BookingParty, type BookingSessionRef, type SessionBooking, type BookingReminder } from "../lib/booking-status";
 import React, { memo, useState, useEffect } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiBookmark, FiSearch, FiCompass, FiCalendar, FiInbox, FiEye, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiBookmark, FiSearch, FiCompass, FiCalendar, FiInbox, FiEye, FiX } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import { analytics } from "../lib/analytics";
 import { BADGE_COLORS } from "../components/badgeColors";
@@ -23,6 +23,7 @@ import { STRINGS } from "@/lib/strings";
 import type { CurrentUser, AuthFetchFn, ViewProfile } from "../page-models";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiSpark as GlSpark, FiStar as GlStar, FiX as GlX } from "@/components/icons/muse-icons";
 export interface SessionsScreenProps {
   screen: Screen;
   showScreen: (s: Screen) => void;
@@ -342,7 +343,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
         <div style={{ margin: "0 16px 12px", display: "flex", alignItems: "center", gap: 8, background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 12, padding: "6px 12px", animation: "fadeIn .2s ease" }}>
           <FiSearch size={14} color="var(--muted)" />
           <input className="inp search-input" aria-label="Search sessions" placeholder="Name, type, or skill..." value={sessionSearchQuery} onChange={e => setSessionSearchQuery(e.target.value)} autoFocus style={{ flex: 1, margin: 0, padding: "4px 0", border: "none", background: "transparent", fontSize: 13, color: "var(--text)" }} />
-          {sessionSearchQuery && <button onClick={() => setSessionSearchQuery("")} aria-label="Clear search" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 12 }}>✕</button>}
+          {sessionSearchQuery && <button onClick={() => setSessionSearchQuery("")} aria-label="Clear search" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 12 }}><GlX aria-hidden="true" /></button>}
         </div>
       )}
       {/* One shared scroll container (sessions/bookings/requests conditionally
@@ -387,7 +388,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
                 <div className="conn-content" style={{ flex: 1, padding: 14, display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <div className="conn-name" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailSession(s); } }} onClick={() => setDetailSession(s)}>
                     {s.name}
-                    {s.hostVerified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); } }}>✓</button>}
+                    {s.hostVerified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" }); } }}><GlCheck aria-hidden="true" /></button>}
                     {(() => {
                       const tier = sessionTier(s);
                       if (!tier) return null;
@@ -402,7 +403,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
                       );
                     })()}
                   </div>
-                  <div className="conn-meta" style={{ fontSize: 12, cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailSession(s); } }} onClick={() => setDetailSession(s)}>{s.type} · {s.rate} · ★ {s.rating}</div>
+                  <div className="conn-meta" style={{ fontSize: 12, cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailSession(s); } }} onClick={() => setDetailSession(s)}>{s.type} · {s.rate} · <GlStar aria-hidden="true" /> {s.rating}</div>
                   {!!s.hostCompletedSessions && (
                     <div style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{s.hostCompletedSessions} session{s.hostCompletedSessions === 1 ? "" : "s"} completed</div>
                   )}
@@ -444,7 +445,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
             })()}
             <div style={{ height: 1, margin: "20px 0 8px", background: "linear-gradient(90deg, transparent, var(--border-subtle), transparent)" }} />
             <div style={{ fontSize: 12, color: "var(--muted)", textAlign: "center", marginBottom: 8 }}>Browse local studios in the LA area</div>
-            <button className="btn ls-gradient" style={{ width: "100%", padding: "14px 0", fontSize: 13, fontWeight: 800, borderRadius: 12 }} onClick={() => showScreen("studios")}>✦ Browse LA Studios</button>
+            <button className="btn ls-gradient" style={{ width: "100%", padding: "14px 0", fontSize: 13, fontWeight: 800, borderRadius: 12 }} onClick={() => showScreen("studios")}><GlSpark aria-hidden="true" /> Browse LA Studios</button>
           </>
         )}
         {sessTab === "bookings" && (
@@ -507,7 +508,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                       <div className="conn-name" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 6 }}>
                         {host.name || "Host"}
-                        {host.verified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={() => setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}>✓</button>}
+                        {host.verified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={() => setBadgeInfo({ name: "Verified Host", desc: "Identity verified by Musa by WYZ — we confirmed this host's government ID and credentials.", icon: "✓", color: "#FFD700" })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}><GlCheck aria-hidden="true" /></button>}
                       </div>
                       <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
                         {pp && <button tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }} onClick={() => setBadgeInfo({ name: pp.label, desc: pp.label === "Payment held" ? "Your payment is held in escrow securely until the session is completed." : pp.label === "Paid" ? "Payment completed successfully through secure checkout." : pp.label === "Refunded" ? "This payment was refunded to the client." : pp.label === "Payment failed" ? "The payment attempt failed — no money was taken." : "Payment confirmation state.", icon: "💳", color: pp.colors.c })} style={{ fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 99, background: pp.colors.bg, color: pp.colors.c, border: `1px solid ${pp.colors.bd}`, whiteSpace: "nowrap", cursor: "pointer" }}>{pp.label}</button>}
@@ -581,7 +582,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                       <div className="conn-name" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 6 }}>
                         {booker.name || "Booker"}
-                    {booker.verified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={() => setBadgeInfo({ name: "Verified Member", desc: "Identity verified by Musa by WYZ — we confirmed this member's government ID and credentials.", icon: "✓", color: "#FFD700" })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}>✓</button>}
+                    {booker.verified && <button className="card-verified-mark" style={{ fontSize: 13, cursor: "pointer" }} title="Identity verified" tabIndex={0} onClick={() => setBadgeInfo({ name: "Verified Member", desc: "Identity verified by Musa by WYZ — we confirmed this member's government ID and credentials.", icon: "✓", color: "#FFD700" })} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }}><GlCheck aria-hidden="true" /></button>}
                       </div>
                       <div style={{ display: "flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
                     {pp && <button tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.currentTarget.click(); } }} onClick={() => setBadgeInfo({ name: pp.label, desc: pp.label === "Payment held" ? "Payment is held in escrow securely until the session is completed." : pp.label === "Paid" ? "Payment completed successfully through secure checkout." : pp.label === "Refunded" ? "This payment was refunded to the client." : pp.label === "Payment failed" ? "The payment attempt failed — no money was taken." : "Payment confirmation state.", icon: "💳", color: pp.colors.c })} style={{ fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 99, background: pp.colors.bg, color: pp.colors.c, border: `1px solid ${pp.colors.bd}`, whiteSpace: "nowrap", cursor: "pointer" }}>{pp.label}</button>}
@@ -640,9 +641,9 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
             )}
             <div className="modal-title" style={{ marginBottom: 4, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
               {detailSession.name}
-              {detailSession.hostVerified && <span style={{ fontSize: 13 }} title="Identity verified">✓</span>}
+              {detailSession.hostVerified && <span style={{ fontSize: 13 }} title="Identity verified"><GlCheck aria-hidden="true" /></span>}
             </div>
-            <div style={{ fontSize: 13, color: "var(--text2)", marginBottom: 10 }}>{detailSession.type} · {detailSession.rate} · ★ {detailSession.rating}{detailSession.duration ? ` · ${detailSession.duration}` : ""}</div>
+            <div style={{ fontSize: 13, color: "var(--text2)", marginBottom: 10 }}>{detailSession.type} · {detailSession.rate} · <GlStar aria-hidden="true" /> {detailSession.rating}{detailSession.duration ? ` · ${detailSession.duration}` : ""}</div>
             {detailSession.description ? (
               <div style={{ fontSize: 13, color: "var(--text)", lineHeight: 1.5, marginBottom: 12 }}>{detailSession.description}</div>
             ) : (
@@ -729,7 +730,7 @@ export const SessionsScreen = memo(function SessionsScreen({ screen, sessTab, se
             <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 14 }}>How was your shoot with {reviewTarget.host_id?.name || reviewTarget.user_id?.name || "them"}?</div>
             <div style={{ display: "flex", gap: 6, marginBottom: 12, justifyContent: "center" }}>
               {[1, 2, 3, 4, 5].map(n => (
-                <button key={n} onClick={() => setReviewRating(n)} style={{ background: "none", border: "none", fontSize: 30, cursor: "pointer", color: n <= reviewRating ? "var(--gold)" : "var(--border-subtle)", lineHeight: 1 }}>{n <= reviewRating ? "★" : "☆"}</button>
+                <button key={n} onClick={() => setReviewRating(n)} style={{ background: "none", border: "none", fontSize: 30, cursor: "pointer", color: n <= reviewRating ? "var(--gold)" : "var(--border-subtle)", lineHeight: 1 }}>{n <= reviewRating ? <><GlStar aria-hidden="true" /></> : <><GlStar aria-hidden="true" /></>}</button>
               ))}
             </div>
             <textarea className="inp" aria-label="Review" placeholder="Share your experience (optional)" rows={3} value={reviewBody} onChange={e => setReviewBody(e.target.value)} style={{ resize: "none" }} />

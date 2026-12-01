@@ -18,12 +18,13 @@
  */
 
 import type { IconType } from "react-icons";
-import { FiTarget, FiCpu, FiTrendingUp, FiEdit3, FiEye, FiFeather, FiUsers, FiSmile, FiCheckSquare, FiShield, FiBriefcase, FiStar, FiPlay, FiTool, FiMusic, FiCamera, FiFlag, FiCompass, FiSearch, FiZap, FiGlobe, FiLayers, FiAward } from "react-icons/fi";
+import { FiTarget, FiCpu, FiTrendingUp, FiEdit3, FiEye, FiFeather, FiUsers, FiSmile, FiCheckSquare, FiShield, FiBriefcase, FiStar, FiPlay, FiTool, FiMusic, FiCamera, FiFlag, FiCompass, FiSearch, FiZap, FiGlobe, FiLayers, FiAward } from "@/components/icons/muse-icons";
 import {
   GiRat, GiBullHorns, GiTigerHead, GiRabbit, GiDragonHead, GiSnake,
   GiHorseHead, GiGoat, GiMonkey, GiRooster, GiSittingDog, GiPig,
 } from "react-icons/gi";
 
+import { FiSpark as GlSpark } from "@/components/icons/muse-icons";
 // One distinct Unicode astrological glyph per sign.
 export const ZODIAC_GLYPH: Record<string, string> = {
   Aries: "♈", Taurus: "♉", Gemini: "♊", Cancer: "♋", Leo: "♌", Virgo: "♍",
@@ -54,7 +55,7 @@ export const CHINESE_ICON: Record<string, IconType> = {
 };
 
 export function ZodiacGlyph({ sign }: { sign: string }) {
-  return <>{ZODIAC_GLYPH[sign] || "✦"}</>;
+  return <>{ZODIAC_GLYPH[sign] || <><GlSpark aria-hidden="true" /></>}</>;
 }
 
 export function MbtiIcon({ code, size = 14 }: { code: string; size?: number }) {

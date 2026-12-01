@@ -6,6 +6,7 @@
 import Image from "next/image";
 import type { MuseModalsProps } from "./types";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 type Props = Pick<MuseModalsProps, "showStory" | "setShowStory" | "stories">;
 
 export function StoryViewer({ showStory, setShowStory, stories }: Props) {
@@ -19,7 +20,7 @@ export function StoryViewer({ showStory, setShowStory, stories }: Props) {
           </div>
         ))}
       </div>
-      <button style={{position:"absolute",top:14,right:14,zIndex:5,background:"none",border:"none",color:"#fff",fontSize:26,cursor:"pointer",padding:6}} onClick={()=>setShowStory(null)} aria-label="Close story">✕</button>
+      <button style={{position:"absolute",top:14,right:14,zIndex:5,background:"none",border:"none",color:"#fff",fontSize:26,cursor:"pointer",padding:6}} onClick={()=>setShowStory(null)} aria-label="Close story"><GlX aria-hidden="true" /></button>
       {stories[showStory] && (
         <div style={{textAlign:"center",pointerEvents:"none"}}>
           <Image loading="lazy" src={stories[showStory].img} alt={`Story by ${stories[showStory].author || "a member"}`} width={800} height={1200} style={{width:"auto",height:"auto",maxWidth:"90%",maxHeight:"70vh",borderRadius:16,objectFit:"contain",backgroundColor:"#1a0a2e"}} />
@@ -32,7 +33,7 @@ export function StoryViewer({ showStory, setShowStory, stories }: Props) {
       )}
               <button type="button" aria-label="Previous story" style={{position:"absolute",left:0,top:0,bottom:0,width:"30%",zIndex:2,border:0,background:"transparent",padding:0,cursor:"pointer"}} onClick={(e)=>{e.stopPropagation();setShowStory(prev=>prev!==null&&prev>0?prev-1:prev)}} />
               <button type="button" aria-label="Next story" style={{position:"absolute",right:0,top:0,bottom:0,width:"30%",zIndex:2,border:0,background:"transparent",padding:0,cursor:"pointer"}} onClick={(e)=>{e.stopPropagation();setShowStory(prev=>prev!==null&&prev<stories.length-1?prev+1:null)}} />
-      <div style={{position:"absolute",bottom:24,color:"rgba(255,255,255,0.5)",fontSize:12,zIndex:3,pointerEvents:"none"}}>Tap sides to navigate · tap ✕ to close</div>
+      <div style={{position:"absolute",bottom:24,color:"rgba(255,255,255,0.5)",fontSize:12,zIndex:3,pointerEvents:"none"}}>Tap sides to navigate · tap <GlX aria-hidden="true" /> to close</div>
     </div>
   );
 }

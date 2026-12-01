@@ -8,6 +8,7 @@
 // scrolls underneath — they never drift with the content. No bubble, no fades.
 import React, { useRef, useState, useCallback, useEffect } from "react";
 
+import { FiChevronLeft as GlChevronLeft, FiChevronRight as GlChevronRight } from "@/components/icons/muse-icons";
 export default function HScroll({
   children,
   className = "",
@@ -49,7 +50,7 @@ export default function HScroll({
 
   return (
     <div className="hsc-wrap" style={{ position: "relative" }}>
-      <button className={"hsc-arrow left" + (canLeft ? "" : " hidden")} aria-label="Scroll left" tabIndex={-1} onClick={() => nudge(-1)}>‹</button>
+      <button className={"hsc-arrow left" + (canLeft ? "" : " hidden")} aria-label="Scroll left" tabIndex={-1} onClick={() => nudge(-1)}><GlChevronLeft aria-hidden="true" /></button>
       <div
         ref={ref}
         className={"hsc-fade " + className}
@@ -58,7 +59,7 @@ export default function HScroll({
       >
         {children}
       </div>
-      <button className={"hsc-arrow right" + (canRight ? "" : " hidden")} aria-label="Scroll right" tabIndex={-1} onClick={() => nudge(1)}>›</button>
+      <button className={"hsc-arrow right" + (canRight ? "" : " hidden")} aria-label="Scroll right" tabIndex={-1} onClick={() => nudge(1)}><GlChevronRight aria-hidden="true" /></button>
     </div>
   );
 }

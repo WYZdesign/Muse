@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { FiX } from "react-icons/fi";
+import { FiX } from "@/components/icons/muse-icons";
 import { authFetch } from "../lib/auth-client";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
@@ -112,7 +112,7 @@ export default function ReferralPanel({ onClose }: Props) {
               {data?.code || "Loading..."}
             </div>
             <button onClick={copyCode} style={{ padding: "12px 16px", borderRadius: 10, background: copied ? "rgba(78,205,196,0.2)" : "rgba(255,215,0,0.15)", border: "none", color: copied ? "#4ecdc4" : "#ffd700", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-              {copied ? "✓ Copied" : "Copy"}
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function ReferralPanel({ onClose }: Props) {
                   <div style={{ fontSize: 10, color: "rgba(255,255,255,0.4)" }}>{new Date(r.created_at).toLocaleDateString()}</div>
                 </div>
                 <div style={{ fontSize: 10, padding: "3px 8px", borderRadius: 6, background: r.status === "reward_issued" ? "rgba(78,205,196,0.15)" : "rgba(255,215,0,0.1)", color: r.status === "reward_issued" ? "#4ecdc4" : "#ffd700" }}>
-                  {r.status === "reward_issued" ? "✓ Rewarded" : r.status === "subscribed" ? "Subscribed" : r.status === "signed_up" ? "Signed Up" : "Pending"}
+                  {r.status === "reward_issued" ? "Rewarded" : r.status === "subscribed" ? "Subscribed" : r.status === "signed_up" ? "Signed Up" : "Pending"}
                 </div>
               </div>
             ))}

@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import type { Screen } from "../components/types";
 
 interface MatchGuideScreenProps {

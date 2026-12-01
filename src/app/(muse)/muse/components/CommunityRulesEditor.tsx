@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { FiShield } from "react-icons/fi";
+import { FiShield } from "@/components/icons/muse-icons";
 import type { CommunityRule } from "./types";
 
 export type CommunityRulesEditorProps = {

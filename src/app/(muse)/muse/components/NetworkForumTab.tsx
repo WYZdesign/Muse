@@ -4,10 +4,11 @@
 // forwards callbacks.
 "use client";
 
-import { FiArrowLeft, FiShare2, FiFlag, FiMessageCircle, FiChevronDown, FiChevronUp, FiSearch } from "react-icons/fi";
+import { FiArrowLeft, FiShare2, FiFlag, FiMessageCircle, FiChevronDown, FiChevronUp, FiSearch } from "@/components/icons/muse-icons";
 import type { NetworkForumPost, CurrentUser } from "../page-models";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiChevronDown as GlChevronDown, FiChevronUp as GlChevronUp } from "@/components/icons/muse-icons";
 export interface NetworkForumTabProps {
   showNewPost: boolean;
   setShowNewPost: (v: boolean) => void;
@@ -157,7 +158,7 @@ export function NetworkForumTab({
                   style={{ background: "none", border: "none", color: votedPosts[post.id] === "up" ? "#FFD700" : "var(--muted)", cursor: "pointer", fontSize: 18, width: 44, height: 44, padding: 0, transition: "color 0.2s" }}
                   onClick={() => onVote(post.id, "up")}
                 >
-                  {"▲"}
+                  {<><GlChevronUp aria-hidden="true" /></>}
                 </button>
                 <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{post.votes}</span>
                 <button
@@ -165,7 +166,7 @@ export function NetworkForumTab({
                   style={{ background: "none", border: "none", color: votedPosts[post.id] === "down" ? "#ff6b6b" : "var(--muted)", cursor: "pointer", fontSize: 18, width: 44, height: 44, padding: 0, transition: "color 0.2s" }}
                   onClick={() => onVote(post.id, "down")}
                 >
-                  {"▼"}
+                  {<><GlChevronDown aria-hidden="true" /></>}
                 </button>
               </div>
 

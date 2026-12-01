@@ -9,7 +9,7 @@
 "use client";
 
 import React from "react";
-import { FiX } from "react-icons/fi";
+import { FiX } from "@/components/icons/muse-icons";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
 export function SettingsSubPage({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {

@@ -8,6 +8,7 @@ import { ALL_STUDIOS } from "./studios";
 import type { DiscoveryProfile } from "../lib/discover-deck";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 // Mapbox GL is loaded at runtime from a CDN script (see the script-injection
 // branch below), so there is no bundled type for it. These narrow shapes
 // describe exactly the surface this component touches; the global itself is
@@ -209,7 +210,7 @@ export default function MuseMap({ filteredProfiles, myGeo, onClose }: { filtered
           <div style={{ fontSize: 40, marginBottom: 12 }}><EmojiIcon e="🗺️" /></div>
           <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>Map failed to load</div>
           <div style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", marginBottom: 18 }}>The map provider could not be reached. Check your connection and try again.</div>
-          <button onClick={onClose} style={{ background: "rgba(10,6,18,0.85)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 16px", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", backdropFilter: "blur(8px)" }}>← Back to cards</button>
+          <button onClick={onClose} style={{ background: "rgba(10,6,18,0.85)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 16px", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", backdropFilter: "blur(8px)" }}><GlArrowLeft aria-hidden="true" /> Back to cards</button>
         </div>
       </div>
     );
@@ -218,7 +219,7 @@ export default function MuseMap({ filteredProfiles, myGeo, onClose }: { filtered
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 500, background: "#0a0612" }}>
       <div style={{ position: "absolute", top: 30, left: 16, right: 16, zIndex: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <button onClick={onClose} style={{ background: "rgba(10,6,18,0.85)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 16px", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", backdropFilter: "blur(8px)" }}>← Back to cards</button>
+        <button onClick={onClose} style={{ background: "rgba(10,6,18,0.85)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 12, padding: "10px 16px", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", backdropFilter: "blur(8px)" }}><GlArrowLeft aria-hidden="true" /> Back to cards</button>
         <div style={{ color: "#fff", fontSize: 14, fontWeight: 700, textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>Studios</div>
       </div>
       <div ref={containerRef} style={{ position: "absolute", inset: 0, touchAction: "none" }} />

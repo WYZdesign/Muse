@@ -269,7 +269,7 @@ export function MuseModals(props: MuseModalsStackProps) {
               return;
             }
             await authFetch("/api/muse", { method: "POST", body: JSON.stringify({ type: "confirm-disclosure", disclosureId: discId }) });
-            setShowDisclosureModal(false); showToast("Disclosure confirmed ✓");
+            setShowDisclosureModal(false); showToast("Disclosure confirmed");
           } : undefined}
         />
       )}
@@ -285,7 +285,7 @@ export function MuseModals(props: MuseModalsStackProps) {
               const discId = pendingDisclosureConfirm;
               setPendingDisclosureConfirm(null);
               await authFetch("/api/muse", { method: "POST", body: JSON.stringify({ type: "confirm-disclosure", disclosureId: discId }) });
-              showToast("Disclosure confirmed ✓");
+              showToast("Disclosure confirmed");
             } else if (pendingDisclosureCreate) {
               const form = pendingDisclosureCreate;
               setPendingDisclosureCreate(null);

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMuseUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 type Post = {
   slug: string;
   title: string;
@@ -131,7 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ))}
       </div>
       <div style={{ marginTop: 48, paddingTop: 24, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-        <a href="/muse/blog" style={{ color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; All posts</a>
+        <a href="/muse/blog" style={{ color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> All posts</a>
       </div>
     </div>
   );

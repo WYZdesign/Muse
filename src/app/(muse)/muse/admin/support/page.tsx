@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { authFetch } from "@/app/(muse)/muse/lib/api";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 type Ticket = {
   id: string;
   user_id?: { id?: string; name?: string; email?: string } | string;
@@ -62,7 +63,7 @@ export default function AdminSupportPage() {
     <div style={{ maxWidth: 860, margin: "0 auto", padding: "96px 20px 60px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
         <h1 style={{ fontSize: 22, fontWeight: 700, color: "var(--text, #fff)", margin: 0 }}>Support queue</h1>
-        <a href="/muse/admin" style={{ color: "#ffd700", fontSize: 13, textDecoration: "none" }}>&larr; Admin</a>
+        <a href="/muse/admin" style={{ color: "#ffd700", fontSize: 13, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Admin</a>
       </div>
       <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", margin: "0 0 20px" }}>
         Musa Studio requests are created as priority and sort first. {openCount} open.

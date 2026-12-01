@@ -3,7 +3,7 @@
 
 import React, { memo, useState } from "react";
 import Image from "next/image";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import { ALL_STUDIOS, type StudioProfile } from "../components/studios";
 import type { Screen } from "../components/types";
@@ -11,6 +11,7 @@ import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import type { AuthFetchFn } from "../page-models";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiExternalLink as GlExternalLink } from "@/components/icons/muse-icons";
 // A studio profile as rendered here: the registry type plus the optional hero
 // image studios.ts attaches at module load.
 type StudioWithImage = StudioProfile & { img?: string };
@@ -85,7 +86,7 @@ export const StudiosScreen = memo(function StudiosScreen({
           )}
           <div style={{ fontSize: 18, fontWeight: 800 }}>{studio.name}</div>
           <div style={{ fontSize: 12, color: "var(--text2)", marginTop: 3, lineHeight: 1.45 }}>{studio.tagline}</div>
-          <a href={studio.siteUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 10, fontSize: 12, fontWeight: 700, padding: "8px 14px", borderRadius: 10, color: "#fff", background: `linear-gradient(135deg, ${studio.color[0]}, ${studio.color[1]})`, textDecoration: "none" }}>Visit {studio.name} ↗</a>
+          <a href={studio.siteUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: 10, fontSize: 12, fontWeight: 700, padding: "8px 14px", borderRadius: 10, color: "#fff", background: `linear-gradient(135deg, ${studio.color[0]}, ${studio.color[1]})`, textDecoration: "none" }}>Visit {studio.name} <GlExternalLink aria-hidden="true" /></a>
         </div>
 
         {/* Sub-tabs: buildings */}
@@ -120,7 +121,7 @@ export const StudiosScreen = memo(function StudiosScreen({
                     when price is an actual dollar figure; otherwise show it as-is. */}
                 <div style={{ fontSize: 11, fontWeight: 700, color: "var(--gold)", marginTop: 3 }}>{s.price.startsWith("$") ? `${s.price}/hr` : s.price}</div>
               </div>
-              <a href={`${studio.siteUrl.replace(/\/$/, "")}`} target="_blank" rel="noopener noreferrer" onClick={() => apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "track-event", name: "studio_book_click", props: { studio: studio.id, space: s.id } }) }).catch(() => {})} style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 700, padding: "8px 12px", borderRadius: 10, color: "#fff", background: `linear-gradient(135deg, ${studio.color[0]}, ${studio.color[1]})`, textDecoration: "none", whiteSpace: "nowrap" }}>Book ↗</a>
+              <a href={`${studio.siteUrl.replace(/\/$/, "")}`} target="_blank" rel="noopener noreferrer" onClick={() => apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "track-event", name: "studio_book_click", props: { studio: studio.id, space: s.id } }) }).catch(() => {})} style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 700, padding: "8px 12px", borderRadius: 10, color: "#fff", background: `linear-gradient(135deg, ${studio.color[0]}, ${studio.color[1]})`, textDecoration: "none", whiteSpace: "nowrap" }}>Book <GlExternalLink aria-hidden="true" /></a>
             </div>
           ))}
         </div>

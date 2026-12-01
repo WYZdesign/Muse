@@ -3,7 +3,7 @@
 // Privacy policy modal.
 
 
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import { SUPPORT_EMAIL } from "../page-constants";
 import type { MuseModalsProps } from "./types";
 

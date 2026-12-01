@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getGuidelinesUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "Community Guidelines — Musa by WYZ",
   description: "Musa by WYZ community guidelines: be respectful, be real, be safe. Our rules for a thriving creative network.",
@@ -36,7 +37,7 @@ export default function GuidelinesPage() {
           ))}
         </div>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

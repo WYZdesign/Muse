@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 export type CheckinData = {
   id: string;
   checkin_type: string;
@@ -128,7 +129,7 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="🛡️" /> Safety Center</h2>
-          <button onClick={onClose} aria-label="Close" title="Close" style={{ width: 44, height: 44, background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -8px 0 0" }}>✕</button>
+          <button onClick={onClose} aria-label="Close" title="Close" style={{ width: 44, height: 44, background: "none", border: "none", color: "var(--text2)", fontSize: 20, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", margin: "-8px -8px 0 0" }}><GlX aria-hidden="true" /></button>
         </div>
 
         {/* Tabs */}
@@ -173,7 +174,7 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
                     Cancel Shoot
                   </button>
                   <button onClick={() => handleConfirm(c.id)} disabled={loading} style={{ flex: 1, padding: "8px 0", borderRadius: 8, background: "linear-gradient(135deg, #4ecdc4, #2ecc71)", border: "none", color: "#0a0612", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
-                    ✓ Confirm All Good
+                    Confirm All Good
                   </button>
                 </div>
               </div>
@@ -304,7 +305,7 @@ export default function SafetyCheckinModal({ checkins, safetyProfile, onRespond,
                 <div style={{ fontSize: 13, fontWeight: 700, color: "var(--gold)", marginBottom: 8 }}>Moderation Strikes</div>
                 {strikes.length === 0 && (
                   <div style={{ padding: 12, background: "var(--surface)", borderRadius: 8, fontSize: 12, color: "var(--text2)", marginBottom: 16 }}>
-                    ✓ No strikes — your account is in good standing.
+                    No strikes — your account is in good standing.
                   </div>
                 )}
                 {strikes.map(s => (

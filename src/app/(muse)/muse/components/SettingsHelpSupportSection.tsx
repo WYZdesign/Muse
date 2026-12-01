@@ -5,7 +5,7 @@
 "use client";
 
 import { useState } from "react";
-import { FiAlertTriangle, FiDownload, FiHelpCircle } from "react-icons/fi";
+import { FiAlertTriangle, FiDownload, FiHelpCircle } from "@/components/icons/muse-icons";
 import { STRINGS } from "@/lib/strings";
 import { clearAllPageTourFlags } from "./pageTourContent";
 import type { Screen } from "./types";
@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   { q: "How does matching work?", a: "Swipe right on creators you'd like to connect with. If they swipe right back, it's a connection! You can then message each other." },
   { q: "What are Quests?", a: "Quests are small challenges that reward you for using Musa — like swiping on profiles, posting, or messaging someone. They refresh daily, weekly and monthly. Finishing one earns XP plus a reward such as free likes or a profile boost. Open Quests (Menu → Quests, or Settings → Rewards → Quests) to see your progress and claim anything that’s ready." },
   { q: "How do I upgrade to Premium?", a: "Go to Settings → Payments & Subscription → Subscription to see plan options." },
-  { q: "How do I report someone?", a: "Tap the ⚑ Report button on any feed or forum post, the ••• menu on a match, or Report inside a chat conversation. Choose a reason and we'll review it — track your reports in Menu → Your Activity → Reports." },
+  { q: "How do I report someone?", a: "Tap the Report button on any feed or forum post, the ••• menu on a match, or Report inside a chat conversation. Choose a reason and we'll review it — track your reports in Menu → Your Activity → Reports." },
   { q: "How do I delete my account?", a: "Go to Settings → Legal → Delete Account. Access is removed immediately and your account data is permanently deleted after 30 days, except records required for legal, safety, fraud, dispute, or recordkeeping obligations; see the Privacy Policy for details." },
 ];
 

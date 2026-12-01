@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { getProfileShareUrl } from "@/lib/urls";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowLeft as GlArrowLeft, FiCheck as GlCheck } from "@/components/icons/muse-icons";
 export const dynamic = "force-dynamic";
 
 /** A muse_profiles row as selected for the public profile page. */
@@ -55,12 +56,12 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div style={{minHeight:"100vh",background:"linear-gradient(160deg,#0a0612,#1a0a2e)",color:"#fff",fontFamily:"'Inter',system-ui,sans-serif",padding:24,maxWidth:640,margin:"0 auto"}}>
-      <Link href="/muse" style={{color:"#FFD700",textDecoration:"none",fontSize:14}}>← Back to Musa by WYZ</Link>
+      <Link href="/muse" style={{color:"#FFD700",textDecoration:"none",fontSize:14}}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</Link>
       <div style={{display:"flex",gap:18,alignItems:"center",marginTop:20}}>
         {p.avatar ? <Image src={p.avatar} alt={p.name} width={96} height={96} style={{width:96,height:96,borderRadius:24,objectFit:"cover",border:"2px solid rgba(255,215,0,0.3)"}} /> : null}
         <div>
           <h1 style={{fontFamily:"'Playfair Display',serif",fontStyle:"italic",fontSize:30,margin:0}}>
-            {p.name} {p.verified ? "✔" : ""}
+            {p.name} {p.verified ? <><GlCheck aria-hidden="true" /></> : ""}
           </h1>
           <div style={{color:"#FFB5C2",fontWeight:600}}>{p.type}</div>
           {p.loc ? <div style={{color:"#aaa",fontSize:13}}><EmojiIcon e="📍" /> {p.loc}</div> : null}

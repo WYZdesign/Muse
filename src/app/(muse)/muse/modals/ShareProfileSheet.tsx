@@ -3,7 +3,7 @@
 // Shareable profile invite sheet.
 
 
-import { FiLink, FiTwitter, FiInstagram } from "react-icons/fi";
+import { FiLink, FiTwitter, FiInstagram } from "@/components/icons/muse-icons";
 import { STRINGS } from "@/lib/strings";
 import { getProfileShareUrl } from "@/lib/urls";
 import type { MuseModalsProps } from "./types";

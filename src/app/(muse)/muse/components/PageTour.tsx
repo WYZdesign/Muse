@@ -4,7 +4,7 @@
 
 
 import React, { useEffect, useRef, useState } from "react";
-import { FiX, FiArrowRight, FiArrowLeft } from "react-icons/fi";
+import { FiX, FiArrowRight, FiArrowLeft } from "@/components/icons/muse-icons";
 import FocusTrap from "./FocusTrap";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 

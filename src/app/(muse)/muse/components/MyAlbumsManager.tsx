@@ -4,7 +4,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import Image from "next/image";
-import { FiPlus, FiLock, FiGlobe, FiUsers, FiTrash2, FiX, FiStar } from "react-icons/fi";
+import { FiPlus, FiLock, FiGlobe, FiUsers, FiTrash2, FiX, FiStar } from "@/components/icons/muse-icons";
 import { authFetch } from "../lib/api";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";

@@ -5,7 +5,7 @@ import React from "react";
 import {
   FiCompass, FiUsers, FiZap, FiStar, FiCamera, FiCalendar,
   FiBriefcase, FiMessageCircle, FiSend, FiClock, FiHome,
-} from "react-icons/fi";
+} from "@/components/icons/muse-icons";
 import { safeRemoveItem } from "../lib/safe-storage";
 import type { PageTourSlide } from "./PageTour";
 

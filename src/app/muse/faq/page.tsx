@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 const faqs = [
   { q: "When does Musa by WYZ launch?", a: "Musa is currently in development. We're targeting a beta launch in 2026. Sign up on the landing page to get early access." },
   { q: "How does verification work?", a: "We use Stripe Identity for age verification and government ID checks. Creators must verify before engaging in paid work or collaborations." },
@@ -50,7 +51,7 @@ export default function FAQPage() {
           </div>
         ))}
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

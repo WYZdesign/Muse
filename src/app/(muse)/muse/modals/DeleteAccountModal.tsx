@@ -3,7 +3,7 @@
 // Account deletion confirmation flow modal.
 
 
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import { STRINGS } from "@/lib/strings";
 import { safeRemoveItem } from "../lib/safe-storage";
 import type { MuseModalsProps } from "./types";

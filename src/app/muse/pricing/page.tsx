@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getMuseUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 const PRICING_DESCRIPTION = "Musa by WYZ pricing: a free tier forever, Musa Pro at $9.99/month ($79.99/year), and Musa Studio at $29.99/month for hiring teams. Founding members get lifetime Pro free.";
 
 export const metadata: Metadata = {
@@ -90,7 +91,7 @@ export default function PricingPage() {
           <a href="/muse/landing#join" style={{ display: "inline-block", padding: "14px 36px", borderRadius: 999, background: "#ffd700", color: "#000", fontWeight: 700, fontSize: 15, textDecoration: "none" }}>Join the Waitlist</a>
         </div>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 24, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 24, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

@@ -5,7 +5,7 @@
 
 import React, { memo, useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { FiArrowLeft, FiImage, FiX, FiFlag, FiSend, FiMic, FiVideo, FiSquare } from "react-icons/fi";
+import { FiArrowLeft, FiImage, FiX, FiFlag, FiSend, FiMic, FiVideo, FiSquare } from "@/components/icons/muse-icons";
 import { useRecorder } from "../hooks/useRecorder";
 import { ensureDeviceTiltActive, getDeviceTilt } from "../hooks/useDeviceTilt";
 import Nav from "../components/Nav";
@@ -19,6 +19,7 @@ import { BadgeInfoModal, type BadgeInfo } from "../components/badgeInfo";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiSpark as GlSpark, FiX as GlX } from "@/components/icons/muse-icons";
 export interface FeedScreenProps {
   screen: Screen;
   showScreen: (s: Screen) => void;
@@ -496,7 +497,7 @@ export const FeedScreen = memo(function FeedScreen({ screen, currentUser, feedFi
                   <div>
                     <div style={{ fontSize: 15, fontWeight: 700, display: "flex", alignItems: "center", gap: 5 }}>
                       {post.author}
-                      {post.authorVerified && <span className="card-verified-mark" style={{ fontSize: 12 }} title="Identity verified">✓</span>}
+                      {post.authorVerified && <span className="card-verified-mark" style={{ fontSize: 12 }} title="Identity verified"><GlCheck aria-hidden="true" /></span>}
                     </div>
                     <div style={{ fontSize: 11, color: "var(--muted)" }}>{post.time}</div>
                   </div>
@@ -560,7 +561,7 @@ export const FeedScreen = memo(function FeedScreen({ screen, currentUser, feedFi
                   {/* Equal flex:1 + minWidth:0 on all three (was 1.25/1.25/0.9 with
                       Report flexShrink:0) — uneven ratios could overflow the card's
                       rounded edge and clip Report. */}
-                  <button className={"feed-action-btn" + (post.liked ? " liked-pop" : "")} style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: post.liked ? "var(--gold)" : "var(--muted)", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={() => { if (demo) { showToast("Likes are unavailable in this demo."); return; } const newLiked = !post.liked; const isStatic = feedPostsStatic.some(p => p.id === post.id); if (isStatic) { setFeedPostsStatic(prev => prev.map(p => p.id === post.id ? ({ ...p, liked: newLiked }) : p)); return; } updateFeedPostState(post.id, p => ({ ...p, liked: newLiked })); apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "like-feed-post", postId: post.id, liked: newLiked }) }).then(r => { if (!r.ok) throw new Error("failed"); }).catch(() => { updateFeedPostState(post.id, p => ({ ...p, liked: !newLiked })); showToast("Failed to update like"); }); }}>✦ {post.likes + (post.liked ? 1 : 0)}</button>
+                  <button className={"feed-action-btn" + (post.liked ? " liked-pop" : "")} style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: post.liked ? "var(--gold)" : "var(--muted)", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={() => { if (demo) { showToast("Likes are unavailable in this demo."); return; } const newLiked = !post.liked; const isStatic = feedPostsStatic.some(p => p.id === post.id); if (isStatic) { setFeedPostsStatic(prev => prev.map(p => p.id === post.id ? ({ ...p, liked: newLiked }) : p)); return; } updateFeedPostState(post.id, p => ({ ...p, liked: newLiked })); apiFetch("/api/muse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "like-feed-post", postId: post.id, liked: newLiked }) }).then(r => { if (!r.ok) throw new Error("failed"); }).catch(() => { updateFeedPostState(post.id, p => ({ ...p, liked: !newLiked })); showToast("Failed to update like"); }); }}><GlSpark aria-hidden="true" /> {post.likes + (post.liked ? 1 : 0)}</button>
                   <button className="feed-action-btn" style={{ flex: 1, minWidth: 0, height: 44, background: "transparent", border: "none", color: "var(--text2)", cursor: "pointer", fontSize: 12.5, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, padding: "0 4px", transition: "all .2s ease", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} onClick={() => {
                     // Tapping Comment always gives a visible result: expand the
                     // inline reply composer AND open the full post detail (which
@@ -667,7 +668,7 @@ export const FeedScreen = memo(function FeedScreen({ screen, currentUser, feedFi
                 return (
                   <div style={{ display: "flex", gap: 18, padding: "10px 0", borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)", marginBottom: 14, fontSize: 13, color: "var(--muted)", flexWrap: "wrap" }}>
                     <span title="Views" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><EmojiIcon e="👁" /> {dFmt(dViews)} views</span>
-                    <span>✦ {dp.likes + (dp.liked ? 1 : 0)} likes</span>
+                    <span><GlSpark aria-hidden="true" /> {dp.likes + (dp.liked ? 1 : 0)} likes</span>
                     <span><EmojiIcon e="💬" /> {dp.comments} replies</span>
                     <span style={{ color: dEng > 0 ? "var(--gold)" : "var(--muted)", fontWeight: dEng > 0 ? 700 : 400 }} title="Engagement: likes + comments×2 + shares×3"><EmojiIcon e="⚡" /> {dFmt(dEng)} engagement</span>
                   </div>
@@ -731,7 +732,7 @@ export const FeedScreen = memo(function FeedScreen({ screen, currentUser, feedFi
           )}
           {/* Top bar */}
           <div style={{ position: "absolute", top: "calc(14px + env(safe-area-inset-top,0px))", left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 18px" }}>
-            <button onClick={closeCamera} aria-label="Close camera" style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "1px solid rgba(255,255,255,0.2)", color: "var(--text)", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={closeCamera} aria-label="Close camera" style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(0,0,0,0.55)", border: "1px solid rgba(255,255,255,0.2)", color: "var(--text)", fontSize: 17, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><GlX aria-hidden="true" /></button>
             <div style={{ display: "flex", background: "rgba(0,0,0,0.55)", borderRadius: 999, padding: 3, border: "1px solid rgba(255,255,255,0.15)" }}>
               {(["photo", "video"] as const).map(m => (
                 <button key={m} disabled={recording} onClick={() => setCamMode(m)} style={{ padding: "7px 16px", borderRadius: 999, border: "none", background: camMode === m ? "var(--gold)" : "transparent", color: camMode === m ? "var(--text)" : "rgba(255,255,255,0.8)", fontWeight: 700, fontSize: 12, cursor: recording ? "default" : "pointer", textTransform: "capitalize" }}>{m}</button>

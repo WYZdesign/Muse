@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { authFetch } from "@/app/(muse)/muse/lib/api";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowRight as GlArrowRight } from "@/components/icons/muse-icons";
 type AnalyticsData = {
   totals: { users: number; matches: number; albums: number };
   signupsByDay: Record<string, number>;
@@ -172,7 +173,7 @@ export default function AdminDashboard() {
         {status === "unauthenticated" && (
           <div style={box}>
             <p>You need to be signed in as an admin to view this page.</p>
-            <a href="/muse" style={{ color: "#ffd700" }}>Go to Musa and sign in →</a>
+            <a href="/muse" style={{ color: "#ffd700" }}>Go to Musa and sign in <GlArrowRight aria-hidden="true" /></a>
           </div>
         )}
         {status === "forbidden" && (

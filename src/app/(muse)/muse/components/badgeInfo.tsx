@@ -10,7 +10,7 @@
 // not just Discover's swipe cards — can wire the same tap → detail-popover
 // behavior instead of rendering a dead, non-interactive pill.
 import React from "react";
-import { FiX } from "react-icons/fi";
+import { FiX } from "@/components/icons/muse-icons";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 

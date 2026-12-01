@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowLeft as GlArrowLeft, FiArrowRight as GlArrowRight, FiX as GlX } from "@/components/icons/muse-icons";
 export type Prompt = {
   id: string;
   category: string;
@@ -71,7 +72,7 @@ export default function PromptBankModal({ prompts, responses, onSaveResponse, on
       <div style={{ background: "var(--card-bg)", border: "1px solid var(--border-subtle)", borderRadius: 20, padding: 28, maxWidth: 520, width: "90%", maxHeight: "85vh", overflowY: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: "var(--gold)" }}><EmojiIcon e="✨" /> Profile Prompts</h2>
-          <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--muted)", fontSize: 20, cursor: "pointer" }}>✕</button>
+          <button onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", color: "var(--muted)", fontSize: 20, cursor: "pointer" }}><GlX aria-hidden="true" /></button>
         </div>
 
         {/* Progress bar */}
@@ -104,7 +105,7 @@ export default function PromptBankModal({ prompts, responses, onSaveResponse, on
             {/* Existing response */}
             {existingResponse && (
               <div style={{ padding: 10, background: "rgba(78,205,196,0.08)", borderRadius: 8, marginBottom: 12, fontSize: 12, color: "var(--mint)" }}>
-                ✓ Your answer: {existingResponse.response_text || existingResponse.response_choices?.join(", ") || "—"}
+                Your answer: {existingResponse.response_text || existingResponse.response_choices?.join(", ") || "—"}
               </div>
             )}
 
@@ -127,10 +128,10 @@ export default function PromptBankModal({ prompts, responses, onSaveResponse, on
 
             {/* Navigation */}
             <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-              <button onClick={() => setCurrentIdx(i => Math.max(0, i - 1))} disabled={currentIdx === 0} style={{ padding: "10px 16px", borderRadius: 10, background: "var(--surface-hover)", border: "none", color: "var(--text)", fontSize: 13, cursor: currentIdx === 0 ? "default" : "pointer", opacity: currentIdx === 0 ? 0.4 : 1 }}>← Prev</button>
+              <button onClick={() => setCurrentIdx(i => Math.max(0, i - 1))} disabled={currentIdx === 0} style={{ padding: "10px 16px", borderRadius: 10, background: "var(--surface-hover)", border: "none", color: "var(--text)", fontSize: 13, cursor: currentIdx === 0 ? "default" : "pointer", opacity: currentIdx === 0 ? 0.4 : 1 }}><GlArrowLeft aria-hidden="true" /> Prev</button>
               <div style={{ flex: 1 }} />
               <button onClick={handleSave} disabled={loading} style={{ padding: "10px 24px", borderRadius: 10, background: "linear-gradient(135deg, var(--gold), var(--amber))", border: "none", color: "var(--bg)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-                {loading ? "Saving..." : currentIdx < filtered.length - 1 ? "Save & Next →" : "Save"}
+                {loading ? "Saving..." : currentIdx < filtered.length - 1 ? <>{"Save & Next "}<GlArrowRight aria-hidden="true" /></> : "Save"}
               </button>
             </div>
 

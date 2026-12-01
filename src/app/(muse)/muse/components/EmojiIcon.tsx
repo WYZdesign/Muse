@@ -16,7 +16,7 @@ import {
   FiPackage, FiRefreshCw, FiClock, FiMonitor, FiRadio, FiUserCheck, FiThumbsUp, FiCircle,
   FiVolume2, FiSmile, FiCornerUpLeft, FiHash, FiKey, FiLayers, FiSliders, FiSend, FiTool,
   FiCoffee, FiNavigation, FiPlay, FiSunrise, FiSlash, FiXCircle,
-} from "react-icons/fi";
+} from "@/components/icons/muse-icons";
 
 const MAP: Record<string, IconType> = {
   "📍": FiMapPin, "⚡": FiZap, "⭐": FiStar, "🌟": FiStar, "💫": FiStar, "✨": FiStar, "🏅": FiAward, "🏆": FiAward,

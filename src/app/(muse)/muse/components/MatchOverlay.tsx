@@ -1,7 +1,7 @@
 /** Full-screen celebration shown when a new match is created. */
 import type { CSSProperties, PointerEvent, SyntheticEvent } from "react";
 import Image from "next/image";
-import { FiX } from "react-icons/fi";
+import { FiX } from "@/components/icons/muse-icons";
 import type { Match } from "./types";
 import type { MatchVariant } from "../page-constants";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";

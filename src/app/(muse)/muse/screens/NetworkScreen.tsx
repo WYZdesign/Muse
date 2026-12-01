@@ -5,7 +5,7 @@ import React, { useState, useMemo, useEffect, useCallback, memo } from "react";
 import { createPortal } from "react-dom";
 import { createSpatialScene } from "../hooks/useDeviceTilt";
 import { useFocusTrap } from "../hooks/useFocusTrap";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import type { Screen, Match, Professional } from "../components/types";
 import { FORUM_POSTS } from "../components/types";
 import { toProfessionalRow } from "../components/professionalSearch";

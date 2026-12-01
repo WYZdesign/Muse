@@ -3,10 +3,11 @@
 "use client";
 
 import { forwardRef } from "react";
-import { FiArrowLeft, FiShare2, FiFlag } from "react-icons/fi";
+import { FiArrowLeft, FiShare2, FiFlag } from "@/components/icons/muse-icons";
 import type { NetworkForumPost, ThreadReply, ThreadReplyNode } from "../page-models";
 import type { BadgeInfo } from "./badgeInfo";
 
+import { FiChevronDown as GlChevronDown, FiChevronUp as GlChevronUp, FiX as GlX } from "@/components/icons/muse-icons";
 export interface NetworkThreadModalProps {
   threadPost: NetworkForumPost;
   threadReplies: Record<string, ThreadReply[]>;
@@ -65,9 +66,9 @@ export const NetworkThreadModal = forwardRef<HTMLDivElement, NetworkThreadModalP
             </div>
             <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text2)" }}>{node.author}</span>
             <div style={{ display: "flex", alignItems: "center", gap: 4, marginLeft: "auto" }}>
-              <button aria-label="Upvote" style={{ background: "none", border: "none", color: cv === "up" ? "#FFD700" : "var(--muted)", cursor: "pointer", fontSize: 12, padding: 0 }} onClick={() => setCommentVotes((p) => ({ ...p, [cvKey]: p[cvKey] === "up" ? null : "up" }))}>▲</button>
+              <button aria-label="Upvote" style={{ background: "none", border: "none", color: cv === "up" ? "#FFD700" : "var(--muted)", cursor: "pointer", fontSize: 12, padding: 0 }} onClick={() => setCommentVotes((p) => ({ ...p, [cvKey]: p[cvKey] === "up" ? null : "up" }))}><GlChevronUp aria-hidden="true" /></button>
               <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text)" }}>{cv === "up" ? 1 : cv === "down" ? -1 : 0}</span>
-              <button aria-label="Downvote" style={{ background: "none", border: "none", color: cv === "down" ? "#ff6b6b" : "var(--muted)", cursor: "pointer", fontSize: 12, padding: 0 }} onClick={() => setCommentVotes((p) => ({ ...p, [cvKey]: p[cvKey] === "down" ? null : "down" }))}>▼</button>
+              <button aria-label="Downvote" style={{ background: "none", border: "none", color: cv === "down" ? "#ff6b6b" : "var(--muted)", cursor: "pointer", fontSize: 12, padding: 0 }} onClick={() => setCommentVotes((p) => ({ ...p, [cvKey]: p[cvKey] === "down" ? null : "down" }))}><GlChevronDown aria-hidden="true" /></button>
             </div>
           </div>
           <div style={{ fontSize: 13, color: "var(--text)", lineHeight: 1.5, marginBottom: 6 }}>{node.text}</div>
@@ -101,9 +102,9 @@ export const NetworkThreadModal = forwardRef<HTMLDivElement, NetworkThreadModalP
         {/* FULL POST */}
         <div style={{ display: "flex", gap: 14, marginBottom: 14 }}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, minWidth: 40, paddingTop: 2 }}>
-            <button style={{ background: "none", border: "none", color: votedPosts[threadPost.id] === "up" ? "#FFD700" : "var(--muted)", cursor: "pointer", fontSize: 20, padding: 0 }} onClick={() => onVote(threadPost.id, "up")}>▲</button>
+            <button style={{ background: "none", border: "none", color: votedPosts[threadPost.id] === "up" ? "#FFD700" : "var(--muted)", cursor: "pointer", fontSize: 20, padding: 0 }} onClick={() => onVote(threadPost.id, "up")}><GlChevronUp aria-hidden="true" /></button>
             <span style={{ fontSize: 15, fontWeight: 800, color: "var(--text)" }}>{threadPost.votes}</span>
-            <button style={{ background: "none", border: "none", color: votedPosts[threadPost.id] === "down" ? "#ff6b6b" : "var(--muted)", cursor: "pointer", fontSize: 20, padding: 0 }} onClick={() => onVote(threadPost.id, "down")}>▼</button>
+            <button style={{ background: "none", border: "none", color: votedPosts[threadPost.id] === "down" ? "#ff6b6b" : "var(--muted)", cursor: "pointer", fontSize: 20, padding: 0 }} onClick={() => onVote(threadPost.id, "down")}><GlChevronDown aria-hidden="true" /></button>
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             {threadPost.cat && (
@@ -148,7 +149,7 @@ export const NetworkThreadModal = forwardRef<HTMLDivElement, NetworkThreadModalP
           {replyTo && (
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(255,215,0,0.08)", border: "1px solid rgba(255,215,0,0.2)", borderRadius: 8, padding: "6px 10px", marginBottom: 8 }}>
               <span style={{ fontSize: 11, color: "var(--gold)" }}>Replying to @{replyTo}</span>
-              <button aria-label="Cancel reply" style={{ background: "none", border: "none", color: "var(--text2)", cursor: "pointer", fontSize: 12 }} onClick={() => { setReplyTo(null); setReplyToId(null); }}>✕</button>
+              <button aria-label="Cancel reply" style={{ background: "none", border: "none", color: "var(--text2)", cursor: "pointer", fontSize: 12 }} onClick={() => { setReplyTo(null); setReplyToId(null); }}><GlX aria-hidden="true" /></button>
             </div>
           )}
           <input

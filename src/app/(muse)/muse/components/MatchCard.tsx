@@ -12,6 +12,7 @@ import type { Match, Screen } from "./types";
 import type { ViewProfile } from "../page-models";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiSpark as GlSpark } from "@/components/icons/muse-icons";
 const roleBadgeText = (role: string) => role === "muse" ? "Musa" : role === "industry" ? "Industry" : "Creative";
 
 export interface MatchCardProps {
@@ -187,7 +188,7 @@ const MatchCard = memo(function MatchCard({ m, view, isNew, actions }: MatchCard
       <div className="match-info" style={isList ? { marginLeft: 14, textAlign: "left" } : undefined}>
         <div className="match-name" style={{ display: "flex", alignItems: "center", gap: 5, minWidth: 0, ...(isList ? { fontSize: 15, lineHeight: 1.2 } : {}) }}>
           <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.name}</span>
-          {m.verified && <button type="button" className="card-verified-mark" style={{ fontSize: 13, flexShrink: 0 }} title="Identity verified" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: "Verified", desc: "Identity verified by Musa by WYZ — we confirmed this member's government ID and professional credentials.", icon: "✓", color: "#FFD700" }); }}>✓</button>}
+          {m.verified && <button type="button" className="card-verified-mark" style={{ fontSize: 13, flexShrink: 0 }} title="Identity verified" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: "Verified", desc: "Identity verified by Musa by WYZ — we confirmed this member's government ID and professional credentials.", icon: "✓", color: "#FFD700" }); }}><GlCheck aria-hidden="true" /></button>}
           {/* Role badge */}
           <span style={{ fontSize: 9, fontWeight: 700, padding: "2px 6px", borderRadius: 99, background: isMuse ? "rgba(255,215,0,0.12)" : "rgba(138,43,226,0.12)", border: `1px solid ${isMuse ? "rgba(255,215,0,0.25)" : "rgba(138,43,226,0.25)"}`, color: isMuse ? "var(--gold)" : "#b388ff", whiteSpace: "nowrap", flexShrink: 0 }}>
             {roleBadgeText(matchRole)}
@@ -229,7 +230,7 @@ const MatchCard = memo(function MatchCard({ m, view, isNew, actions }: MatchCard
           // of traits don't sprawl to multiple wrapped rows or overhang.
           (() => {
             const items: React.ReactNode[] = [];
-            if (m.zodiac) items.push(<button key="z" className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.zodiac} — ${ZODIAC_FULL[m.zodiac!]?.tag || ""}`, desc: ZODIAC_FULL[m.zodiac!]?.desc || "", icon: ZODIAC_GLYPH[m.zodiac!] || "✦", color: "#D4A5FF" }); }} style={{ cursor: "pointer" }}>{ZODIAC_GLYPH[m.zodiac!] || "✦"} {m.zodiac}</button>);
+            if (m.zodiac) items.push(<button key="z" className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.zodiac} — ${ZODIAC_FULL[m.zodiac!]?.tag || ""}`, desc: ZODIAC_FULL[m.zodiac!]?.desc || "", icon: ZODIAC_GLYPH[m.zodiac!] || "✦", color: "#D4A5FF" }); }} style={{ cursor: "pointer" }}>{ZODIAC_GLYPH[m.zodiac!] || <><GlSpark aria-hidden="true" /></>} {m.zodiac}</button>);
             if (m.mbti) items.push(<button key="m" className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.mbti} — ${MBTI_FULL[m.mbti!]?.tag || ""}`, desc: MBTI_FULL[m.mbti!]?.desc || "", icon: <MbtiIcon code={m.mbti!} size={20} />, color: "#FFD700" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}><MbtiIcon code={m.mbti!} size={11} /> {m.mbti}</button>);
             if (m.lifePath) items.push(<button key="lp" className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `Life Path ${m.lifePath}`, desc: LIFE_PATH_FULL[String(m.lifePath)] || "", icon: <LifePathIcon n={Number(m.lifePath)} size={20} />, color: "#98FB98" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}><LifePathIcon n={Number(m.lifePath)} size={11} /> LP {m.lifePath}</button>);
             (m.skills || []).forEach((s: string) => items.push(<span key={"s-" + s} className="match-badge">{s}</span>));
@@ -245,7 +246,7 @@ const MatchCard = memo(function MatchCard({ m, view, isNew, actions }: MatchCard
         )}
         {!isList && (
           <div className="match-badges">
-            {m.zodiac && <button className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.zodiac} — ${ZODIAC_FULL[m.zodiac!]?.tag || ""}`, desc: ZODIAC_FULL[m.zodiac!]?.desc || "", icon: ZODIAC_GLYPH[m.zodiac!] || "✦", color: "#D4A5FF" }); }} style={{ cursor: "pointer" }}>{ZODIAC_GLYPH[m.zodiac!] || "✦"} {m.zodiac}</button>}
+            {m.zodiac && <button className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.zodiac} — ${ZODIAC_FULL[m.zodiac!]?.tag || ""}`, desc: ZODIAC_FULL[m.zodiac!]?.desc || "", icon: ZODIAC_GLYPH[m.zodiac!] || "✦", color: "#D4A5FF" }); }} style={{ cursor: "pointer" }}>{ZODIAC_GLYPH[m.zodiac!] || <><GlSpark aria-hidden="true" /></>} {m.zodiac}</button>}
             {m.mbti && <button className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `${m.mbti} — ${MBTI_FULL[m.mbti!]?.tag || ""}`, desc: MBTI_FULL[m.mbti!]?.desc || "", icon: <MbtiIcon code={m.mbti!} size={20} />, color: "#FFD700" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}><MbtiIcon code={m.mbti!} size={11} /> {m.mbti}</button>}
             {m.lifePath && <button className="match-badge" onClick={(e) => { e.stopPropagation(); setBadgeInfo({ name: `Life Path ${m.lifePath}`, desc: LIFE_PATH_FULL[String(m.lifePath)] || "", icon: <LifePathIcon n={Number(m.lifePath)} size={20} />, color: "#98FB98" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 4, cursor: "pointer" }}><LifePathIcon n={Number(m.lifePath)} size={11} /> LP {m.lifePath}</button>}
             {(m.skills || []).slice(0, 2).map((s: string) => <span key={s} className="match-badge">{s}</span>)}

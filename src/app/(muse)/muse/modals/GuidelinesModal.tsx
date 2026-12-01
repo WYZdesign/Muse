@@ -3,7 +3,7 @@
 // Community guidelines modal.
 
 
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import type { MuseModalsProps } from "./types";
 
 type Props = Pick<MuseModalsProps, "showGuidelines" | "setShowGuidelines" | "guidelinesTrap">;

@@ -6,6 +6,7 @@
 import React, { memo, useState } from "react";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowRight as GlArrowRight, FiX as GlX } from "@/components/icons/muse-icons";
 export interface FdStudio {
   id: string;
   name: string;
@@ -161,7 +162,7 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
           </div>
         </div>
         {open !== null && (
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#F48FB1", cursor: "pointer" }} onClick={() => setOpen(null)}>Close ✕</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#F48FB1", cursor: "pointer" }} onClick={() => setOpen(null)}>Close <GlX aria-hidden="true" /></div>
         )}
       </div>
 
@@ -220,7 +221,7 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
                       whiteSpace: "nowrap",
                     }}
                   >
-                    Book →
+                    Book <GlArrowRight aria-hidden="true" />
                   </a>
                 </div>
               ))}
@@ -292,21 +293,21 @@ export const FdStudioWidget = memo(function FdStudioWidget({ apiFetch }: FdStudi
           <Section icon="🧾" title="Fees & fine print" details>
             <LI><b>5%</b> card fee · <b>4%</b> PayPal fee — or pay <b>Venmo @FD-Studios</b>.</LI>
             <LI>Flat <b>$7.50</b> utilities/services charge per booking (only once per package).</LI>
-            <LI>Exiting past your finish time → <b>$75 late exit fee</b>.</LI>
-            <LI>Major cleaning needed after your session → fee <b>from $150</b>.</LI>
+            <LI>Exiting past your finish time <GlArrowRight aria-hidden="true" /> <b>$75 late exit fee</b>.</LI>
+            <LI>Major cleaning needed after your session <GlArrowRight aria-hidden="true" /> fee <b>from $150</b>.</LI>
             <LI>Group size: <b>10 people</b> included; <b>$5 per extra person</b>.</LI>
             <LI>Overnight bookings past 11 PM need a <b>$525 refundable deposit</b>.</LI>
           </Section>
           <Section icon="↩️" title="Cancellation & refunds" details>
-            <LI>Cancel <b>48+ hrs</b> ahead → <b>full refund</b>.</LI>
-            <LI><b>24–48 hrs</b> → <b>50%</b> refund.</LI>
-            <LI>Under <b>24 hrs</b> → <b>non-refundable</b>.</LI>
+            <LI>Cancel <b>48+ hrs</b> ahead <GlArrowRight aria-hidden="true" /> <b>full refund</b>.</LI>
+            <LI><b>24–48 hrs</b> <GlArrowRight aria-hidden="true" /> <b>50%</b> refund.</LI>
+            <LI>Under <b>24 hrs</b> <GlArrowRight aria-hidden="true" /> <b>non-refundable</b>.</LI>
             <LI>No refund once the rental starts, except if the studio is unsuitable and you notify FD and leave within the first <b>15 min</b>.</LI>
           </Section>
           <Section icon="⚠️" title="House rules" details>
             <LI>Leave the studio as you found it. Clean up food/refreshments (fine for keeping some in-studio). <b>No alcohol</b>.</LI>
             <LI>No smoking; no fireworks/pyrotechnics; no firearms, explosives, or live ammo; no combustibles/fire without permits.</LI>
-            <LI><b>Alcohol or drugs → $500 fine</b> per incident. No one who’s drunk/under the influence is admitted.</LI>
+            <LI><b>Alcohol or drugs <GlArrowRight aria-hidden="true" /> $500 fine</b> per incident. No one who’s drunk/under the influence is admitted.</LI>
             <LI>Hard-to-clean materials (confetti, milk, flour, powder, fake blood, wax, body oil) need <b>advance approval + refundable deposit</b>.</LI>
             <LI>Pets allowed with prior consent (pet waiver). Music at reasonable levels — studios are <b>not soundproof</b>.</LI>
           </Section>

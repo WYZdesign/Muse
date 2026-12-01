@@ -3,7 +3,7 @@
 // Block-user confirmation modal.
 
 
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import { STRINGS } from "@/lib/strings";
 import type { MuseModalsProps } from "./types";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";

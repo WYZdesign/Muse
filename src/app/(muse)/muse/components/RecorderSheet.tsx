@@ -2,7 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiX, FiSquare, FiSend, FiRefreshCw } from "react-icons/fi";
+import { FiX, FiSquare, FiSend, FiRefreshCw } from "@/components/icons/muse-icons";
 import { authFetch } from "../lib/auth-client";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";

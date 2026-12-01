@@ -4,7 +4,7 @@
 
 
 import React, { memo, useState, useEffect } from "react";
-import { FiArrowLeft } from "react-icons/fi";
+import { FiArrowLeft } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import type { Screen } from "../components/types";
 import { TIERS, TIERS_BY_SIDE } from "../components/types";
@@ -13,6 +13,7 @@ import { viewerSideOf } from "@/lib/role";
 import { startSubscriptionCheckout, startBoostCheckout } from "../lib/api";
 import { safeSetItem } from "../lib/safe-storage";
 
+import { FiCheck as GlCheck, FiSpark as GlSpark } from "@/components/icons/muse-icons";
 export interface SubscriptionScreenProps {
   screen: Screen;
   currentUser: CurrentUser;
@@ -129,7 +130,7 @@ export const SubscriptionScreen = memo(function SubscriptionScreen({
             }}>Apply</button>
           </div>
           {promoApplied && (
-            <div style={{ padding: "8px 14px", marginBottom: 12, borderRadius: 12, background: "rgba(76,221,136,0.12)", border: "1px solid rgba(76,221,136,0.3)", fontSize: 12, fontWeight: 700, color: "#4cdd88" }}>✓ MUSEBETA applied — you won't be charged</div>
+            <div style={{ padding: "8px 14px", marginBottom: 12, borderRadius: 12, background: "rgba(76,221,136,0.12)", border: "1px solid rgba(76,221,136,0.3)", fontSize: 12, fontWeight: 700, color: "#4cdd88" }}><GlCheck aria-hidden="true" /> MUSEBETA applied — you won't be charged</div>
           )}
           {currentUser.foundingTier && (
             <div style={{ padding: "12px 16px", borderRadius: 16, marginBottom: 14, background: currentUser.foundingTier === "founding" ? "rgba(255,215,0,0.1)" : "rgba(212,165,255,0.1)", border: `1px solid ${currentUser.foundingTier === "founding" ? "rgba(255,215,0,0.3)" : "rgba(212,165,255,0.3)"}` }}>
@@ -148,7 +149,7 @@ export const SubscriptionScreen = memo(function SubscriptionScreen({
             return (
               <div key={tier.name} className={"tier-card" + (isCurrent ? " current" : "")} style={{ position: "relative" }}>
                 {isCurrent && (
-                  <div style={{ position: "absolute", top: -10, right: 12, padding: "4px 12px", borderRadius: 999, background: "linear-gradient(135deg, var(--gold), var(--lavender))", color: "#0a0612", fontSize: 11, fontWeight: 800, letterSpacing: 0.02, boxShadow: "0 4px 14px rgba(255,215,0,0.35)" }}>✓ You have this</div>
+                  <div style={{ position: "absolute", top: -10, right: 12, padding: "4px 12px", borderRadius: 999, background: "linear-gradient(135deg, var(--gold), var(--lavender))", color: "#0a0612", fontSize: 11, fontWeight: 800, letterSpacing: 0.02, boxShadow: "0 4px 14px rgba(255,215,0,0.35)" }}><GlCheck aria-hidden="true" /> You have this</div>
                 )}
                 <div className="tier-header">
                   <div className="tier-name">{tier.name}</div>
@@ -178,7 +179,7 @@ export const SubscriptionScreen = memo(function SubscriptionScreen({
 
           {boost?.isBoosted ? (
             <div style={{ padding: "14px 16px", borderRadius: 16, marginBottom: 12, background: "rgba(255,215,0,0.1)", border: "1px solid rgba(255,215,0,0.35)" }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--gold)" }}>✦ Your profile is boosted</div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--gold)" }}><GlSpark aria-hidden="true" /> Your profile is boosted</div>
               {boost.expiresAt && <div style={{ fontSize: 12, color: "var(--text2)", marginTop: 4 }}>Active until {new Date(boost.expiresAt).toLocaleString()}</div>}
               <button className="btn btn-outline" style={{ width: "100%", marginTop: 12, padding: "10px 16px", fontSize: 12, fontWeight: 700, borderRadius: 12 }} onClick={() => { setBoostDuration(s => s); loadBoost(); }}>Refresh status</button>
             </div>

@@ -9,6 +9,7 @@ import { ZODIAC_GLYPH, MbtiIcon, LifePathIcon } from "../components/traitIcons";
 import type { MuseModalsProps } from "./types";
 import { EmojiIcon, Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiCheck as GlCheck, FiSpark as GlSpark, FiX as GlX } from "@/components/icons/muse-icons";
 type Props = Pick<
   MuseModalsProps,
   | "viewProfile"
@@ -70,12 +71,12 @@ export function ViewProfileModal({
           <div style={{position:"absolute",bottom:0,left:0,right:0,padding:"20px",background:"linear-gradient(to top,rgba(10,6,18,0.95),transparent)"}}>
             <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <div style={{fontSize:24,fontWeight:800,fontFamily:"'Playfair Display',serif",fontStyle:"italic"}}>{viewProfile.name}</div>
-              {viewProfile.verified && <button type="button" title="Identity verified" aria-label="Verified profile" onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:"Verified",desc:"Identity verified by Musa by WYZ — we confirmed this member's government ID and professional credentials.",icon:"✓",color:"#FFD700"});}} style={{cursor:"pointer",fontSize:16,color:"#FFD700",border:0,background:"transparent",padding:0}}>✓</button>}
+              {viewProfile.verified && <button type="button" title="Identity verified" aria-label="Verified profile" onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:"Verified",desc:"Identity verified by Musa by WYZ — we confirmed this member's government ID and professional credentials.",icon:"✓",color:"#FFD700"});}} style={{cursor:"pointer",fontSize:16,color:"#FFD700",border:0,background:"transparent",padding:0}}><GlCheck aria-hidden="true" /></button>}
             </div>
             <div style={{fontSize:14,color:"var(--gold)",fontWeight:600}}>{viewProfile.type}</div>
             {viewProfile.tier && <div style={{fontSize:11,color:"var(--muted)",marginTop:2}}>{viewProfile.tier}</div>}
           </div>
-          <button onClick={()=>setViewProfile(null)} aria-label="Close profile" style={{position:"absolute",top:12,right:12,width:32,height:32,borderRadius:"50%",background:"rgba(0,0,0,0.6)",border:"none",color:"#fff",fontSize:16,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:5}}>✕</button>
+          <button onClick={()=>setViewProfile(null)} aria-label="Close profile" style={{position:"absolute",top:12,right:12,width:32,height:32,borderRadius:"50%",background:"rgba(0,0,0,0.6)",border:"none",color:"#fff",fontSize:16,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:5}}><GlX aria-hidden="true" /></button>
         </div>
         <div style={{padding:20}}>
           <div style={{display:"flex",gap:12,marginBottom:16,justifyContent:"space-around"}}>
@@ -110,7 +111,7 @@ export function ViewProfileModal({
             </div>
           )}
           <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:16}}>
-            {viewProfile.zodiac && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`${viewProfile.zodiac} — ${ZODIAC_FULL[viewProfile.zodiac || ""]?.tag||""}`,desc:ZODIAC_FULL[viewProfile.zodiac || ""]?.desc||"",icon:ZODIAC_GLYPH[viewProfile.zodiac || ""]||"✦",color:"#D4A5FF"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(212,165,255,0.12)",border:"1px solid rgba(212,165,255,0.2)",fontSize:10,fontWeight:600,color:"var(--lavender)",cursor:"pointer"}}>{ZODIAC_GLYPH[viewProfile.zodiac || ""]||"✦"} {viewProfile.zodiac}</button>}
+            {viewProfile.zodiac && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`${viewProfile.zodiac} — ${ZODIAC_FULL[viewProfile.zodiac || ""]?.tag||""}`,desc:ZODIAC_FULL[viewProfile.zodiac || ""]?.desc||"",icon:ZODIAC_GLYPH[viewProfile.zodiac || ""]||"✦",color:"#D4A5FF"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(212,165,255,0.12)",border:"1px solid rgba(212,165,255,0.2)",fontSize:10,fontWeight:600,color:"var(--lavender)",cursor:"pointer"}}>{ZODIAC_GLYPH[viewProfile.zodiac || ""]||<><GlSpark aria-hidden="true" /></>} {viewProfile.zodiac}</button>}
             {viewProfile.mbti && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`${viewProfile.mbti} — ${MBTI_FULL[viewProfile.mbti || ""]?.tag||""}`,desc:MBTI_FULL[viewProfile.mbti || ""]?.desc||"",icon:<MbtiIcon code={viewProfile.mbti || ""} size={16}/>,color:"#FFD700"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(255,215,0,0.1)",border:"1px solid rgba(255,215,0,0.2)",fontSize:10,fontWeight:600,color:"var(--gold)",cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><MbtiIcon code={viewProfile.mbti || ""} size={10}/> {viewProfile.mbti}</button>}
             {viewProfile.lifePath && <button onClick={(e)=>{e.stopPropagation();setBadgeInfo({name:`Life Path ${viewProfile.lifePath}`,desc:LIFE_PATH_FULL[String(viewProfile.lifePath)]||"",icon:<LifePathIcon n={Number(viewProfile.lifePath)} size={16}/>,color:"#98FB98"})}} style={{padding:"3px 8px",borderRadius:99,background:"rgba(152,251,152,0.1)",border:"1px solid rgba(152,251,152,0.2)",fontSize:10,fontWeight:600,color:"var(--mint)",cursor:"pointer",display:"inline-flex",alignItems:"center",gap:4}}><LifePathIcon n={Number(viewProfile.lifePath)} size={10}/> LP {viewProfile.lifePath}</button>}
           </div>

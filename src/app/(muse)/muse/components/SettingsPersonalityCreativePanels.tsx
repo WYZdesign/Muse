@@ -9,6 +9,7 @@ import type { OnboardingData } from "../hooks/useAuthOnboardingState";
 import { BEHIND_CAMERA, IN_FRONT_CAMERA, AESTHETICS, lookingForOptions } from "./types";
 import { SettingsSubPage } from "./SettingsSubPage";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 interface SharedPanelProps {
   obData: OnboardingData;
   apiFetch?: AuthFetchFn;
@@ -115,7 +116,7 @@ export function SettingsCreativeProfilePanel({ obData, apiFetch, showToast, onCl
               onClick={() => setCpShowCustomStyleInput(v => !v)}><span>Add New +</span></button>
             {cpStyles.filter(s => !AESTHETICS.includes(s)).map(s => (
               <button type="button" key={s} className="chip sel" title="Tap to remove"
-                onClick={() => setCpStyles(cs => cs.filter(x => x !== s))}><span>✎ {s} ✕</span></button>
+                onClick={() => setCpStyles(cs => cs.filter(x => x !== s))}><span>✎ {s} <GlX aria-hidden="true" /></span></button>
             ))}
           </div>
           {cpShowCustomStyleInput && (

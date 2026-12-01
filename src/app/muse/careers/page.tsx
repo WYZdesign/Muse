@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { getCareersUrl } from "@/lib/urls";
 
+import { FiArrowLeft as GlArrowLeft } from "@/components/icons/muse-icons";
 export const metadata: Metadata = {
   title: "Careers — Join Musa by WYZ / WYZ Design",
   description: "Help build the future of creative collaboration. Explore opportunities at WYZ Design.",
@@ -24,7 +25,7 @@ export default function CareersPage() {
           building a platform that puts creator safety first. If that excites you, we'd love to hear from you.
         </p>
       </div>
-      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}>&larr; Back to Musa by WYZ</a>
+      <a href="/muse/landing" style={{ display: "inline-block", marginTop: 48, color: "#ffd700", fontSize: 14, textDecoration: "none" }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
     </div>
   );
 }

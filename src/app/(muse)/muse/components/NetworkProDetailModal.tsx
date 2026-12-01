@@ -4,13 +4,14 @@
 "use client";
 
 import Image from "next/image";
-import { FiBriefcase, FiMapPin, FiShare2 } from "react-icons/fi";
+import { FiBriefcase, FiMapPin, FiShare2 } from "@/components/icons/muse-icons";
 import type { Professional } from "./types";
 import { buildProfessionalBadges } from "./badgeColors";
 import { STYLE_FULL, type BadgeInfo } from "./badgeInfo";
 import type { ChatLaunchTarget } from "../page-models";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiX as GlX } from "@/components/icons/muse-icons";
 const SKILL_COLORS = [
   { bg: "rgba(212,165,255,0.18)", border: "rgba(212,165,255,0.35)", color: "#e6d3ff" },
   { bg: "rgba(100,181,246,0.18)", border: "rgba(100,181,246,0.35)", color: "#90caf9" },
@@ -89,7 +90,7 @@ export function NetworkProDetailModal({
           onClick={onClose}
           style={{ position: "absolute", top: 12, right: 12, zIndex: 10, background: "transparent", border: "none", color: "#fff", fontSize: 20, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", width: 42, height: 42, textShadow: "0 1px 6px rgba(0,0,0,0.7)" }}
         >
-          {"✕"}
+          {<><GlX aria-hidden="true" /></>}
         </button>
 
         <div style={{ position: "relative", height: 420, flexShrink: 0 }}>
@@ -172,7 +173,7 @@ export function NetworkProDetailModal({
                 }}
                 onClick={() => onConnect(proDetail)}
               >
-                {connectedIds.has(proDetail.id) ? "✓ Requested" : connectLoading === proDetail.id ? "Sending..." : iAmIndustry ? "Network" : "Connect"}
+                {connectedIds.has(proDetail.id) ? "Requested" : connectLoading === proDetail.id ? "Sending..." : iAmIndustry ? "Network" : "Connect"}
               </button>
               <button
                 style={{ flex: 1, padding: "14px 0", fontSize: 14, fontWeight: 600, borderRadius: 12, border: "1px solid rgba(0,188,212,0.3)", background: "transparent", color: "#00BCD4", cursor: "pointer" }}
@@ -220,7 +221,7 @@ export function NetworkProDetailModal({
                           background: onList ? "var(--gold)" : "rgba(255,215,0,0.08)",
                           color: onList ? "#0a0612" : "var(--gold)",
                         }}>
-                        {onList ? "✓ " : ""}{l.name}{l.profileIds.length ? ` (${l.profileIds.length})` : ""}
+                        {l.name}{l.profileIds.length ? ` (${l.profileIds.length})` : ""}
                       </button>
                     );
                   })}

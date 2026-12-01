@@ -12,7 +12,7 @@ import {
   type RemoteTrackPublication,
   type RemoteParticipant,
 } from "livekit-client";
-import { FiMic, FiMicOff, FiVideo, FiVideoOff, FiPhoneOff, FiFlag, FiVoicemail, FiSquare, FiDisc } from "react-icons/fi";
+import { FiMic, FiMicOff, FiVideo, FiVideoOff, FiPhoneOff, FiFlag, FiVoicemail, FiSquare, FiDisc } from "@/components/icons/muse-icons";
 import type { ActiveCall } from "../hooks/useCall";
 import { useRecorder } from "../hooks/useRecorder";
 import { useFocusTrap } from "../hooks/useFocusTrap";

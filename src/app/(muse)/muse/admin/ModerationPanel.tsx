@@ -8,6 +8,7 @@ import { authFetch } from "@/app/(muse)/muse/lib/api";
 import RefundsTab from "./RefundsTab";
 import { EmojiIcon } from "@/app/(muse)/muse/components/EmojiIcon";
 
+import { FiArrowLeft as GlArrowLeft, FiExternalLink as GlExternalLink } from "@/components/icons/muse-icons";
 type Report = {
   id: string; reporter_id: { id: string; name: string; avatar: string } | null;
   target_id: { id: string; name: string; avatar: string } | null;
@@ -198,7 +199,7 @@ export default function AdminModerationPanel() {
     <div style={{ minHeight: "100vh", background: "#0a0612", color: "#f5f0ff", padding: "32px 24px", fontFamily: "system-ui, sans-serif" }}>
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
-          <a href="/muse/admin" style={{ color: "rgba(255,255,255,0.5)", fontSize: 22, textDecoration: "none", padding: "4px 8px", borderRadius: 8, transition: "all .2s" }}>←</a>
+          <a href="/muse/admin" style={{ color: "rgba(255,255,255,0.5)", fontSize: 22, textDecoration: "none", padding: "4px 8px", borderRadius: 8, transition: "all .2s" }}><GlArrowLeft aria-hidden="true" /></a>
           <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 0 }}><EmojiIcon e="🛡️" /> Community Safety</h1>
         </div>
         <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 12 }}>Review reports, manage accounts, and keep the community safe.</p>
@@ -321,7 +322,7 @@ export default function AdminModerationPanel() {
                       ) : (
                         <video controls preload="metadata" src={url} style={{ width: "100%", maxHeight: 260, borderRadius: 8, background: "#0f0a1a" }} />
                       )}
-                      <a href={url} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "#ffd700", display: "inline-block", marginTop: 4 }}>Open full size ↗</a>
+                      <a href={url} target="_blank" rel="noreferrer" style={{ fontSize: 11, color: "#ffd700", display: "inline-block", marginTop: 4 }}>Open full size <GlExternalLink aria-hidden="true" /></a>
                     </div>
                   );
                 })()}

@@ -4,10 +4,11 @@
 
 
 import Image from "next/image";
-import { FiArrowLeft, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiX } from "@/components/icons/muse-icons";
 import { persistMessage } from "@/app/muse-realtime";
 import type { MuseModalsProps } from "./types";
 
+import { FiSpark as GlSpark } from "@/components/icons/muse-icons";
 type Props = Pick<
   MuseModalsProps,
   | "showLikeNote"
@@ -62,7 +63,7 @@ export function LikeNoteModal({
         </div>
         {likeNoteAnchor && (
           <div style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",borderRadius:10,background:"rgba(255,215,0,0.1)",border:"1px solid rgba(255,215,0,0.25)",fontSize:12,color:"var(--gold)",fontWeight:600}}>
-            ✦ Liking {likeNoteAnchor.type === "prompt" ? `their prompt: "${likeNoteAnchor.value}"` : likeNoteAnchor.value.toLowerCase()}
+            <GlSpark aria-hidden="true" /> Liking {likeNoteAnchor.type === "prompt" ? `their prompt: "${likeNoteAnchor.value}"` : likeNoteAnchor.value.toLowerCase()}
           </div>
         )}
         <textarea className="inp" aria-label="Like note" placeholder="Send a note with your like…" rows={4} value={likeNoteText} onChange={e=>setLikeNoteText(e.target.value)} style={{fontSize:14,resize:"none",borderRadius:12}} />
@@ -109,7 +110,7 @@ export function LikeNoteModal({
             }
           }
         }} style={{width:"100%",padding:"14px"}}>
-          ✦ Send Like & Note
+          <GlSpark aria-hidden="true" /> Send Like & Note
         </button>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { fetchWithTimeout } from "../lib/api";
 
+import { FiArrowDown as GlArrowDown, FiChevronLeft as GlChevronLeft, FiChevronRight as GlChevronRight, FiExternalLink as GlExternalLink, FiX as GlX } from "@/components/icons/muse-icons";
 type Props = {
   photos: string[];
   idx: number;
@@ -98,11 +99,11 @@ export default function Lightbox({ photos, idx, onClose, onNavigate, onError }: 
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <button onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close" style={{ position: "absolute", top: 16, right: 16, zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 18 }}>✕</button>
+      <button onClick={(e) => { e.stopPropagation(); onClose(); }} aria-label="Close" style={{ position: "absolute", top: 16, right: 16, zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 18 }}><GlX aria-hidden="true" /></button>
       {photos.length > 1 && (
         <>
-          <button onClick={(e) => { e.stopPropagation(); goPrev(); }} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 22 }}>‹</button>
-          <button onClick={(e) => { e.stopPropagation(); goNext(); }} style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 22 }}>›</button>
+          <button onClick={(e) => { e.stopPropagation(); goPrev(); }} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 22 }}><GlChevronLeft aria-hidden="true" /></button>
+          <button onClick={(e) => { e.stopPropagation(); goNext(); }} style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", zIndex: 2, background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 22 }}><GlChevronRight aria-hidden="true" /></button>
         </>
       )}
       <div
@@ -122,8 +123,8 @@ export default function Lightbox({ photos, idx, onClose, onNavigate, onError }: 
       </div>
       <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
         <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 13 }}>{idx + 1} / {photos.length}</div>
-        <button onClick={(e) => { e.stopPropagation(); handleShare(); }} aria-label="Share" style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 14 }}>↗</button>
-        <button onClick={(e) => { e.stopPropagation(); handleDownload(); }} aria-label="Download" style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 14 }}>↓</button>
+        <button onClick={(e) => { e.stopPropagation(); handleShare(); }} aria-label="Share" style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 14 }}><GlExternalLink aria-hidden="true" /></button>
+        <button onClick={(e) => { e.stopPropagation(); handleDownload(); }} aria-label="Download" style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "50%", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff", fontSize: 14 }}><GlArrowDown aria-hidden="true" /></button>
       </div>
     </div>
   );
