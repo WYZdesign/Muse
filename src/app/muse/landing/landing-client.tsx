@@ -547,6 +547,21 @@ export default function MuseLandingPage({ initialSignupCount = 0 }: { initialSig
             </div>
             {/* Layered ocean waves in rich ocean blues — stacked to sun */}
             <div className="sunset-ocean">
+              <div className="sunset-reflection" />
+              <div className="sunset-sparkles">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className="sunset-sparkle"
+                    style={{
+                      left: `${5 + (i * 8.33)}%`,
+                      top: `${15 + (i % 4) * 18}%`,
+                      animationDelay: `${i * 0.25}s`,
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="sunset-reflection" />
               <svg className="sunset-waves-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
                 <path className="wv wv-6" d="M0,10 C240,50 480,-10 720,30 C960,70 1200,0 1440,20 L1440,360 L0,360 Z" />
                 <path className="wv wv-7" d="M0,35 C180,80 400,10 600,55 C800,90 1040,20 1240,60 C1360,75 1420,40 1440,50 L1440,360 L0,360 Z" />

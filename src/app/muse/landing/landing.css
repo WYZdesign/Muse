@@ -149,10 +149,46 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
   border-radius: 192px 192px 0 0;
   background: radial-gradient(ellipse at 50% 100%, #ffffff 0%, #fff2be 25%, #ffb648 60%, #f1683c 100%);
   box-shadow: 0 -8px 60px 20px rgba(255,185,75,0.75), 0 -2px 18px 4px rgba(255,255,255,0.9);
-  animation: sunsetSunBob 5s ease-in-out infinite; z-index: 1;
+  animation: sunsetSunBob 5s ease-in-out infinite, sunsetSunShimmer 3s ease-in-out infinite; z-index: 1;
 }
-@keyframes sunsetSunPulse { 0%,100% { opacity: 0.82; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.06); } }
-@keyframes sunsetSunBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(3px); } }
+.sunset-sun::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 100%, transparent 0%, rgba(255,255,255,0.4) 30%, transparent 70%);
+  animation: sunsetSunShimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sunsetSunPulse {
+  0%, 100% { opacity: 0.82; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+@keyframes sunsetSunBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(3px); }
+}
+@keyframes sunsetSunShimmer {
+  0%, 100% { opacity: 0; }
+  20% { opacity: 0.15; }
+  40% { opacity: 0; }
+  60% { opacity: 0.1; }
+  80% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes sunsetSunCorona {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.15); }
+}
+.sunset-sun::before {
+  content: "";
+  position: absolute; inset: -20%; border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 100%, transparent 0%, rgba(255,255,255,0.3) 40%, transparent 70%);
+  animation: sunsetSunCorona 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sunsetSunCorona {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+}
 
 /* Varied, smaller drifting clouds — soft haze wisps instead of pills */
 .sunset-clouds { position: absolute; inset: 0; z-index: 1; }
@@ -229,8 +265,8 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
   100% { transform: translateX(140vw) translateY(8px); }
 }
 
-/* Ocean + Shimmering Sun Reflection with perspective funnel */
-.sunset-ocean { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; z-index: 1; }
+/* Ocean + Shimmering Sun Reflection with perspective funnel + sparkle particles */
+.sunset-ocean { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; z-index: 1; overflow: hidden; }
 .sunset-reflection {
   position: absolute; left: 50%; top: 0; transform: translateX(-50%);
   width: 32vw; min-width: 220px; max-width: 440px; height: 100%;
@@ -238,7 +274,22 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
   background: linear-gradient(180deg, rgba(255,225,120,0.7) 0%, rgba(255,160,70,0.38) 35%, rgba(20,180,210,0.12) 70%, transparent 100%);
   filter: blur(8px); z-index: 2; animation: sunsetReflect 5s ease-in-out infinite;
 }
+.sunset-sparkles {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+}
+.sunset-sparkle {
+  position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #FFD700 40%, transparent 70%);
+  opacity: 0; animation: sunsetSparkle 3s ease-in-out infinite;
+}
 @keyframes sunsetReflect { 0%,100% { opacity: 0.8; transform: translateX(-50%) scaleY(1); } 50% { opacity: 1; transform: translateX(-50%) scaleY(1.06); } }
+@keyframes sunsetSparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+  10% { opacity: 0.8; transform: scale(1) translateY(-20px); }
+  20% { opacity: 1; transform: scale(1.2) translateY(-40px); }
+  40% { opacity: 0.8; transform: scale(1) translateY(-80px); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-120px); }
+}
 
 /* Realistic layered ocean waves — animated rising, falling, and rolling swells */
 .sunset-waves-svg { position: absolute; bottom: 0; left: -8%; width: 116%; height: 100%; display: block; }
@@ -297,7 +348,7 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
 .muse-enter-content {
   position: absolute; inset: 0; z-index: 10; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  padding: calc(18vh + env(safe-area-inset-top, 0px)) 20px 0; margin-top: 0;
+  padding: calc(8vh + env(safe-area-inset-top, 0px)) 20px 0; margin-top: 0;
 }
 .muse-enter-icon-wrap {
   position: relative; margin-bottom: 0px;
@@ -324,21 +375,41 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
   100% { transform: rotate(360deg) scale(1); filter: blur(24px) hue-rotate(0deg); opacity: 0.65; }
 }
 .muse-enter-logo {
-  font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(3.6rem, 11vw, 7.2rem);
-  font-weight: 900; letter-spacing: 0.02em; line-height: 1;
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(3.2rem, 10vw, 6.5rem);
+  font-weight: 900; letter-spacing: -0.02em; line-height: 0.9;
   background: linear-gradient(120deg, #FFD700 0%, #FFBF00 20%, #FF6B6B 45%, #D4A5FF 70%, #FF8C69 90%, #FFD700 100%);
   background-size: 300% 300%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  animation: museGradientShift 6s ease infinite;
+  animation: museGradientShift 6s ease infinite, museEnterLogoReveal 1s ease-out 0.1s both;
   filter: drop-shadow(0 2px 24px rgba(255,215,0,0.5));
   margin-top: 0px;
 }
-.muse-enter-logo-sub {
-  display: block; margin-top: .05em;
-  font-family: 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800;
-  letter-spacing: .25em; text-transform: uppercase;
+
+@keyframes museEnterLogoReveal {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-.muse-enter-logo-sub .by { font-size: .2em; }
-.muse-enter-logo-sub .wyz { font-size: .3em; }
+.muse-enter-logo-sub {
+  display: block; margin-top: -.15em;
+  font-family: 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase;
+  line-height: 0.8;
+  animation: museEnterLogoSubReveal 1s ease-out 0.3s both;
+}
+.muse-enter-logo-sub .by { font-size: .18em; }
+.muse-enter-logo-sub .wyz { font-size: .28em; }
+
+@keyframes museEnterLogoSubReveal {
+  0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes museEnterLogoFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.02); }
+}
+.muse-enter-logo {
+  animation: museGradientShift 6s ease infinite, museEnterLogoReveal 1s ease-out 0.1s both, museEnterLogoFloat 6s ease-in-out infinite;
+}
 .muse-enter-sub {
   font-size: 9px; letter-spacing: 0.34em; text-transform: uppercase;
   color: rgba(255,255,255,0.45); margin-top: 4px; font-weight: 500;
