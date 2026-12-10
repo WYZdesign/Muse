@@ -38,8 +38,10 @@
     "@tensorflow/tfjs-backend-webgl": "^4.22.0",
     "@tensorflow/tfjs-converter": "^4.22.0",
     "@tensorflow/tfjs-core": "^4.22.0",
+    "cross-spawn": "^7.1.1",
     "livekit-client": "^2.22.3",
     "livekit-server-sdk": "^2.19.0",
+    "minimatch": "^11.0.8",
     "next": "16.4.6",
     "qrcode": "^1.5.4",
     "react": "^19.2.4",
@@ -81,6 +83,7 @@
     "uuid": "^11.1.1",
     "sharp": "^0.35.5",
     "source-map-js": "^1.2.2",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "tar": "^8.0.0"
   }
 }
