@@ -27,7 +27,31 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `888f0454`
+## Confirmed merged, last verified at: `839c810a`
+
+`839c810a` on `origin/main` — **landing pass7 port + sun fix (2026-12-09 late)**:
+Claude's pass7 splash edits (lost in the `W:\Muse` reset, recovered from commit
+`179a218c`) ported onto current code: `.muse-enter-titlebox` plaque around the
+wordmark + tagline, sun and glow moved onto the horizon line (bottom 32%),
+reflection beam stripes (`sunset-reflection-beam` ::after shimmer), enter-gate
+fit rules for `max-width:480px` / `max-height:720px`, Discover header title
+clamp, `Unknown`-location guards in DiscoverScreen, `.env.production` gitignore.
+Plus a real bug fix: `sunsetSunShimmer` was in the sun element's own animation
+list, holding its opacity at ~0.015 (the sun had been invisible); removed so the
+sun renders at opacity 1. Gates: typecheck 0 · vitest 182/1700 pass ·
+audit-gate PASS · build 0 · overflow check ok at 320/360/375/390/414/768/1440 ·
+`wyz_deploy_check.py 839c810a --project muse` → DEPLOY IS LIVE ✅ · production
+screenshots at 1440 + 375 confirm plaque, sun on horizon, beam.
+
+Prior: `4538b6f9` — **hygiene cleanup pass (2026-12-09)**: 138 stale
+root docs archived to `_ARCHIVE/docs_stale_20261209/` (25 live docs kept at
+root), 138 merged `_to_delete/` delivery bundles removed, 34 screenshot/build
+artifacts + one-off scripts `git rm`'d, on-disk ignored junk deleted
+(`node_modules_broken_bak` 120MB, `temp_screens`, `coverage`,
+`test-results`, `playwright-report`), 5 live-doc references repointed at the
+archive, `.gitignore` tightened. Gates: typecheck 0 · vitest 182/1700 pass ·
+audit-gate PASS · build 0 · `wyz_deploy_check.py 4538b6f9 --project muse` →
+DEPLOY IS LIVE ✅.
 
 ### ⏳ PENDING — round 32 (Claude): splits + dead-prop cleanup, not yet merged
 
