@@ -316,7 +316,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
               expand to fill the header; it fades/slides back in the same way
               on close. */}
           <div className={"discover-hdr-title" + (discoverSearchOpen ? " collapsed" : "")} aria-hidden={discoverSearchOpen}>
-            <div className="logo-link" style={{ fontSize: 37.5, backgroundImage: "linear-gradient(90deg,#FFD700,#FF8C69,#FFB6C1,#FFD700,#FFA07A,#FFD700)", backgroundSize: "300% 100%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: "var(--gold)", position: "static", left: "auto", top: "auto", transform: "none", animation: "lavaFlow 7s ease-in-out infinite,logoShimmer 4s ease-in-out infinite" }}>Discover</div>
+            <div className="logo-link" style={{ fontSize: "clamp(22px, 7vw, 37.5px)", flexShrink: 1, minWidth: 0, backgroundImage: "linear-gradient(90deg,#FFD700,#FF8C69,#FFB6C1,#FFD700,#FFA07A,#FFD700)", backgroundSize: "300% 100%", WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent", color: "var(--gold)", position: "static", left: "auto", top: "auto", transform: "none", animation: "lavaFlow 7s ease-in-out infinite,logoShimmer 4s ease-in-out infinite" }}>Discover</div>
           </div>
           <div className={"discover-hdr-actions" + (discoverSearchOpen ? " search-open" : "")} style={{ display: "flex", gap: 4, alignItems: "center" }}>
             <button
@@ -481,7 +481,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                             )}
                             <div className="card-hero-type">{profile.type}</div>
                             <div className="card-hero-loc">
-                              {profile.loc && <span>{profile.loc}</span>}
+                              {profile.loc && profile.loc !== "Unknown" && <span>{profile.loc}</span>}
                               {(() => {
                                 const pLat = profile.lat ?? CITY_GEO[profile.loc]?.lat;
                                 const pLong = profile.long ?? CITY_GEO[profile.loc]?.long;
@@ -679,7 +679,7 @@ export const DiscoverScreen = memo(function DiscoverScreen({ screen, discoverSea
                               </div>
                               <div className="match-score" style={{ marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}><div className="score-bar" style={{ flex: 1 }}><div className="score-fill" style={{ width: profile.score + "%" }} /></div><span className="score-text">{profile.score}%</span>{(profile.matchReasons?.length ?? 0) > 0 && <button onClick={(e) => { e.stopPropagation(); setWhyInfo({ score: profile.score, reasons: profile.matchReasons as string[] }); }} aria-label="Why this match?" aria-haspopup="dialog" aria-expanded={!!whyInfo} aria-controls="why-match-dialog" style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, flexShrink: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.15)", background: "rgba(255,255,255,0.05)", color: "var(--muted)", cursor: "pointer", padding: 0 }}><FiInfo size={14} /></button>}</div>
                               {profile.badges?.length > 0 && <div className="card-section"><div className="card-section-title">Badges</div><div className="card-section-tags">{profile.badges.map((b, i) => <button key={i} className="tag" onClick={(e) => { e.stopPropagation(); setBadgeInfo(b); }} style={{ minWidth: 44, minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", background: `${b.color}20`, border: `1px solid ${b.color}40`, color: b.color, cursor: "pointer" }}><Glyph v={b.icon} /> {b.name}</button>)}</div></div>}
-                              <div className="card-section" style={{ fontSize: 12, color: "var(--muted)" }}><EmojiIcon e="📍" /> {profile.loc}</div>
+                              {profile.loc && profile.loc !== "Unknown" && <div className="card-section" style={{ fontSize: 12, color: "var(--muted)" }}><EmojiIcon e="📍" /> {profile.loc}</div>}
                             </div>
                           </div>
                           {isTop && <div className={"match-fab-blur" + (showMatchMenu ? " open" : "")} aria-hidden="true" />}

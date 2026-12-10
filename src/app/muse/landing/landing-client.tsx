@@ -561,7 +561,7 @@ export default function MuseLandingPage({ initialSignupCount = 0 }: { initialSig
                   />
                 ))}
               </div>
-              <div className="sunset-reflection" />
+              <div className="sunset-reflection sunset-reflection-beam" />
               <svg className="sunset-waves-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
                 <path className="wv wv-6" d="M0,10 C240,50 480,-10 720,30 C960,70 1200,0 1440,20 L1440,360 L0,360 Z" />
                 <path className="wv wv-7" d="M0,35 C180,80 400,10 600,55 C800,90 1040,20 1240,60 C1360,75 1420,40 1440,50 L1440,360 L0,360 Z" />
@@ -578,8 +578,10 @@ export default function MuseLandingPage({ initialSignupCount = 0 }: { initialSig
             <div className="muse-enter-icon-wrap">
               <Image src="/muse-app-icon.png" alt="Musa by WYZ app" className="muse-enter-icon" width={174} height={174} />
             </div>
-            <div className="muse-enter-logo">Musa <span className="muse-enter-logo-sub"><span className="by">by </span><span className="wyz">WYZ</span></span></div>
-            <div className="muse-enter-sub">Creative Professional Network</div>
+            <div className="muse-enter-titlebox">
+              <div className="muse-enter-logo">Musa <span className="muse-enter-logo-sub"><span className="by">by </span><span className="wyz">WYZ</span></span></div>
+              <div className="muse-enter-sub">Creative Professional Network</div>
+            </div>
             <div className="muse-enter-prompt">Tap to Enter <span style={{fontSize:'1.5em',lineHeight:1}}>✦</span></div>
           </div>
         </div>
