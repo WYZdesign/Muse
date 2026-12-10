@@ -159,12 +159,12 @@ Additional Wyzmind-owned docs safe to stage with the type integration commit:
 
 - `HANDOFF.md`
 - `WYZMIND_GO_PROTOCOL.md`
-- `BUNDLE_B_EVIDENCE.md`
-- `BUNDLE_D_FINDINGS.md`
+- `_ARCHIVE/docs_stale_20261209/BUNDLE_B_EVIDENCE.md`
+- `_ARCHIVE/docs_stale_20261209/BUNDLE_D_FINDINGS.md`
 
 Bundle A remains **branch-only**:
 
 - Worktree commit **`a504daa`** on `bundle/a-album-private-storage` (base `5031750`)
-- Files: `albums.ts`, `albums.test.ts`, `sql/migrations/0025_add_storage_cleanup_jobs.sql`, `BUNDLE_A_HANDOFF.md`
+- Files: `albums.ts`, `albums.test.ts`, `sql/migrations/0025_add_storage_cleanup_jobs.sql`, `_ARCHIVE/docs_stale_20261209/BUNDLE_A_HANDOFF.md`
 - Gates in worktree: vitest 29/29 exit 0 · eslint 0 errors/12 warnings exit 0 · cache-free tsc **exit 0**
 - **Not merged to main** · migration 0025 **not applied**

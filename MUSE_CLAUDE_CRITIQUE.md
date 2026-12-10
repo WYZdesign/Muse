@@ -1,7 +1,7 @@
 # MUSE — CLAUDE'S PERSPECTIVE (ideas, opinions, critiques)
 
 > An outside perspective on Muse as a whole. Drawn from the two independent prior reviews that already
-> ran on the repo (`CLAUDE_HANDOFF.md` — the readiness/debt/risk audit — and `STRATEGY.md` — the open
+> ran on the repo (`_ARCHIVE/docs_stale_20261209/CLAUDE_HANDOFF.md` — the readiness/debt/risk audit — and `STRATEGY.md` — the open
 > questions Claude was asked to pressure-test), plus a fresh read of the current code. Organized as
 > **what I agree with**, **the hard critiques**, and **the questions I'd push back on.**
 

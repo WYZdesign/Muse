@@ -18,7 +18,7 @@
 ## Older/non-boardroom docs (don't conflate)
 - `STRATEGY.md` — the original strategic positioning + moat + expansion layer (read this too, recent).
 - `HANDOVER.md` — technical remaining-work backlog (NOT the boardroom layer).
-- `CLAUDE_HANDOFF.md` / `COMPLIANCE_HANDOFF.md` — infra/readiness/compliance audits.
+- `_ARCHIVE/docs_stale_20261209/CLAUDE_HANDOFF.md` / `COMPLIANCE_HANDOFF.md` — infra/readiness/compliance audits.
 
 ## The 3 things that matter most (from the whole pack)
 1. **Revenue:** 15% blended take on every paid booking (7% host + 8% buyer, via Stripe Connect escrow) + Pro/Studio subscriptions.

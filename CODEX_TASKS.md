@@ -83,7 +83,7 @@ Standing instruction, not a to-do.
 
 **Musa naming transition (evidence side only, after a mark is chosen):**
 Do not bulk-rename. Own the transition checklist, evidence ledger, and
-external-config/database naming review (see `AGENT_CONFERENCE_HANDOFF_2026-10-07.md`).
+external-config/database naming review (see `_ARCHIVE/docs_stale_20261209/AGENT_CONFERENCE_HANDOFF_2026-10-07.md`).
 
 ## 4. VERIFICATION GATES (must be green before you call a task done)
 

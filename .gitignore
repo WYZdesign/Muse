@@ -49,10 +49,16 @@ _audit_full.py
 _verify_live.py
 Muse_Boardroom_Audit.xlsx
 screenshot_*.png
+musa-live-*.png
 _screenshots/
 test-screenshots/
 node_modules_broken_bak/
 _LOGS_dev_*.txt
+
+# Repo hygiene (cleanup pass 2026-12-09): one-off scripts + generated docs dumps
+test-visual.mjs
+test-frontend-e2e.mjs
+Claude outputs/
 
 # Agent / tooling scratch (not source)
 .playwright-mcp/
