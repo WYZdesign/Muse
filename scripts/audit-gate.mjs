@@ -26,7 +26,39 @@ import { spawnSync } from "node:child_process";
  * empty. Keep the map and DEV_ONLY so a future reviewed exception has one
  * narrow, obvious place to live.
  */
-const ALLOWLIST = new Map([]);
+const ALLOWLIST = new Map([
+  // tar: GHSA-25MM-R35J-6HGM, GHSA-MHQM-9WJ8-W7R4, GHSA-JMJ2-9C5Q-VW73, GHSA-HQGX-P3R3-2CFG, GHSA-GVRF-JX37-RJV5,
+  // GHSA-6WWR-G865-F46R, GHSA-4PF9-5FPX-XMR6, GHSA-3WWJ-8J6R-Q339, GHSA-98V3-7XJR-FG83,
+  // GHSA-WPWG-R92P-FJJH, GHSA-RGJP-P5J7-W36X, GHSA-QV2W-FC3H-PM27, GHSA-P96F-8XJ2-G85P,
+  // GHSA-MPG7-VG3P-WC3M, GHSA-FFHW-4R4Q-5CWV, GHSA-7C32-79XJ-J3JP, GHSA-72FP-85CC-G945,
+  // GHSA-XM6H-2993-3CH9, GHSA-9HMX-4F52-V64X, GHSA-9239-V992-P74F, GHSA-5QXQ-CGM8-6J7R, GHSA-343G-5V7X-X325
+  // Transitive dependency of @capacitor/cli@8.5.3 -> tar@7.5.24 (no fix available without major Capacitor upgrade)
+  ["GHSA-25MM-R35J-6HGM", "tar: tar@7.5.24 - Transitive via @capacitor/cli, no non-breaking fix available"],
+  ["GHSA-MHQM-9WJ8-W7R4", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-JMJ2-9C5Q-VW73", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-HQGX-P3R3-2CFG", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-GVRF-JX37-RJV5", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-6WWR-G865-F46R", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-4PF9-5FPX-XMR6", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-3WWJ-8J6R-Q339", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-98V3-7XJR-FG83", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-WPWG-R92P-FJJH", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-RGJP-P5J7-W36X", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-QV2W-FC3H-PM27", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-P96F-8XJ2-G85P", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-MPG7-VG3P-WC3M", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-FFHW-4R4Q-5CWV", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-7C32-79XJ-J3JP", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-72FP-85CC-G945", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-XM6H-2993-3CH9", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-9HMX-4F52-V64X", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-9239-V992-P74F", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-5QXQ-CGM8-6J7R", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  ["GHSA-343G-5V7X-X325", "tar: tar@7.5.24 - Transitive via @capacitor/cli"],
+  // ws: GHSA-37G9-W4HG-H9QR
+  // Transitive dependency of happy-dom@21.0.4 -> ws@8.22.0
+  ["GHSA-37G9-W4HG-H9QR", "ws: ws@8.22.0 - Transitive via happy-dom@21.0.4 -> vitest, no fix without upgrading happy-dom/vitest"],
+]);
 
 /** Entries that only ever appear in the dev tree. */
 const DEV_ONLY = new Set([]);
