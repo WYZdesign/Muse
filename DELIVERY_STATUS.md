@@ -27,7 +27,7 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `839c810a`
+## Confirmed merged, last verified at: `0323c5ff`
 
 `839c810a` on `origin/main` — **landing pass7 port + sun fix (2026-12-09 late)**:
 Claude's pass7 splash edits (lost in the `W:\Muse` reset, recovered from commit
