@@ -446,7 +446,7 @@ export const SettingsScreen = memo(function SettingsScreen({
   return (
     <div className="phone-wrap">
       <div className="phone" id="muse-app">
-        <div className="hdr" style={{ display: "grid", gridTemplateColumns: "42px 1fr 42px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 16px` }}>
+        <h1 className="sr-only">Settings</h1><div className="hdr" style={{ display: "grid", gridTemplateColumns: "44px 1fr 44px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 16px` }}>
           <button className="hdr-btn" onClick={() => (goBack ? goBack() : showScreen("profile"))} aria-label="Back to Profile"><FiArrowLeft size={18} /></button>
           <div className="logo-link" style={{
             fontSize: 37.5,
@@ -501,7 +501,7 @@ export const SettingsScreen = memo(function SettingsScreen({
             </div>
             <div style={{ padding: "0 0 10px" }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 8 }}>Show Me</div>
-              <div className="filter-scroll-row" style={{ gap: 8, flexWrap: "nowrap", paddingTop: 8 }}>
+              <div className="filter-scroll-row" style={{ gap: 8, flexWrap: "wrap", paddingTop: 8 }}>
                 {["all", "women", "men", "non-binary"].map(g => (
                   <button key={g} type="button" aria-pressed={discoveryPrefs.gender === g} onClick={() => setDiscoveryPrefs(p => ({ ...p, gender: g }))} style={{ minWidth: 44, minHeight: 44, padding: "8px 16px", borderRadius: 99, cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all .25s", background: discoveryPrefs.gender === g ? "rgba(255,215,0,0.12)" : "rgba(255,255,255,0.04)", border: "1px solid " + (discoveryPrefs.gender === g ? "rgba(255,215,0,0.3)" : "rgba(255,255,255,0.06)"), color: discoveryPrefs.gender === g ? "var(--gold)" : "var(--muted)" }}>{g.charAt(0).toUpperCase() + g.slice(1)}</button>
                 ))}

@@ -34,6 +34,7 @@ export const PortfolioScreen = memo(function PortfolioScreen({
 }: PortfolioScreenProps) {
   return (
     <div className={"screen-el" + (screen === "portfolio" ? " active" : "")} data-screen="portfolio">
+      <h1 className="sr-only">Portfolio</h1>
       <div className="hdr" style={{ justifyContent: "space-between", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 12px` }}>
         <button className="chat-back" aria-label="Back" onClick={() => (goBack ? goBack() : showScreen("discover"))}><FiArrowLeft size={20} /></button>
         <div className="logo-link" style={{

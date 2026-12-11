@@ -206,7 +206,7 @@ export const CollabScreen = memo(function CollabScreen({ screen, showScreen, goB
   return (
     <div className={"screen-el" + (screen === "briefs" ? " active" : "")} data-screen="briefs">
       <h1 className="sr-only">Collaborations</h1>
-      <div className="hdr" style={{ display: "grid", gridTemplateColumns: "42px 1fr 42px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 12px` }}>
+      <div className="hdr" style={{ display: "grid", gridTemplateColumns: "44px 1fr 44px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 12px` }}>
         <button className="hdr-btn" onClick={() => (goBack ? goBack() : showScreen("discover"))} aria-label="Back"><FiArrowLeft size={18} /></button>
         <div
           className="logo-link"

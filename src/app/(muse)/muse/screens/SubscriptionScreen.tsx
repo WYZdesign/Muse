@@ -69,7 +69,8 @@ export const SubscriptionScreen = memo(function SubscriptionScreen({
   return (
     <div className="phone-wrap">
       <div className="phone" id="muse-app">
-        <div className="hdr" style={{ display: "grid", gridTemplateColumns: "42px 1fr 42px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 12px` }}>
+        <h1 className="sr-only">Subscription</h1>
+        <div className="hdr" style={{ display: "grid", gridTemplateColumns: "44px 1fr 44px", alignItems: "center", padding: `calc(12px + env(safe-area-inset-top,0px)) 18px 12px` }}>
           <button className="hdr-btn" onClick={() => (goBack ? goBack() : showScreen("profile"))} aria-label="Back to Profile"><FiArrowLeft size={18} /></button>
           <div
             className="logo-link"
