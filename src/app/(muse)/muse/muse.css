@@ -379,7 +379,7 @@ select.inp option{background:#1a1025;color:var(--text)}
 textarea.inp{resize:none}
 .chips{display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-start;margin-bottom:28px;overflow-x:auto;overflow-y:hidden;padding:4px;scrollbar-width:none;-ms-overflow-style:none}
 .chips::-webkit-scrollbar{display:none;width:0;height:0}
-.chip{padding:10px 20px;border-radius:99px;background:var(--glass);border:1.5px solid rgba(255,255,255,0.08);font-size:13px;color:var(--text2);font-weight:500;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;white-space:nowrap;flex-shrink:0}
+.chip{padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:var(--glass);border:1.5px solid rgba(255,255,255,0.08);font-size:13px;color:var(--text2);font-weight:500;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;white-space:nowrap;flex-shrink:0}
 /* Every chip/button inside a horizontal-scroll row stays on ONE line and keeps
    its natural width (never wraps or shrinks) — applies to .chips, filter rows,
    sub-tab scroll rows, etc. across the whole app. */
@@ -1073,7 +1073,7 @@ img{background-color:var(--card-bg)}
 :is([data-theme="sunrise"],[data-theme="daylight"],[data-theme="sky"],[data-theme="rose"],[data-theme="meadow"],[data-theme="frost"]) .modal-overlay.lighter{background:rgba(0,0,0,0.45)}
 @keyframes modalIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 .modal-header{display:flex;align-items:center;padding:16px 20px 10px;gap:12px;width:min(92%,460px);margin:0 auto;background:#170a28;border:1px solid rgba(212,165,255,0.18);border-bottom:none;border-radius:22px 22px 0 0}
-.modal-back{font-size:18px;padding:0;color:var(--text);transition:all .2s;border-radius:15px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;flex-shrink:0}
+.modal-back{font-size:18px;padding:0;color:var(--text);transition:all .2s;border-radius:15px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;flex-shrink:0}
 .modal-back:hover{background:rgba(255,255,255,0.05)}
 .modal-title{font-size:22px;font-weight:800;flex:1}
 .modal-body{flex:0 1 auto;max-height:72vh;overflow-y:auto;padding:16px 20px 24px;scrollbar-width:none;width:min(92%,460px);margin:0 auto 24px;background:#170a28;border:1px solid rgba(212,165,255,0.18);border-top:none;border-radius:0 0 22px 22px}
@@ -2823,3 +2823,10 @@ img{background-color:var(--card-bg)}
 .card-hero-name,.profile-name,.conn-name,.match-name,.chat-name{overflow-wrap:anywhere;min-width:0}
 .tour-card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}
 @media(max-width:767px){.sparkle-field,.ember-field,.comet-field,.nebula-fog{animation:none!important}}
+
+/* Sign in with Apple (2026-12-12): always black/white per Apple brand rules.
+   Declared after the light-theme .auth-social-btn overrides (which carry
+   !important) with equal specificity so the black button survives every
+   theme; :hover mirrors it. */
+.auth-social-btn.auth-apple-btn{background:#000 !important;border-color:rgba(255,255,255,0.18) !important;color:#fff !important}
+.auth-social-btn.auth-apple-btn:hover{background:#141414 !important;border-color:rgba(255,255,255,0.32) !important}

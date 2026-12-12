@@ -73,8 +73,8 @@ Vercel install.
 
 | # | Item | Why | Effort |
 |---|------|-----|--------|
-| 3.1 | **Push notifications** — VAPID referenced, not confirmed end-to-end | Re-engagement. | Medium |
-| 3.2 | **Notification center UI** — stored, no dedicated UI | Core UX gap. | Medium |
+| 3.1 | **Push notifications** — VAPID wired | **DONE (verified 2026-12-12)** — Vercel env holds the VAPID keypair; browser subscribe + authenticated route round-trip proven locally against the real Supabase test account (`muse_push_subscriptions` upsert, send-to-self `sent:1`, unsubscribe); direct web-push to FCM returns 201 with the env keys and 403 with a wrong key. Notification *display* in an automated Chrome profile is suppressed by the OS/browser, so render-on-device is the only step not eyeballed. | — |
+| 3.2 | **Notification center UI** | **DONE (verified 2026-12-12)** — Menu → bell opens the Activity panel (`ActivityPanel`): server `muse_notifications` merged with local activity, All/Unread + type filters, mark-read per row, honest empty state. Runtime-verified locally (panel renders, `get-notifications` call fires); row-level mark-read needs a seeded prod notification to eyeball. | — |
 | 3.3 | **Read receipts + typing indicators** (Realtime) | Chat quality. | Medium |
 | 3.4 | **Smart Photos** — reorder by engagement | Differentiator. | Medium |
 | 3.5 | **Discovery algorithm v2** — LLM compatibility scoring | Core product quality. | Medium |

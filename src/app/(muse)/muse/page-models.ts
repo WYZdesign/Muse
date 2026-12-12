@@ -6,7 +6,7 @@ import type { ToastInput } from "./modals/types";
 // Shared controller/component types (P2 type-clean pass).
 export type AuthMode = "login" | "signup";
 export type FormErrors = Record<string, string>;
-export type OAuthProvider = "google" | "facebook" | "x";
+export type OAuthProvider = "google" | "facebook" | "x" | "apple";
 export type AuthFetchFn = (url: string, opts?: RequestInit) => Promise<Response>;
 export type ShowToastFn = (msg: ToastInput) => void;
 export type TestScreen = "zodiac" | "mbti" | "chinese" | "lifepath" | "done" | null;

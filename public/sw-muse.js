@@ -1,6 +1,6 @@
 /* Muse PWA Service Worker, scoped push notifications */
 
-const CACHE = "muse-shell-v6";
+const CACHE = "muse-shell-v7";
 // NOTE: do NOT pre-cache "/muse" (the app HTML shell). A cached shell
 // references old /_next/ chunk filenames that 404 after a redeploy -> blank
 // screen. Only offline page + static assets are safe to cache.
@@ -67,14 +67,14 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let payload = { title: "Muses by WYZ", body: "You have a new notification" };
+  let payload = { title: "Musa by WYZ", body: "You have a new notification" };
   try {
     if (event.data) payload = Object.assign(payload, event.data.json());
   } catch {
     if (event.data) payload.body = event.data.text();
   }
 
-  const title = payload.title || "Muses by WYZ";
+  const title = payload.title || "Musa by WYZ";
   const options = {
     body: payload.body || "",
     icon: payload.icon || "/favicon-192x192.png",

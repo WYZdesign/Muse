@@ -69,3 +69,7 @@ supabase/
 # win32-only Playwright visual-regression baselines (kept local; not portable to
 # linux CI). The tracked visual-matrix baselines are the ones the repo commits.
 tests/e2e/visual-regression.spec.ts-snapshots/
+
+# Capacitor static webDir (generated; only ever populated by cap sync / CI as
+# the offline fallback bundle for the remote-URL shell)
+/out/

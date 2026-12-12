@@ -51,7 +51,7 @@ export default function ThemeCustomizer() {
   return (
     <div style={{ marginTop: 16 }}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}
-        style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", padding: 0, color: "inherit", cursor: "pointer" }}>
+        style={{ width: "100%", minHeight: 44, display: "flex", justifyContent: "space-between", alignItems: "center", background: "none", border: "none", padding: 0, color: "inherit", cursor: "pointer" }}>
         <span className="settings-group-title" style={{ margin: 0 }}>Customize Colors{active ? " • on" : ""}</span>
         <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>

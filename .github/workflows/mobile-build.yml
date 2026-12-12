@@ -1,5 +1,21 @@
 name: Mobile Build
 
+# Capacitor shell builder for Musa by WYZ (com.wyzdesign.muse).
+#
+# Architecture note: capacitor.config.ts uses server.url = the live site, so
+# the native shell loads https://muse.wyzdesign.com directly. There is no
+# static export step because this app has API routes and dynamic routes and
+# `next export` no longer exists in Next.js 16. The bundled webDir (out/) is
+# only the offline fallback page, which is staged from scripts/mobile-offline.html.
+#
+# Signing: Android release produces an AAB unsigned-ready for Play App Signing
+# upload; iOS release uploads an unsigned .xcarchive. To get signed store
+# artifacts, add these repo secrets and the signing steps activate:
+#   IOS_SIGNING_CERT_P12_B64      base64 of the .p12 distribution certificate
+#   IOS_SIGNING_CERT_PASSWORD     password of that .p12
+#   IOS_PROVISIONING_PROFILE_UUID App Store provisioning profile UUID for com.wyzdesign.muse
+#   IOS_TEAM_ID                   Apple Developer Team ID
+
 on:
   workflow_dispatch:
     inputs:
@@ -19,17 +35,16 @@ on:
           - debug
           - release
       version_name:
-        description: 'Version name (e.g., 1.0.0)'
+        description: 'Android version name (e.g., 1.0.0). Leaves 1.0 untouched when empty.'
         required: false
         type: string
       version_code:
-        description: 'Version code (integer, Android only)'
+        description: 'Android version code (integer). Leaves 1 untouched when empty.'
         required: false
         type: string
 
 permissions:
   contents: read
-  actions: read
 
 env:
   NODE_VERSION: '20'
@@ -62,58 +77,50 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: ./V/Muse
 
-      - name: Build Next.js for static export
+      - name: Stage Capacitor web assets (offline fallback only)
         run: |
-          echo "NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" >> .env.production
-          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" >> .env.production
-          echo "NEXT_PUBLIC_DEMO_MODE=false" >> .env.production
-          npm run build
-        working-directory: ./V/Muse
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          mkdir -p out
+          cp scripts/mobile-offline.html out/index.html
+          cp public/muse-app-icon.png out/muse-app-icon.png
 
-      - name: Export static site
-        run: npx next export
-        working-directory: ./V/Muse
+      - name: Apply Android version inputs
+        run: |
+          if [ -n "${{ github.event.inputs.version_code }}" ]; then
+            sed -i "s/versionCode [0-9][0-9]*/versionCode ${{ github.event.inputs.version_code }}/" android/app/build.gradle
+          fi
+          if [ -n "${{ github.event.inputs.version_name }}" ]; then
+            sed -i "s/versionName \"[^\"]*\"/versionName \"${{ github.event.inputs.version_name }}\"/" android/app/build.gradle
+          fi
+          grep -E 'versionCode|versionName' android/app/build.gradle
 
+      # No api-level/ndk inputs: android-actions/setup-android installs the
+      # cmdline-tools and accepts the SDK licenses, then the Android Gradle
+      # Plugin downloads whatever compileSdk/targetSdk (36) it needs.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          ndk-version: r26c
-          emulator: false
 
       - name: Sync Capacitor
         run: npx cap sync android
-        working-directory: ./V/Muse
-
-      - name: Configure Gradle
-        run: |
-          echo "org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" >> android/gradle.properties
-          echo "android.enableJetifier=true" >> android/gradle.properties
-          echo "android.useAndroidX=true" >> android/gradle.properties
-        working-directory: ./V/Muse
 
       - name: Build Android ${{ github.event.inputs.build_type }}
+        working-directory: android
         run: |
-          cd android
           if [ "${{ github.event.inputs.build_type }}" = "release" ]; then
-            ./gradlew assembleRelease -PversionName=${{ github.event.inputs.version_name }} -PversionCode=${{ github.event.inputs.version_code }}
+            # AAB is what Play Console accepts (assembleRelease APKs are not).
+            ./gradlew --no-daemon bundleRelease
           else
-            ./gradlew assembleDebug
+            ./gradlew --no-daemon assembleDebug
           fi
-        working-directory: ./V/Muse
 
       - name: Upload Android Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: android-${{ github.event.inputs.build_type }}
           path: |
-            V/Muse/android/app/build/outputs/apk/
-            V/Muse/android/app/build/outputs/bundle/
+            android/app/build/outputs/bundle/**/*.aab
+            android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
           retention-days: 30
 
   # ─── iOS Build (requires macOS) ─────────────────────────────────
@@ -121,6 +128,11 @@ jobs:
     if: github.event.inputs.platform == 'ios' || github.event.inputs.platform == 'both'
     runs-on: macos-latest
     timeout-minutes: 90
+    env:
+      IOS_SIGNING_CERT_P12_B64: ${{ secrets.IOS_SIGNING_CERT_P12_B64 }}
+      IOS_SIGNING_CERT_PASSWORD: ${{ secrets.IOS_SIGNING_CERT_PASSWORD }}
+      IOS_PROVISIONING_PROFILE_UUID: ${{ secrets.IOS_PROVISIONING_PROFILE_UUID }}
+      IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -135,49 +147,69 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: ./V/Muse
 
-      - name: Build Next.js for static export
+      - name: Stage Capacitor web assets (offline fallback only)
         run: |
-          echo "NEXT_PUBLIC_SUPABASE_URL=${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}" >> .env.production
-          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}" >> .env.production
-          echo "NEXT_PUBLIC_DEMO_MODE=false" >> .env.production
-          npm run build
-        working-directory: ./V/Muse
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          mkdir -p out
+          cp scripts/mobile-offline.html out/index.html
+          cp public/muse-app-icon.png out/muse-app-icon.png
 
-      - name: Export static site
-        run: npx next export
-        working-directory: ./V/Muse
-
-      - name: Install CocoaPods
-        run: |
-          sudo gem install cocoapods -v 1.15.2
-          pod --version
-        working-directory: ./V/Muse
-
+      # The iOS project uses Swift Package Manager (CapApp-SPM), not
+      # CocoaPods: there is no Podfile, so no pod install step.
       - name: Sync Capacitor
         run: npx cap sync ios
-        working-directory: ./V/Muse
 
       - name: Build iOS ${{ github.event.inputs.build_type }}
         run: |
-          cd ios
-          if [ "${{ github.event.inputs.build_type }}" = "release" ]; then
-            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -destination generic/platform=iOS -archivePath ./build/App.xcarchive archive
-            xcodebuild -exportArchive -archivePath ./build/App.xcarchive -exportPath ./build/Export -exportOptionsPlist ExportOptions.plist
+          if [ "${{ github.event.inputs.build_type }}" = "debug" ]; then
+            xcodebuild -project ios/App/App.xcodeproj -scheme App \
+              -configuration Debug -destination 'generic/platform=iOS' \
+              -derivedDataPath ios/build \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
           else
-            xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug -destination generic/platform=iOS build
+            xcodebuild -project ios/App/App.xcodeproj -scheme App \
+              -configuration Release -destination 'generic/platform=iOS' \
+              -derivedDataPath ios/build \
+              -archivePath ios/build/App.xcarchive \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
           fi
-        working-directory: ./V/Muse
+
+      - name: Export signed App Store IPA
+        if: github.event.inputs.build_type == 'release' && env.IOS_SIGNING_CERT_P12_B64 != ''
+        env:
+          KEYCHAIN_PASSWORD: ci-build-keychain
+        run: |
+          echo "$IOS_SIGNING_CERT_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist-cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security import "$RUNNER_TEMP/dist-cert.p12" -k build.keychain -P "$IOS_SIGNING_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" build.keychain
+          mkdir -p ios/build
+          sed -e "s/@@TEAM_ID@@/${{ secrets.IOS_TEAM_ID }}/" \
+              -e "s/@@PROFILE_UUID@@/${{ secrets.IOS_PROVISIONING_PROFILE_UUID }}/" \
+              scripts/ios-ExportOptions.template.plist > ios/build/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath ios/build/App.xcarchive \
+            -exportPath ios/build/Export -exportOptionsPlist ios/build/ExportOptions.plist
+
+      - name: Report signing status
+        if: github.event.inputs.build_type == 'release'
+        run: |
+          if [ -z "$IOS_SIGNING_CERT_P12_B64" ]; then
+            echo "No iOS signing secrets configured yet: uploaded an UNSIGNED .xcarchive."
+            echo "Add IOS_SIGNING_CERT_P12_B64, IOS_SIGNING_CERT_PASSWORD, IOS_PROVISIONING_PROFILE_UUID and IOS_TEAM_ID to produce a signed .ipa for App Store Connect."
+          else
+            echo "Signing secrets found: exported App Store .ipa."
+          fi
 
       - name: Upload iOS Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ios-${{ github.event.inputs.build_type }}
-          path: V/Muse/ios/build/
+          path: |
+            ios/build/Export/*.ipa
+            ios/build/App.xcarchive
+          if-no-files-found: error
           retention-days: 30
 
   # ─── Notify on completion ───────────────────────────────────────

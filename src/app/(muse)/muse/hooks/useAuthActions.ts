@@ -91,7 +91,7 @@ export function useAuthActions({
     await doLogout(); setHamburgerScreen(""); setShowHamburger(false);
   }, [doLogout, setShowHamburger]);
 
-  const handleOAuth = useCallback(async (provider: "google" | "facebook" | "x") => {
+  const handleOAuth = useCallback(async (provider: "google" | "facebook" | "x" | "apple") => {
     setAuthLoading(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
