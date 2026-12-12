@@ -27,7 +27,34 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `0323c5ff`
+## Confirmed merged, last verified at: `a3e944ec`
+
+`a3e944ec` on `origin/main` — **interior audit + launch-readiness pass
+(2026-12-12)**: the 9-item interior checklist from the P1 handover executed
+end to end at 320/375/1440 (0 FAIL; demo-seeded, screenshots read) with fixes
+for the findings: `.chip` min-height 44 (Edit Profile had 34 sub-44 targets,
+now 1 — the sr-only skip link), `.modal-back` 44px, Customize Colors toggle
+44px, `sw-muse.js` fallback title "Muses by WYZ" → "Musa by WYZ" + cache v7.
+Hover verified no-layout-shift at runtime (transform hovers all inside
+`@media (hover:hover)`; remaining unguarded hovers are color-only).
+Sign in with Apple wired (provider union + prominent button; owner still
+owes the Services ID + Supabase Apple provider config — iOS launch blocker
+until configured). `mobile-build.yml` rewritten (old file could never run:
+`./V/Muse` working dir, removed `next export`, `assembleRelease`) +
+Capacitor `appName` "Musa by WYZ". Icons right-sized (app icon 768KB→34KB).
+Push verified end-to-end against the real Supabase test account (subscribe
+upsert → send-to-self `sent:1` → unsubscribe; FCM 201 with env VAPID keys,
+403 with wrong keys); notification center runtime-verified (ROADMAP 3.1/3.2
+marked DONE). Migrations 0046–0049 applied to production. Gates: tsc 0 ·
+lint 0 errors · vitest 182/1700 · build 0 · audit-gate PASS ·
+`wyz_deploy_check.py a3e944ec --project muse` → DEPLOY IS LIVE ✅.
+Handover: `_STATE/handovers/20261212-opencode-to-claude-muse-interior-audit-and-launch-readiness.md`.
+Owner check flagged there: local `SUPABASE_SECRET_KEY` copy is truncated
+(401 Unregistered API key) — verify the Vercel value is a valid key.
+
+Prior: `0323c5ff` — **P1 formatting packet (2026-12-12)**: 44px tap targets,
+sr-only h1s, chip wrap, dvh heights, overscroll containment, long-name wrap,
+hover gating, mobile anim cap. (Superseded header below.)
 
 `839c810a` on `origin/main` — **landing pass7 port + sun fix (2026-12-09 late)**:
 Claude's pass7 splash edits (lost in the `W:\Muse` reset, recovered from commit
