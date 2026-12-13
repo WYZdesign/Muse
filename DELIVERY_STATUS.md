@@ -27,9 +27,19 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `d4afc085`
+## Confirmed merged, last verified at: `bd154a19`
 
-`d4afc085` on `origin/main` — **hide Continue with Apple until configured
+`bd154a19` on `origin/main` — **webhook proxy fix + legal accuracy pass
+(2026-12-12)**: `111e499b` exempts `/api/webhooks/stripe` from the edge
+origin gate (Stripe sends no Origin; prod was 403ing every webhook delivery,
+so tier flips/downgrades, booking holds and boost purchases never landed).
+Verified live before/after with invalid-signature probes (403 to route 400).
+`bd154a19` aligns Privacy/Terms with actual data flows (Resend + OpenRouter
+added, Mapbox/KMS/DPAPI claims removed, TX/LA/AR/UT auto-enforcement claim
+corrected). Deploy verified live. NCMEC follow-up sent; Stripe test-mode
+rehearsal pending test keys from owner. Details in the handover addendum.
+
+Prior: `d4afc085` on `origin/main` — **hide Continue with Apple until configured
 (2026-12-12)**: button gated behind
 `NEXT_PUBLIC_APPLE_SIGNIN_ENABLED=true` (Vercel env + redeploy) once the
 owner funds the Apple Developer Program and configures the Services ID +
