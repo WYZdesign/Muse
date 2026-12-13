@@ -72,6 +72,12 @@ describe("proxy (origin / CORS middleware)", () => {
     expect(res.status).not.toBe(403);
   });
 
+  it("allows Stripe webhooks with no Origin header (server-to-server; signature is the auth)", async () => {
+    const proxy = await loadProxy();
+    const res = proxy(req({ method: "POST", path: "/api/webhooks/stripe" }));
+    expect(res.status).not.toBe(403);
+  });
+
   it("sets a valid (path-free) Access-Control-Allow-Origin on API responses", async () => {
     const proxy = await loadProxy();
     const res = proxy(req({ method: "GET", path: "/api/muse/landing-stats", origin: "https://muse.wyzdesign.com" }));

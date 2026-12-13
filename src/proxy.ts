@@ -25,6 +25,14 @@ if (!ALLOWED_ORIGINS.includes(PROD_ORIGIN)) ALLOWED_ORIGINS.push(PROD_ORIGIN);
 
 const AUTH_PATHS = ["/api/muse/auth"];
 
+// Server-to-server webhooks: Stripe sends no Origin/Referer, so the origin
+// gate below would 403 every delivery before the route could verify the
+// Stripe signature. The signature check inside the handler is the auth
+// mechanism for these paths; exempting the origin gate here does not weaken
+// it. (Verified live 2026-12-12: no-Origin POST to /api/webhooks/stripe
+// returned proxy 403, with-Origin returned the route's own 400.)
+const WEBHOOK_PATHS = ["/api/webhooks/stripe"];
+
 // ── Edge rate limiting ──
 const SENSITIVE_ROUTES: Record<string, number> = {
   "/api/muse/mfa": 30,
@@ -100,7 +108,8 @@ export default function proxy(req: NextRequest): Response {
   // ── Origin / CORS gating for mutating API requests ──
   if (method !== "GET" && method !== "HEAD") {
     const isAuthPath = AUTH_PATHS.some((p) => pathname.startsWith(p));
-    if (!isAuthPath) {
+    const isWebhookPath = WEBHOOK_PATHS.some((p) => pathname.startsWith(p));
+    if (!isAuthPath && !isWebhookPath) {
       const origin = originFromReq(req);
       const isAllowed = origin !== null && ALLOWED_ORIGINS.includes(origin);
       if (!isAllowed) {
