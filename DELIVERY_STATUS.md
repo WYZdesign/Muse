@@ -27,10 +27,21 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `a3e944ec`
+## Confirmed merged, last verified at: `d4afc085`
 
-`a3e944ec` on `origin/main` — **interior audit + launch-readiness pass
-(2026-12-12)**: the 9-item interior checklist from the P1 handover executed
+`d4afc085` on `origin/main` — **hide Continue with Apple until configured
+(2026-12-12)**: button gated behind
+`NEXT_PUBLIC_APPLE_SIGNIN_ENABLED=true` (Vercel env + redeploy) once the
+owner funds the Apple Developer Program and configures the Services ID +
+Supabase provider. Owner cannot fund store fees right now; web/PWA is the
+launch surface. Deploy verified live. See the addendum in
+`_STATE/handovers/20261212-opencode-to-claude-muse-interior-audit-and-launch-readiness.md`
+(prod service-key health probe clean, NCMEC approved 2026-08-27 with API
+credentials still pending, DMCA-1078382 active, Resend domain verified,
+`NEXT_PUBLIC_DEMO_MODE` already false in prod).
+
+Prior: `a3e944ec` — interior audit + launch-readiness pass (2026-12-12):
+the 9-item interior checklist from the P1 handover executed
 end to end at 320/375/1440 (0 FAIL; demo-seeded, screenshots read) with fixes
 for the findings: `.chip` min-height 44 (Edit Profile had 34 sub-44 targets,
 now 1 — the sr-only skip link), `.modal-back` 44px, Customize Colors toggle
