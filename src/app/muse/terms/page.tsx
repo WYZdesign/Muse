@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <div style={{ maxWidth: 720, margin: "0 auto", padding: "120px 24px 80px", fontFamily: "'Inter', sans-serif" }}>
       <h1 style={{ fontSize: "2rem", fontWeight: 700, marginBottom: 24, color: "#ffd700" }}>Terms of Service</h1>
-      <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 16 }}>Effective August 13, 2026 &middot; Musa by WYZ Design</p>
+      <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.7, marginBottom: 16 }}>Last updated December 12, 2026 &middot; Musa by WYZ Design</p>
       <div style={{ color: "rgba(255,255,255,0.75)", lineHeight: 1.8, fontSize: 15 }}>
         <h2 style={{ fontSize: "1.2rem", marginTop: 32, marginBottom: 12, color: "#fff" }}>1. Acceptance of Terms</h2>
         <p style={{ marginBottom: 16 }}>By creating an account, accessing, or using Musa (&quot;Platform&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you do not agree, do not use the Platform.</p>
@@ -39,7 +39,7 @@ export default function TermsPage() {
         <h2 style={{ fontSize: "1.2rem", marginTop: 32, marginBottom: 12, color: "#fff" }}>7. NSFW / Adult Content</h2>
         <p style={{ marginBottom: 16 }}>Adult content is age-gated and hidden by default. Users must explicitly opt in via Settings and pass an age check. Some jurisdictions require government-issued ID verification for adult content — see Section 8.</p>
         <h2 style={{ fontSize: "1.2rem", marginTop: 32, marginBottom: 12, color: "#fff" }}>8. Age &amp; Identity Verification</h2>
-        <p style={{ marginBottom: 16 }}>Stripe Identity (government ID + live selfie) is required before any paid booking. In certain U.S. states — including Texas (HB 1181), Louisiana (Act 440), Arkansas, and Utah — additional age verification is required for access to adult content. Musa enforces this automatically via IP geolocation + Stripe Identity.</p>
+        <p style={{ marginBottom: 16 }}>Stripe Identity (government ID + live selfie) is required before any paid booking. Adult content is hidden by default and requires an explicit opt-in. In certain U.S. states, including Texas (HB 1181), Louisiana (Act 440), Arkansas, and Utah, additional age-verification requirements apply to adult content. Musa is rolling out state-specific verification for those states and may require Stripe Identity verification there before adult-content features are enabled.</p>
         <h2 style={{ fontSize: "1.2rem", marginTop: 32, marginBottom: 12, color: "#fff" }}>9. Payments &amp; Bookings</h2>
         <p style={{ marginBottom: 16 }}>All paid bookings are processed via Stripe Connect. Musa charges a combined 15% platform fee on each completed booking, split as a 7% host service fee and an 8% buyer service fee (both shown transparently before checkout). Refund disputes are between the provider and the client; Musa will mediate if needed. Tipping is non-refundable.</p>
         <h2 style={{ fontSize: "1.2rem", marginTop: 32, marginBottom: 12, color: "#fff" }}>10. DMCA &amp; Copyright</h2>

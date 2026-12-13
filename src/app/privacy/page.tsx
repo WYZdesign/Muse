@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <div style={{ maxWidth: 800, margin: "0 auto", fontFamily: "system-ui, sans-serif" }}>
         <a href="/muse" style={{ color: "#FFD700", fontSize: 14, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 24 }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
         <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 32, fontWeight: 800, color: "#FFD700", margin: "12px 0 6px" }}>Privacy Policy</h1>
-        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, marginBottom: 32 }}>Effective August 13, 2026 &middot; Musa by WYZ Design</p>
+        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, marginBottom: 32 }}>Last updated December 12, 2026 &middot; Musa by WYZ Design</p>
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#FFD700", marginBottom: 8 }}>1. Information We Collect</h2>
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#FFD700", marginBottom: 8 }}>3. Third-Party Services</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>We share data with: <strong>Supabase</strong> (database/auth), <strong>Stripe</strong> (payments/identity), <strong>AWS Rekognition</strong> (content scanning), <strong>Mapbox</strong> (geolocation), and <strong>Vercel</strong> (hosting). Each has their own privacy policy.</p>
+          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>We share data with: <strong>Supabase</strong> (database/auth), <strong>Stripe</strong> (payments/identity), <strong>AWS Rekognition</strong> and <strong>Sightengine</strong> (content scanning), <strong>OpenRouter</strong> (AI-assisted content moderation), <strong>Resend</strong> (email delivery), <strong>Sentry</strong> (error diagnostics: crash reports and performance traces, no message content), and <strong>Vercel</strong> (hosting). Each has their own privacy policy.</p>
         </section>
 
         <section style={{ marginBottom: 28 }}>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#FFD700", marginBottom: 8 }}>6. Data Security</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>We use Supabase Row Level Security (RLS), HTTPS everywhere, DPAPI encryption for local credentials, and AWS KMS for secrets at rest. No system is perfectly secure, but we invest heavily in protecting your data.</p>
+          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>We use Supabase Row Level Security (RLS), HTTPS everywhere, and encryption at rest provided by our database and hosting providers. Secrets are stored in our hosting environment and never in client code. No system is perfectly secure, but we invest heavily in protecting your data.</p>
         </section>
 
         <section style={{ marginBottom: 28 }}>

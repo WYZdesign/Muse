@@ -15,7 +15,7 @@ export default function TermsPage() {
       <div style={{ maxWidth: 800, margin: "0 auto", fontFamily: "system-ui, sans-serif" }}>
         <a href="/muse" style={{ color: "#FFD700", fontSize: 14, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 24 }}><GlArrowLeft aria-hidden="true" /> Back to Musa by WYZ</a>
         <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 32, fontWeight: 800, color: "#FFD700", margin: "12px 0 6px" }}>Terms of Service</h1>
-        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, marginBottom: 32 }}>Effective August 13, 2026 &middot; Musa by WYZ Design</p>
+        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, marginBottom: 32 }}>Last updated December 12, 2026 &middot; Musa by WYZ Design</p>
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#FFD700", marginBottom: 8 }}>1. Acceptance of Terms</h2>
@@ -61,7 +61,7 @@ export default function TermsPage() {
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: "#FFD700", marginBottom: 8 }}>8. Age &amp; Identity Verification</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>Stripe Identity (government ID + live selfie) is required before any paid booking. In certain U.S. states — including Texas (HB 1181), Louisiana (Act 440), Arkansas, and Utah — additional age verification is required for access to adult content. Musa enforces this automatically via IP geolocation + Stripe Identity.</p>
+          <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.85)" }}>Stripe Identity (government ID + live selfie) is required before any paid booking. Adult content is hidden by default and requires an explicit opt-in. In certain U.S. states, including Texas (HB 1181), Louisiana (Act 440), Arkansas, and Utah, additional age-verification requirements apply to adult content. Musa is rolling out state-specific verification for those states and may require Stripe Identity verification there before adult-content features are enabled.</p>
         </section>
 
         <section style={{ marginBottom: 28 }}>
