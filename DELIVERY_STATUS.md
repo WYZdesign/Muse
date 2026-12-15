@@ -29,6 +29,19 @@ same way.
 
 ## Confirmed merged, last verified at: `bd154a19`
 
+### Re-verification — 2026-12-15 (opencode): full handover sweep, no code change
+
+Swept every Claude handover touching this site (repo `_STATE/handovers/` +
+34 WYZMIND-lane files Dec 13-15: zero Muse-site assignments). Pass7
+double-checks executed on prod (320 plaque margins pass, sun/glow balanced,
+`save/muse-fixes-20261210` branch gone). Round24/25 perf re-measured on prod
+mobile Chrome (median of 3): gate LCP 1604ms (`div.muse-enter-logo`), entered
+LCP 1444ms (`p.muse-hero-sub`), CLS 0.009 both, TTFB ~110ms — no gate-time
+changes justified. All `codex/*`/`chatgpt/*` remote branches already merged;
+`copilot/fix-github-actions-job` is an obsolete August lockfile, do not merge.
+`audit-gate` PASS re-run. Handover:
+`_STATE/handovers/20261215-opencode-to-claude-muse-doublecheck-done.md`.
+
 `bd154a19` on `origin/main` — **webhook proxy fix + legal accuracy pass
 (2026-12-12)**: `111e499b` exempts `/api/webhooks/stripe` from the edge
 origin gate (Stripe sends no Origin; prod was 403ing every webhook delivery,
@@ -101,9 +114,9 @@ archive, `.gitignore` tightened. Gates: typecheck 0 · vitest 182/1700 pass ·
 audit-gate PASS · build 0 · `wyz_deploy_check.py 4538b6f9 --project muse` →
 DEPLOY IS LIVE ✅.
 
-### ⏳ PENDING — round 32 (Claude): splits + dead-prop cleanup, not yet merged
+### RECONCILED 2026-12-15 - round 32 (Claude): splits + dead-prop cleanup, merged
 
-- Bundle `V:\\Muse\\_to_delete\\round32.bundle` (7 commits on `97cd931a`): get.ts split, landing split, MenuModal/ActivityPanel + dead-prop removal (58 + 53), helper extractions with tests, unused-import cleanup. Handover: `_STATE/handovers/round32-done.md`. Supersedes round30/round31 bundles. Not merged until an ancestor of `origin/main`.
+- Bundle `V:\\Muse\\_to_delete\\round32.bundle` (7 commits on `97cd931a`): get.ts split, landing split, MenuModal/ActivityPanel + dead-prop removal (58 + 53), helper extractions with tests, unused-import cleanup. Handover: `_STATE/handovers/round32-done.md`. Supersedes round30/round31 bundles. RECONCILED Dec 15: bundle tip is an ancestor of HEAD with 0 commits ahead (same for round29/30/31/33 bundles); the split files are in today's tree. This entry was stale since Nov 27.
 
 ### Reconciliation — 2026-11-27 (opencode): `b2839195` → `888f0454` (round 29 merge)
 
