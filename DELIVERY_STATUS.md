@@ -27,7 +27,22 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `bd154a19`
+## Confirmed merged, last verified at: `e2841c65`
+
+### 2026-12-19 (opencode): finished the 2026-11-29 custom-icon handover (15 leftover files)
+
+The custom-icon merge `73ed7730` (2026-11-30) converted 56 Muse files but left
+15 on `react-icons/fi`: ActivityPanel, Nav, DiscoveryPrefsModal,
+AnalyticsScreen, BtsScreen, ChatScreen, CommunityScreen, MenuModal,
+MusesScreen, ProfileScreen, PublicProfileScreen, SettingsScreen and the 3
+landing files. All 57 icon names they import exist in the custom module (128
+exports); one-line import swap per file. After this the only
+`react-icons/fi` reference in `src/` is the intentional brand re-export in
+`muse-icons.tsx`. Gates: tsc 0, lint 0 errors, 182 files / 1701 tests pass,
+build 0; local prod-build screenshots 12 screens at 320/390/1440: 0 errors,
+0 overflow. Handover:
+`_STATE/handovers/20261219-opencode-to-claude-muse-custom-icons-finished.md`.
+WYZ Design half of the Nov 29 handover is the wyzdesign lane, untouched.
 
 ### Re-verification — 2026-12-15 (opencode): full handover sweep, no code change
 
