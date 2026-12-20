@@ -4,7 +4,7 @@
 
 
 import React, { memo, useEffect, useRef, useState } from "react";
-import { FiArrowLeft, FiUsers, FiCalendar, FiShare2, FiUser, FiSettings, FiStar, FiX, FiBell } from "react-icons/fi";
+import { FiArrowLeft, FiUsers, FiCalendar, FiShare2, FiUser, FiSettings, FiStar, FiX, FiBell } from "@/components/icons/muse-icons";
 import type { Screen } from "../components/types";
 import type { AuthFetchFn } from "../page-models";
 import { ActivityPanel, type BookingsForHub } from "../components/ActivityPanel";

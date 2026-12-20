@@ -1,5 +1,5 @@
 /** Static marketing content for the public landing page (features, steps, safety points, tiers, FAQs). */
-import { FiCamera, FiUsers, FiZap, FiShield, FiStar, FiMessageSquare, FiMapPin, FiClock, FiLock, FiGlobe } from "react-icons/fi";
+import { FiCamera, FiUsers, FiZap, FiShield, FiStar, FiMessageSquare, FiMapPin, FiClock, FiLock, FiGlobe } from "@/components/icons/muse-icons";
 
 export const FEATURES = [
   { icon: <FiStar size={28} />, title: "Discover & Match", desc: "Swipe through creatives near you. Match when you're both into it." },

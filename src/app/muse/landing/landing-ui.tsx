@@ -2,7 +2,7 @@
 "use client";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { lerpFactor, FRAME_MS } from "@/lib/frame-time";
-import { FiChevronDown } from "react-icons/fi";
+import { FiChevronDown } from "@/components/icons/muse-icons";
 
 type DeviceOrientationEventCtor = { requestPermission?: () => Promise<unknown> };
 /* ── Mystical curly section divider ── */

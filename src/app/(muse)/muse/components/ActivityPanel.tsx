@@ -3,7 +3,7 @@
 import Image from "next/image";
 import StreakWidget from "./StreakWidget";
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { FiTrash2 } from "react-icons/fi";
+import { FiTrash2 } from "@/components/icons/muse-icons";
 import type { Screen } from "./types";
 import type { AuthFetchFn } from "../page-models";
 import { EmptyState } from "./EmptyState";

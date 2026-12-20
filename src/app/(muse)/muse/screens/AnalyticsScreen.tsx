@@ -4,7 +4,7 @@
 
 
 import React, { memo, useEffect, useState } from "react";
-import { FiArrowLeft, FiEye, FiStar, FiMessageSquare, FiFileText, FiCalendar, FiDollarSign, FiUsers } from "react-icons/fi";
+import { FiArrowLeft, FiEye, FiStar, FiMessageSquare, FiFileText, FiCalendar, FiDollarSign, FiUsers } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import type { Screen } from "../components/types";
 import type { AuthFetchFn } from "../page-models";

@@ -1,7 +1,7 @@
 /** Own/public profile screen: view and edit, portfolio, and match shortcuts. */
 import React, { memo, useState, useEffect } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiEdit2, FiSettings, FiExternalLink, FiTrendingUp, FiFileText, FiBriefcase, FiZap } from "react-icons/fi";
+import { FiArrowLeft, FiEdit2, FiSettings, FiExternalLink, FiTrendingUp, FiFileText, FiBriefcase, FiZap } from "@/components/icons/muse-icons";
 import { getReferralUrl } from "@/lib/urls";
 import Nav from "../components/Nav";
 import StreakWidget from "../components/StreakWidget";

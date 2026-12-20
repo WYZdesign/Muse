@@ -3,7 +3,7 @@
 // Bottom navigation bar with unread badge.
 
 import React from "react";
-import { FiCompass, FiUsers, FiZap, FiCamera, FiEye, FiMenu } from "react-icons/fi";
+import { FiCompass, FiUsers, FiZap, FiCamera, FiEye, FiMenu } from "@/components/icons/muse-icons";
 import type { Screen } from "./types";
 import { type MuseRole, navTabLabel } from "@/lib/role";
 import { Glyph } from "@/app/(muse)/muse/components/EmojiIcon";

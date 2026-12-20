@@ -5,7 +5,7 @@
 
 import React, { memo, useState, useRef } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiImage, FiSend, FiMoreVertical, FiFlag, FiUserX, FiSlash, FiMic, FiVideo, FiPhone, FiSearch, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiImage, FiSend, FiMoreVertical, FiFlag, FiUserX, FiSlash, FiMic, FiVideo, FiPhone, FiSearch, FiX } from "@/components/icons/muse-icons";
 import Nav from "../components/Nav";
 import RecorderSheet from "../components/RecorderSheet";
 

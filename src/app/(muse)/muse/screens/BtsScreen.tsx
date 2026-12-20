@@ -6,7 +6,7 @@
 import { FILTER_TABS, formatCountdown, timeAgo, type FilterTab } from "../lib/bts-helpers";
 import React, { memo, useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { FiArrowLeft, FiCamera, FiClock, FiMic, FiSquare } from "react-icons/fi";
+import { FiArrowLeft, FiCamera, FiClock, FiMic, FiSquare } from "@/components/icons/muse-icons";
 import { useRecorder } from "../hooks/useRecorder";
 import { ensureDeviceTiltActive, getDeviceTilt } from "../hooks/useDeviceTilt";
 import Nav from "../components/Nav";

@@ -5,7 +5,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { FiStar, FiArrowRight, FiLink, FiGift } from "react-icons/fi";
+import { FiStar, FiArrowRight, FiLink, FiGift } from "@/components/icons/muse-icons";
 import BackgroundScene from "@/components/BackgroundScene";
 import "@/components/BackgroundScene.css";
 import "./landing.css";
