@@ -29,6 +29,15 @@ same way.
 
 ## Confirmed merged, last verified at: `e2841c65`
 
+### Handover sweep — 2026-12-23 (opencode): zero new Muse assignments
+
+All handover stores checked (repo `_STATE/handovers/`, WYZMIND handovers Dec
+19-23, `W:\WYZ_Command_Center\handovers`, AI_TASK_BOARD, repo root docs, no
+new bundles). The WYZMIND Dec 19-23 batch has zero Muse mentions; the Dec 21-22
+"site" handovers are for `V:\wyzdesign`. `origin/main` = `a588aa82` on top of
+app code `e2841c65`; deploy re-checked **DEPLOY IS LIVE**. Handover:
+`_STATE/handovers/20261223-opencode-to-claude-muse-state-sweep.md`.
+
 ### 2026-12-19 (opencode): finished the 2026-11-29 custom-icon handover (15 leftover files)
 
 The custom-icon merge `73ed7730` (2026-11-30) converted 56 Muse files but left
