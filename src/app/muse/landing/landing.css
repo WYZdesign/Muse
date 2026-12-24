@@ -45,7 +45,7 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
 .muse-enter-gate.closing { opacity: 0; filter: blur(20px); transform: scale(1.14); pointer-events: none; }
 /* ═══ CALIFORNIA SUNSET SCENE (click-to-enter backdrop) ═══ */
 .sunset-scene { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.sunset-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #1a0a30 0%, #3a1a5e 12%, #5e2468 24%, #a83262 36%, #e05050 46%, #f07848 52%, #ffa04c 58%, #ffc860 62%, #ffe088 66%, #f5b050 67%, #20a0c0 68%, #1078a0 82%, #0a4060 100%); }
+.sunset-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #1a0a30 0%, #3a1a5e 12%, #5e2468 24%, #a83262 36%, #e05050 46%, #f07848 52%, #ffa04c 58%, #ffc860 62%, #ffe088 65.5%, #3fc4d4 67.5%, #1ba3b8 71%, #136f85 86%, #0d4e60 100%); }
 .sunset-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.22); z-index: 2; pointer-events: none; }
 
 /* Stars — upper twilight sky */

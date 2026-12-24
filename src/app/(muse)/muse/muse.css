@@ -112,7 +112,7 @@ a{color:inherit;text-decoration:none}
 
 /* ═══ SPLASH LOADING SCENE — sunset vibe matching landing page ═══ */
 .splash-scene{position:fixed;inset:0;overflow:hidden;z-index:0}
-.splash-sky{position:absolute;inset:0;background:linear-gradient(180deg,#100620 0%,#2a1245 12%,#4d1c52 24%,#8c2a52 36%,#c9454a 46%,#e86842 52%,#f79646 58%,#fdbb58 62%,#fed980 66%,#f09f54 67%,#186b84 68%,#0d4662 82%,#072235 100%)}
+.splash-sky{position:absolute;inset:0;background:linear-gradient(180deg,#100620 0%,#2a1245 12%,#4d1c52 24%,#8c2a52 36%,#c9454a 46%,#e86842 52%,#f79646 58%,#fdbb58 61%,#fed980 65%,#3fc4d4 66.5%,#1ba3b8 70%,#136f85 85%,#0d4e60 100%)}
 .splash-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.35);z-index:1;pointer-events:none}
 
 /* Stars */

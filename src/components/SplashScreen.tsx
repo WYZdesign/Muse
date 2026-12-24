@@ -142,7 +142,7 @@ export default function SplashScreen() {
 
       <style>{`
         .fusion-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-        .fusion-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0a0612 0%,#1a0f2e 10%,#2d1b4e 20%,#4d1c52 30%,#8c2a52 40%,#c9454a 48%,#e86842 54%,#f79646 60%,#fdbb58 64%,#fed980 66.7%,#f09f54 66.7%,#186b84 67%,#0d4662 82%,#072235 100%)}
+        .fusion-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0a0612 0%,#1a0f2e 10%,#2d1b4e 20%,#4d1c52 30%,#8c2a52 40%,#c9454a 48%,#e86842 54%,#f79646 60%,#fdbb58 63%,#fed980 65.5%,#3fc4d4 66.9%,#1ba3b8 70%,#136f85 85%,#0d4e60 100%)}
         .fusion-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.22);z-index:2;pointer-events:none}
         .fusion-stars{position:absolute;top:0;left:0;right:0;height:50%;z-index:1}
         .fusion-stars .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,0.7);animation:sunsetTwinkle 3s ease-in-out infinite}
