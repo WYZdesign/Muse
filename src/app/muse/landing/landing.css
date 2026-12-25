@@ -386,8 +386,8 @@ html:has(.muse-landing), body:has(.muse-landing) { overflow-y: auto !important; 
   background: linear-gradient(160deg, rgba(35,18,32,0.68), rgba(26,14,28,0.58) 60%, rgba(36,18,42,0.64));
   border: 1px solid rgba(255,215,0,0.34);
   box-shadow: 0 10px 46px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
-  backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
 }
 @keyframes museIconGlow {
   0% { transform: rotate(0deg) scale(1); filter: blur(24px) hue-rotate(0deg); opacity: 0.65; }
