@@ -27,7 +27,26 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `e2841c65`
+## Confirmed merged, last verified at: `51b31475`
+
+### 2026-12-24 (opencode): merged Claude round 36 + 37, fixed two Chrome rendering bugs on landing
+
+- `f562d98a` (round 36): splash/landing horizon seam — gradient stops on all
+  three splash scenes now reach cyan water before the wave SVGs start.
+- `9375c970` (round 37): landing branding card given a solid frosted
+  background + 30px blur so the decorative bird no longer shows through it.
+- `a549d47e`: `.muse-enter-logo-sub` had no background of its own and inherited
+  `-webkit-text-fill-color: transparent` from the gradient wordmark, so the
+  "by WYZ" line painted nothing in system Chrome (only bundled Chromium showed
+  it). Added its own gradient + `background-clip: text` like `.splash-logo-sub`.
+- `51b31475`: the CSS minifier had collapsed round 37's `backdrop-filter` +
+  `-webkit-backdrop-filter` pair keeping only the `-webkit-` form, which Chrome
+  does not support. Prefixed-first / standard-last keeps both; computed
+  `backdrop-filter: blur(30px)` verified in system Chrome.
+- Gates on `51b31475`: tsc 0, lint 0 errors, 182 files / 1701 tests pass,
+  build 0; system Chrome screenshots 320/390/1440 landing + splash clean,
+  byline visible. Deploy verified live. Handover:
+  `_STATE/handovers/20261224-opencode-to-claude-muse-round36-37-merged-byline-fix.md`.
 
 ### Handover sweep — 2026-12-23 (opencode): zero new Muse assignments
 
