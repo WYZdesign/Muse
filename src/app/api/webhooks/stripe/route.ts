@@ -53,15 +53,31 @@ export async function POST(req: NextRequest) {
   // disabled integration.
   if (isDemoMode()) return NextResponse.json({ received: true, demo: true });
   const sig = req.headers.get("stripe-signature");
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!sig || !secret) {
+  // Accept comma-separated signing secrets so events from multiple Stripe accounts
+  // (Muse + WYZ Design) delivered to this same URL all verify.
+  const secrets = (process.env.STRIPE_WEBHOOK_SECRET || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!sig || secrets.length === 0) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "");
     const rawBody = await req.text();
-    const event = stripe.webhooks.constructEvent(rawBody, sig, secret);
+    let event: Stripe.Event | null = null;
+    for (const sec of secrets) {
+      try {
+        event = stripe.webhooks.constructEvent(rawBody, sig, sec);
+        break;
+      } catch {
+        // try the next configured signing secret
+      }
+    }
+    if (!event) {
+      return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+    }
     const sb = getServiceClient();
 
     switch (event.type) {
