@@ -47,6 +47,7 @@ async function grantReferralReward(sb: ReturnType<typeof getServiceClient>, auth
   }
 }
 
+// webhook secret rotation 2026-12-26
 export async function POST(req: NextRequest) {
   // A live Stripe event must never mutate demo accounts, tiers, bookings, or
   // payouts. Return success so Stripe does not endlessly retry a deliberately
