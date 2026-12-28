@@ -138,8 +138,8 @@ a{color:inherit;text-decoration:none}
 @keyframes splashNebula{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(26px,-16px) scale(1.08)}}
 
 /* Sun */
-.splash-sun-glow{position:absolute;left:50%;bottom:23.3%;transform:translateX(-50%);width:58vw;height:32vw;border-radius:58vw 58vw 0 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,200,90,0.65) 0%,rgba(255,140,60,0.3) 45%,transparent 75%);filter:blur(16px);animation:splashSunPulse 5s ease-in-out infinite;z-index:1}
-.splash-sun{position:absolute;left:50%;bottom:23.3%;transform:translateX(-50%);width:14vw;min-width:100px;max-width:160px;height:7vw;min-height:50px;max-height:80px;border-radius:160px 160px 0 0;background:radial-gradient(ellipse at 50% 100%,#ffffff 0%,#fff2be 25%,#ffb648 60%,#f1683c 100%);box-shadow:0 -8px 60px 20px rgba(255,185,75,0.7),0 -2px 18px 4px rgba(255,255,255,0.85);animation:splashSunBob 5s ease-in-out infinite;z-index:1}
+.splash-sun-glow{position:absolute;left:50%;bottom:42%;transform:translateX(-50%);width:58vw;height:32vw;border-radius:58vw 58vw 0 0;background:radial-gradient(ellipse at 50% 100%,rgba(255,200,90,0.65) 0%,rgba(255,140,60,0.3) 45%,transparent 75%);filter:blur(16px);animation:splashSunPulse 5s ease-in-out infinite;z-index:1}
+.splash-sun{position:absolute;left:50%;bottom:42%;transform:translateX(-50%);width:14vw;min-width:100px;max-width:160px;height:7vw;min-height:50px;max-height:80px;border-radius:160px 160px 0 0;background:radial-gradient(ellipse at 50% 100%,#ffffff 0%,#fff2be 25%,#ffb648 60%,#f1683c 100%);box-shadow:0 -8px 60px 20px rgba(255,185,75,0.7),0 -2px 18px 4px rgba(255,255,255,0.85);animation:splashSunBob 5s ease-in-out infinite;z-index:1}
 @keyframes splashSunPulse{0%,100%{opacity:0.82;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes splashSunBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(3px)}}
 /* Same fix as the fusion boot splash: below ~700px tall in a landscape-ish
@@ -200,6 +200,13 @@ a{color:inherit;text-decoration:none}
 
 /* Centered branding + loader */
 .splash-content{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;pointer-events:none;padding-top:calc(8vh + env(safe-area-inset-top,0px))}
+/* Below ~360px wide the branding block's fixed height (icon/wordmark sizes
+   floor out of their vw-clamps) leaves the tagline's bottom edge a few px
+   into the sun's circle. Less top padding shifts the whole block up enough
+   to clear it with a visible gap, verified by bounding-box measurement. */
+@media (max-width:360px){
+  .splash-content{padding-top:calc(4vh + env(safe-area-inset-top,0px))}
+}
 .splash-logo-icon{width:120px;height:120px;border-radius:32px;object-fit:cover;background:var(--bg);box-shadow:0 8px 40px rgba(0,0,0,0.5);border:none;animation:splashIconFloat 4.2s ease-in-out infinite}
 @keyframes splashIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .splash-logo-text{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(34.5px,10vw,55.2px);font-weight:900;background:linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFB5C2,#FF8C69,#FFD700);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:lavaFlow 7s ease-in-out infinite;margin-top:12px}
