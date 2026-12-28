@@ -123,9 +123,12 @@ export default function SplashScreen() {
         </div>
       </div>
 
-      {/* Centered branding + loader — raised high, oversized */}
-      <div style={{ position: "relative", zIndex: 4, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", marginBottom: "34vh", padding: "0 20px", boxSizing: "border-box" }}>
-        <Image src="/muse-app-icon.png" alt="Musa by WYZ" width={112} height={112} priority style={{ width: 112, height: 112, borderRadius: 31, objectFit: "cover", boxShadow: "0 12px 60px rgba(0,0,0,0.55)", animation: "splashIconFloat 4.2s ease-in-out infinite" }} />
+      {/* Centered branding + loader — raised high, oversized. Pinned clear of
+          the sun via .fusion-content's marginBottom; the max-height media
+          query below pulls it up further on short/landscape viewports where
+          34vh would otherwise let the sun rise behind the "by WYZ" line. */}
+      <div className="fusion-content" style={{ position: "relative", zIndex: 4, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", padding: "0 20px", boxSizing: "border-box" }}>
+        <Image src="/muse-app-icon.png" alt="Musa by WYZ" width={112} height={112} priority className="fusion-icon" style={{ width: 112, height: 112, borderRadius: 31, objectFit: "cover", boxShadow: "0 12px 60px rgba(0,0,0,0.55)", animation: "splashIconFloat 4.2s ease-in-out infinite" }} />
         <div style={{
           fontFamily: "'Playfair Display', serif", fontStyle: "italic", fontSize: "clamp(30px, 9vw, 56px)", fontWeight: 900, letterSpacing: 0,
           background: "linear-gradient(120deg,#FFD700,#FF8A80,#D4A5FF,#FFB5C2,#FF8C69,#FFD700)",
@@ -134,7 +137,7 @@ export default function SplashScreen() {
           lineHeight: 1.1, maxWidth: "100%", whiteSpace: "nowrap", overflow: "visible",
           textShadow: "0 2px 20px rgba(255,215,0,0.25)",
         }}>Musa <span style={{ display: "block", fontFamily: "Inter, system-ui, sans-serif", fontStyle: "normal", fontWeight: 800, letterSpacing: ".3em", textTransform: "uppercase", marginTop: ".06em", textAlign: "right" }}><span style={{ fontSize: ".2em" }}>by </span><span style={{ fontSize: ".3em" }}>WYZ</span></span></div>
-        <div style={{ fontSize: 14, fontWeight: 600, letterSpacing: 5, textIndent: 5, color: "rgba(255,255,255,0.75)", textTransform: "uppercase", marginTop: 8, marginBottom: 28, whiteSpace: "normal", textAlign: "center", maxWidth: "100%", lineHeight: 1.5 }}>Creative Professional Network</div>
+        <div className="fusion-tagline" style={{ fontSize: 14, fontWeight: 600, letterSpacing: 5, textIndent: 5, color: "rgba(255,255,255,0.75)", textTransform: "uppercase", marginTop: 8, marginBottom: 28, whiteSpace: "normal", textAlign: "center", maxWidth: "100%", lineHeight: 1.5 }}>Creative Professional Network</div>
         <div style={{ width: 180, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
           <div style={{ width: "40%", height: "100%", borderRadius: 2, background: "linear-gradient(90deg,#FFD700,#FF8A80,#D4A5FF)", animation: "splashLoad 1.4s ease-in-out infinite" }} />
         </div>
@@ -144,6 +147,35 @@ export default function SplashScreen() {
         .fusion-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
         .fusion-sky{position:absolute;inset:0;background:linear-gradient(180deg,#0a0612 0%,#1a0f2e 10%,#2d1b4e 20%,#4d1c52 30%,#8c2a52 40%,#c9454a 48%,#e86842 54%,#f79646 60%,#fdbb58 63%,#fed980 65.5%,#3fc4d4 66.9%,#1ba3b8 70%,#136f85 85%,#0d4e60 100%)}
         .fusion-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.22);z-index:2;pointer-events:none}
+        .fusion-content{margin-bottom:34vh}
+        @media (max-height:600px){
+          .fusion-content{margin-bottom:14vh}
+          .fusion-icon{width:84px!important;height:84px!important}
+        }
+        @media (max-height:480px){
+          .fusion-content{margin-bottom:8vh}
+          .fusion-icon{width:64px!important;height:64px!important}
+        }
+        /* Below ~700px tall (landscape phones, short browser chrome) the
+           branding block's own height no longer fits above the sun's
+           bottom:33.3% position, however small marginBottom/icon shrink
+           gets — this scene has no card behind its text (unlike landing),
+           so an overlapping sun disc shows straight through the wordmark.
+           Fading the sun out removes the collision outright regardless of
+           exact content height; the sky gradient + ocean still read as a
+           full sunset without the disc. */
+        @media (max-height:700px) and (min-aspect-ratio:6/5){
+          .fusion-sun, .fusion-sun-glow { opacity: 0; }
+        }
+        /* Below ~360px wide, "Creative Professional Network" at 5px
+           letter-spacing wraps to 3 lines instead of 2, making the content
+           block tall enough that its last line reaches down into the sun
+           (no card here to hide it behind, unlike the landing gate). Tighter
+           tracking keeps it to 2 lines and restores the gap above the sun. */
+        @media (max-width:360px){
+          .fusion-tagline{letter-spacing:0.5px!important;margin-bottom:14px!important}
+          .fusion-content{margin-bottom:38vh}
+        }
         .fusion-stars{position:absolute;top:0;left:0;right:0;height:50%;z-index:1}
         .fusion-stars .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,0.7);animation:sunsetTwinkle 3s ease-in-out infinite}
         .fusion-stars .star:nth-child(3n){background:#ffd98a;box-shadow:0 0 5px rgba(255,217,138,0.8)}
