@@ -27,7 +27,24 @@ find out what (`git log <old-sha>..origin/main --oneline`) and update this
 file yourself before doing anything else, so the next agent isn't stuck the
 same way.
 
-## Confirmed merged, last verified at: `51b31475`
+## Confirmed merged, last verified at: `988f0a35`
+
+### 2026-12-30 (opencode): merged Claude round 38 + 39 (splash positioning, hydration sun waterline)
+
+- `dedca25c` (round 38): boot + hydration splash — fade sun to opacity 0 on
+  landscape-ish viewports (`max-height:700px` + `min-aspect-ratio:6/5`); boot
+  short-height icon steps (84px <600px tall, 64px <480px); boot tagline
+  letter-spacing tightened under 360px so it clears the sun.
+- `988f0a35` (round 39): hydration splash `.splash-sun`/`.splash-sun-glow`
+  `bottom:23.3%` -> `42%` (matches `.splash-ocean` height) so the sun sits on
+  the waterline; `@media (max-width:360px)` `.splash-content` padding-top 4vh.
+- Base `17a1cf3a` already carried the Dec 26 Stripe multi-secret webhook fix
+  (`b1d5f79f`) and deploy commits; untouched.
+- Gates on `988f0a35`: tsc 0, lint 0 errors, 182 files / 1701 tests pass,
+  build 0; system-Chrome screenshots/measurements at 280-1440px + landscape
+  all clean, hydration sun bottom == ocean height (320: 228.469px == 228.469px).
+  Pushed `17a1cf3a..988f0a35`; deploy verified live. Handover:
+  `_STATE/handovers/20261230-opencode-to-claude-muse-round38-39-merged.md`.
 
 ### 2026-12-24 (opencode): merged Claude round 36 + 37, fixed two Chrome rendering bugs on landing
 
